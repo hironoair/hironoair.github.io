@@ -26,8 +26,9 @@ function search(input,index,language='ja',clock=Date.now()){const ja=language===
  if(hits.includes('actual_population'))hits=hits.filter(t=>t!=='population');if(hits.includes('bus')||hits.includes('rail'))hits=hits.filter(t=>t!=='transport');if(hits.includes('opencall'))hits=hits.filter(t=>t!=='art');
  const matchedTerms=hits.flatMap(k=>topics[k]);
  const residual=strip(q,matchedTerms.concat(grammar));
- if(!hits.length||residual)return null;
- const docs=index.documents.filter(d=>d.tags.some(t=>hits.includes(t)));
+ if(!hits.length||residual){const phrase=compact(strip(q,grammar.concat(['ウェブ検索','web search'])));if(phrase.length<4||phrase.length>80)return null;const titleMatches=index.documents.filter(d=>[d.title,d.titleEn].some(t=>compact(t).includes(phrase)));if(!titleMatches.length)return null;return {kind:'web-reference',text:tr('わかりません。質問への直接の答えは確認できませんが、名称が一致する公式資料があります。','I don’t know the direct answer, but found official pages with matching titles.'),cards:rank(titleMatches,q,[]).slice(0,3).map(d=>({title:ja?d.title:d.titleEn||d.title,detail:tr(SOURCES[d.source][0],SOURCES[d.source][1])+' · '+(d.checkedAt?tr('最終取得：','Fetched: ')+d.checkedAt.slice(0,10):tr('初期登録資料（自動取得前）','Initial reference (before automatic retrieval)')),url:d.url,external:true}))};}
+ const lookupTags=hits.map(t=>['households','actual_population'].includes(t)?'population':t);
+ const docs=index.documents.filter(d=>d.tags.some(t=>lookupTags.includes(t)));
  if(!docs.length)return null;
  const fact=hits.length===1&&factKeys.includes(hits[0])&&!strip(q,matchedTerms.concat(exactFactGrammar));
  const card=d=>({title:ja?d.title:d.titleEn||d.title,detail:tr(SOURCES[d.source][0],SOURCES[d.source][1])+' · '+(d.checkedAt?tr('最終取得：','Fetched: ')+d.checkedAt.slice(0,10):tr('初期登録資料（自動取得前）','Initial reference (before automatic retrieval)')),url:d.url,external:true});
@@ -36,7 +37,7 @@ function search(input,index,language='ja',clock=Date.now()){const ja=language===
  const labels={population:['住民基本台帳人口','Registered population'],households:['住民基本台帳の世帯数','Registered households'],actual_population:['実質人口（町民居住者＋滞在者）','Actual population (resident townspeople + other people staying)'],area:['面積','Area']};const v=f.value.toLocaleString(ja?'ja-JP':'en-US');const unit=key==='area'?' km²':ja?f.unit:key==='households'?' households':' people';
  const d=index.documents.find(d=>d.url===f.url);return {kind:'web-fact',text:tr(labels[key][0]+'は'+v+unit+'です（基準日：'+f.asOf+'）。広野町公式資料による公表値です。現在の値とは異なる場合があります。',labels[key][1]+': '+v+unit+' (reference date: '+f.asOf+'). Published by Hirono Town; current values may differ.'),cards:d?[card(d)]:[]};
  }}
- return {kind:'web-reference',text:tr('わかりません。質問への直接の答えは確認できていません。関連する公式資料が見つかりました。開催日・運行・営業状況などはリンク先で最新情報をご確認ください。','I don’t know the direct answer. These official references may help. Check the linked pages for current dates, services and operating information.'),cards:rank(docs,q,hits).slice(0,3).map(card)};
+ return {kind:'web-reference',text:tr('わかりません。質問への直接の答えは確認できていません。関連する公式資料が見つかりました。開催日・運行・営業状況などはリンク先で最新情報をご確認ください。','I don’t know the direct answer. These official references may help. Check the linked pages for current dates, services and operating information.'),cards:rank(docs,q,lookupTags).slice(0,3).map(card)};
 }
 let pending=null;
 async function load(){if(pending)return pending;pending=(async()=>{async function get(url){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5500);try{const r=await fetch(url,{signal:c.signal,credentials:'omit',cache:'no-cache',referrerPolicy:'no-referrer'});if(!r.ok)return null;const s=await r.text();if(s.length>200000)return null;const x=JSON.parse(s);return validateIndex(x)?x:null}finally{clearTimeout(t)}}catch{return null}}

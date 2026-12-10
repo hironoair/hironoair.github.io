@@ -195,7 +195,7 @@ window.HIRONO_DATA = {
     {
       "work_id": "W-0009",
       "residency_fy": "2023",
-      "residency_theme_ja": "鳥小屋",
+      "residency_theme_ja": "酉小屋",
       "residency_theme_en": "Torigoya",
       "map_number": "",
       "title_ja": "もし、雪の降らない広野町に…",
@@ -204,7 +204,7 @@ window.HIRONO_DATA = {
       "artist_name_ja": "青木みのり",
       "artist_name_en": "Minori Aoki",
       "facility_id": "",
-      "location_name_ja": "町内の田んぼ（鳥小屋の会場。場所の詳細未確認）",
+      "location_name_ja": "町内の田んぼ（酉小屋の会場。場所の詳細未確認）",
       "location_name_en": "A rice field in Hirono (torigoya site; details unconfirmed)",
       "lat": "",
       "lng": "",
@@ -214,12 +214,14 @@ window.HIRONO_DATA = {
       "area_en": "",
       "indoor_outdoor": "",
       "map_visibility": "archive_only",
-      "publication_verified": "no"
+      "publication_verified": "no",
+      "archive_note_ja": "祭事: 酉小屋にて、町の酉小屋とともに火で燃やされ、現存していません。",
+      "archive_note_en": "During the Torigoya festival, the artwork was burned together with the town’s ritual hut and no longer exists."
     },
     {
       "work_id": "W-0010",
       "residency_fy": "2023",
-      "residency_theme_ja": "鳥小屋",
+      "residency_theme_ja": "酉小屋",
       "residency_theme_en": "Torigoya",
       "map_number": "",
       "title_ja": "",
@@ -228,7 +230,7 @@ window.HIRONO_DATA = {
       "artist_name_ja": "ナディン・バルドウ",
       "artist_name_en": "Nadine Baldow",
       "facility_id": "",
-      "location_name_ja": "町内の田んぼ（鳥小屋の会場。場所の詳細未確認）",
+      "location_name_ja": "町内の田んぼ（酉小屋の会場。場所の詳細未確認）",
       "location_name_en": "A rice field in Hirono (torigoya site; details unconfirmed)",
       "lat": "",
       "lng": "",
@@ -238,7 +240,9 @@ window.HIRONO_DATA = {
       "area_en": "",
       "indoor_outdoor": "",
       "map_visibility": "archive_only",
-      "publication_verified": "no"
+      "publication_verified": "no",
+      "archive_note_ja": "祭事: 酉小屋にて、町の酉小屋とともに火で燃やされ、現存していません。",
+      "archive_note_en": "During the Torigoya festival, the artwork was burned together with the town’s ritual hut and no longer exists."
     },
     {
       "work_id": "W-0011",

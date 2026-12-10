@@ -1,0 +1,1 @@
+rater,device,question_id,question,answer_label(A/B),intent,accuracy,grounding,fact_vs_interpretation,unknown_handling,depth,naturalness,notes

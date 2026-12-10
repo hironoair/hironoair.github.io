@@ -8,6 +8,8 @@ const read=p=>fs.readFileSync(p,'utf8');
 try{const out=execFileSync(process.execPath,['scripts/test-navigator.mjs'],{encoding:'utf8',timeout:20000});report.navigator=out.trim()}catch(e){err('Navigator regression: '+String(e.stderr||e.message).slice(0,2000))}
 try{const out=execFileSync(process.execPath,['scripts/test-web-knowledge.mjs'],{encoding:'utf8',timeout:20000});report.webKnowledge=out.trim()}catch(e){err('Web knowledge regression: '+String(e.stderr||e.message).slice(0,2000))}
 try{const out=execFileSync(process.execPath,['scripts/test-intelligence.mjs'],{encoding:'utf8',timeout:20000});report.intelligence=out.trim()}catch(e){err('Intelligence regression: '+String(e.stderr||e.message).slice(0,2000))}
+try{const out=execFileSync(process.execPath,['scripts/test-cognition.mjs'],{encoding:'utf8',timeout:60000});report.cognition=out.trim()}catch(e){err('Cognition regression: '+String(e.stderr||e.stdout||e.message).slice(0,2000))}
+try{const out=execFileSync(process.execPath,['scripts/eval-intelligence.mjs','--check','--quiet'],{encoding:'utf8',timeout:60000});report.evaluation=out.trim()}catch(e){err('Evaluation gates: '+String(e.stderr||e.stdout||e.message).slice(0,2000))}
 const context=vm.createContext({window:{}});
 for(const p of ['data.js','shops-data.js','heritage-data.js','config.js']){try{vm.runInContext(read(p),context,{filename:p})}catch(e){err(p+': '+e.message)}}
 const w=context.window,works=w.HIRONO_DATA?.works||[],shops=w.HIRONO_SHOPS||[],sites=w.HIRONO_HERITAGE?.sites||[];

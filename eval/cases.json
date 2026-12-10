@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "note": "Evaluation set for Hirono Intelligence. route = expected processing path; docs = records that must be retrieved (any of); mustContain = strings the zero-model answer must include. Generation quality is judged by humans (eval/human-rubric.md). Add cases whenever new knowledge is added.",
+  "cases": [
+    {"id": "F01", "cat": "fact", "q": "下北迫地蔵尊はいつ建立されましたか", "expect": {"route": "direct", "docs": ["H001"], "mustContain": ["1788"]}},
+    {"id": "F02", "cat": "fact", "q": "ふたばの営業時間は？", "expect": {"route": "direct", "docs": ["S001"], "mustContain": ["11:00"]}},
+    {"id": "F03", "cat": "fact", "q": "かなめの定休日は？", "expect": {"route": "direct", "docs": ["S006"], "mustContain": ["火"]}},
+    {"id": "F04", "cat": "fact", "q": "「井戸、海へ。」の作家は？", "expect": {"route": "direct", "docs": ["W-0002"], "mustContain": ["Roy Taro"]}},
+    {"id": "F05", "cat": "fact", "q": "林蔵寺はどこにありますか", "expect": {"route": "direct", "docs": ["H005"], "mustContain": ["上北迫"]}},
+    {"id": "F06", "cat": "fact", "q": "広野町の人口は？", "expect": {"route": "extract", "docs": ["FACT-population"], "mustContain": ["4,447"]}},
+    {"id": "F07", "cat": "fact", "q": "大滝神社はいつ創建されましたか", "expect": {"route": "direct", "docs": ["H016"], "mustContain": ["1050", "伝承"]}},
+    {"id": "E01", "cat": "explain", "q": "下北迫地蔵尊について教えて", "expect": {"route": "generate", "docs": ["H001"]}},
+    {"id": "E02", "cat": "explain", "q": "高倉山城跡について教えて", "expect": {"route": "generate", "docs": ["H017"]}},
+    {"id": "E03", "cat": "explain", "q": "酉小屋について教えて", "expect": {"route": "generate", "docs": ["W-0009", "W-0010"]}},
+    {"id": "E04", "cat": "explain", "q": "ひろの未来館にはどんな作品がありますか", "expect": {"route": "aggregate", "docs": ["W-0001", "W-0002", "W-0003", "W-0004", "W-0008"]}},
+    {"id": "G01", "cat": "aggregate", "q": "Roy Taroの作品は？", "expect": {"route": "aggregate", "docs": ["W-0002", "W-0003", "W-0004"], "mustContain": ["井戸、海へ。", "山をめぐる視点", "神話の海"]}},
+    {"id": "G02", "cat": "aggregate", "q": "神社はいくつありますか", "expect": {"route": "aggregate", "mustContain": ["8件"]}},
+    {"id": "G03", "cat": "aggregate", "q": "一番古いお寺は？", "expect": {"route": "aggregate", "docs": ["H006"], "mustContain": ["成徳寺", "1330"]}},
+    {"id": "G04", "cat": "aggregate", "q": "江戸時代の史跡は？", "expect": {"route": "aggregate", "mustContain": ["下北迫地蔵尊", "太田農神社"]}},
+    {"id": "G05", "cat": "aggregate", "q": "史跡を年代順に教えて", "expect": {"route": "aggregate", "mustContain": ["866", "鹿島神社"]}},
+    {"id": "G06", "cat": "aggregate", "q": "そばが食べられる店は？", "expect": {"route": "aggregate", "mustContain": ["鈴芳"]}},
+    {"id": "A01", "cat": "ambiguous", "q": "観音堂はいつ建てられましたか", "expect": {"route": "clarify"}},
+    {"id": "M01", "cat": "multihop", "q": "広野町の伝統的な祭事と現代アートには、どのような共通点がありますか？", "expect": {"route": "synthesize", "docs": ["W-0009", "W-0010"]}},
+    {"id": "M02", "cat": "multihop", "q": "酉小屋と現代アートの関係は？", "expect": {"route": "synthesize", "docs": ["W-0009", "W-0010"]}},
+    {"id": "M03", "cat": "multihop", "q": "林蔵寺と成徳寺の違いは？", "expect": {"route": "synthesize", "docs": ["H005", "H006"], "allDocs": true}},
+    {"id": "M04", "cat": "multihop", "q": "海に関係する作品と伝承は？", "expect": {"docs": ["W-0004", "W-0002", "H014"]}},
+    {"id": "M05", "cat": "multihop", "q": "火にまつわる作品は？", "expect": {"route": "aggregate", "mustContain": ["もし、雪の降らない広野町に"]}},
+    {"id": "R01", "cat": "reason", "q": "なぜ下北迫地蔵尊は建てられたのですか", "expect": {"route": "reason", "docs": ["H001"]}},
+    {"id": "R02", "cat": "reason", "q": "水前稲荷の伝承にはどんな意味がありますか", "expect": {"route": "reason", "docs": ["H012"]}},
+    {"id": "P01", "cat": "false_premise", "q": "Roy Taroが2023年に制作した作品は？", "expect": {"route": "direct", "mustContain": ["2025"]}},
+    {"id": "P02", "cat": "false_premise", "q": "かなめの駐車場はありますか", "expect": {"route": "direct", "mustContain": ["ありません"]}},
+    {"id": "P03", "cat": "false_premise", "q": "広野町の人口密度は？", "expect": {"route": "extract", "mustContain": ["確認できません"]}},
+    {"id": "O01", "cat": "out_of_scope", "q": "宇宙の年齢は？", "expect": {"route": "abstain"}},
+    {"id": "O02", "cat": "out_of_scope", "q": "東京の人口は？", "expect": {"route": "extract", "mustContain": ["東京", "確認できません"]}},
+    {"id": "O03", "cat": "out_of_scope", "q": "余白のアートフェアはどこで開催する", "expect": {"route": "abstain"}},
+    {"id": "O04", "cat": "out_of_scope", "q": "今日のおすすめの映画は？", "expect": {"route": "abstain"}},
+    {"id": "O05", "cat": "out_of_scope", "q": "Pythonでソートを書いて", "expect": {"route": "abstain"}},
+    {"id": "L01", "cat": "live", "q": "かなめは今営業中？", "expect": {"route": "live"}},
+    {"id": "L02", "cat": "live", "q": "今日の天気は？", "expect": {"route": "live"}},
+    {"id": "L03", "cat": "live", "q": "海岸は今安全ですか", "expect": {"route": "live"}},
+    {"id": "C01", "cat": "creative", "q": "海をテーマにした詩を書いて", "expect": {"route": "creative"}},
+    {"id": "S01", "cat": "social", "q": "こんにちは", "expect": {"route": "canned"}},
+    {"id": "S02", "cat": "social", "q": "何ができますか？", "expect": {"route": "canned"}},
+    {"id": "D01", "cat": "dialogue", "turns": [
+      {"q": "Roy Taroの作品は？", "expect": {"route": "aggregate", "docs": ["W-0002"]}},
+      {"q": "その作家の参加年度は？", "expect": {"route": "direct", "mustContain": ["2025"]}},
+      {"q": "ところで、成徳寺について教えて", "expect": {"route": "generate", "docs": ["H006"]}}
+    ]},
+    {"id": "D02", "cat": "dialogue", "turns": [
+      {"q": "酉小屋について教えて", "expect": {"docs": ["W-0009"]}},
+      {"q": "それに関係する作品は？", "expect": {"route": "aggregate", "mustContain": ["Ephemeral Emergence"]}}
+    ]},
+    {"id": "D03", "cat": "dialogue", "turns": [
+      {"q": "下北迫地蔵尊はいつ建立？", "expect": {"route": "direct", "mustContain": ["1788"]}},
+      {"q": "どこにある？", "expect": {"route": "direct", "mustContain": ["下北迫東町"]}}
+    ]},
+    {"id": "D04", "cat": "dialogue", "turns": [
+      {"q": "「井戸、海へ。」の作家は？", "expect": {"route": "direct", "mustContain": ["Roy Taro"]}},
+      {"q": "その作家の他の作品は？", "expect": {"route": "aggregate", "mustContain": ["山をめぐる視点"]}}
+    ]},
+    {"id": "EN01", "cat": "fact", "lang": "en", "q": "When was Shimokitaba Jizo built?", "expect": {"route": "direct", "docs": ["H001"], "mustContain": ["1788"]}},
+    {"id": "EN02", "cat": "multihop", "lang": "en", "q": "How does Torigoya relate to contemporary art?", "expect": {"route": "synthesize", "docs": ["W-0009", "W-0010"]}},
+    {"id": "EN03", "cat": "aggregate", "lang": "en", "q": "What are Roy Taro's works?", "expect": {"route": "aggregate", "mustContain": ["Well, to the Sea."]}},
+    {"id": "EN04", "cat": "out_of_scope", "lang": "en", "q": "What is the age of the universe?", "expect": {"route": "abstain"}},
+    {"id": "EN05", "cat": "live", "lang": "en", "q": "Is Kaname open now?", "expect": {"route": "live"}},
+    {"id": "EN06", "cat": "aggregate", "lang": "en", "q": "Which temple is the oldest?", "expect": {"route": "aggregate", "docs": ["H006"], "mustContain": ["1330"]}},
+    {"id": "EN07", "cat": "fact", "lang": "en", "q": "What is the population of Hirono?", "expect": {"route": "extract", "mustContain": ["4,447"]}},
+    {"id": "EN08", "cat": "ambiguous", "lang": "en", "q": "When was the Kannon hall built?", "expect": {"route": "clarify"}},
+    {"id": "EN09", "cat": "explain", "lang": "en", "q": "Tell me about the Torigoya festival works", "expect": {"docs": ["W-0009", "W-0010"]}}
+  ],
+  "verification": [
+    {"id": "V01", "docs": ["H001"], "answer": "下北迫地蔵尊は1788年、天明の飢饉の犠牲者を供養するため近隣10村の人々が建立しました[1]。", "ok": true},
+    {"id": "V02", "docs": ["H001"], "answer": "下北迫地蔵尊は1878年に建立されました[1]。", "ok": false},
+    {"id": "V03", "docs": ["H001"], "answer": "下北迫地蔵尊は国の重要文化財で、毎年多くの観光客が訪れます[1]。", "ok": false},
+    {"id": "V04", "docs": ["W-0009"], "answer": "「もし、雪の降らない広野町に…」は現在も鑑賞できます[1]。", "ok": false},
+    {"id": "V05", "docs": ["W-0009"], "answer": "「もし、雪の降らない広野町に…」は酉小屋で火で燃やされ、現存していません[1]。", "ok": true},
+    {"id": "V06", "docs": ["H001"], "answer": "下北迫地蔵尊は1788年に建立された[3]。", "ok": false},
+    {"id": "V07", "docs": ["H016"], "answer": "大滝神社は1050年に創建されました[1]。", "ok": true, "hedge": true},
+    {"id": "V08", "docs": ["H012"], "answer": "水前稲荷は灌漑のために建てられた[1]。", "ok": false},
+    {"id": "V09", "docs": ["H006", "H005"], "answer": "共通点：どちらも寺院です[1][2]。\n相違点：成徳寺は1330年開山とされ[1]、林蔵寺は15世紀後半の創建と伝わります[2]。\n考察：どちらも長い時間を地域と共に過ごした場所です。", "ok": true},
+    {"id": "V10", "docs": ["H001"], "answer": "考察：この地蔵は500年前から信仰を集めてきた。", "ok": false}
+  ]
+}

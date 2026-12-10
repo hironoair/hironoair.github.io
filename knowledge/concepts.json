@@ -1,0 +1,1018 @@
+{
+ "version": 1,
+ "note": "Curated concept dictionary. aliases = synonyms, spelling variants and English labels (used for cross-lingual retrieval). broader = classification (taxonomy). related = interpretive links: they are hypotheses for retrieval and reflection, never presented as facts. Set reviewed:true only after a curator has checked the link.",
+ "concepts": [
+  {
+   "id": "art",
+   "ja": "現代美術",
+   "en": "contemporary art",
+   "type": "domain",
+   "aliases": [
+    "アート",
+    "現代アート",
+    "美術",
+    "芸術",
+    "作品",
+    "アートワーク",
+    "展示",
+    "展覧会",
+    "art",
+    "artwork",
+    "artworks",
+    "contemporary art",
+    "exhibition"
+   ],
+   "broader": [
+    "culture"
+   ]
+  },
+  {
+   "id": "painting",
+   "ja": "絵画",
+   "en": "painting",
+   "type": "medium",
+   "aliases": [
+    "絵",
+    "油彩",
+    "水彩",
+    "画家",
+    "painting",
+    "paintings",
+    "painter"
+   ],
+   "broader": [
+    "art"
+   ]
+  },
+  {
+   "id": "installation",
+   "ja": "インスタレーション",
+   "en": "installation",
+   "type": "medium",
+   "aliases": [
+    "インスタレーション",
+    "立体作品",
+    "installation"
+   ],
+   "broader": [
+    "art"
+   ]
+  },
+  {
+   "id": "artist",
+   "ja": "作家",
+   "en": "artist",
+   "type": "role",
+   "aliases": [
+    "作家",
+    "アーティスト",
+    "芸術家",
+    "美術家",
+    "artist",
+    "artists"
+   ],
+   "broader": [
+    "art"
+   ]
+  },
+  {
+   "id": "air",
+   "ja": "アーティスト・イン・レジデンス",
+   "en": "artist in residence",
+   "type": "program",
+   "aliases": [
+    "広野AIR",
+    "広野エアー",
+    "レジデンス",
+    "滞在制作",
+    "アーティストインレジデンス",
+    "artist in residence",
+    "artist-in-residence",
+    "residency",
+    "hirono air"
+   ],
+   "broader": [
+    "art"
+   ],
+   "related": [
+    {
+     "id": "community",
+     "status": "interpretation",
+     "reviewed": false
+    },
+    {
+     "id": "recovery",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "culture",
+   "ja": "地域文化",
+   "en": "local culture",
+   "type": "domain",
+   "aliases": [
+    "文化",
+    "地域文化",
+    "culture",
+    "local culture"
+   ]
+  },
+  {
+   "id": "festival",
+   "ja": "祭事",
+   "en": "festival and ritual",
+   "type": "practice",
+   "aliases": [
+    "祭事",
+    "祭り",
+    "お祭り",
+    "祭礼",
+    "行事",
+    "年中行事",
+    "伝統行事",
+    "神事",
+    "百矢祭",
+    "festival",
+    "festivals",
+    "ritual",
+    "rituals",
+    "rite",
+    "ceremony"
+   ],
+   "broader": [
+    "culture",
+    "belief"
+   ],
+   "related": [
+    {
+     "id": "community",
+     "status": "interpretation",
+     "reviewed": false
+    },
+    {
+     "id": "time",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "torigoya",
+   "ja": "酉小屋",
+   "en": "Torigoya",
+   "type": "practice",
+   "aliases": [
+    "酉小屋",
+    "とりごや",
+    "鳥小屋",
+    "トリゴヤ",
+    "torigoya",
+    "tori-goya",
+    "torigoya fire festival"
+   ],
+   "broader": [
+    "festival",
+    "fire"
+   ],
+   "related": [
+    {
+     "id": "community",
+     "status": "interpretation",
+     "reviewed": false
+    },
+    {
+     "id": "memory",
+     "status": "interpretation",
+     "reviewed": false
+    },
+    {
+     "id": "time",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "ja": "火",
+   "en": "fire",
+   "type": "element",
+   "aliases": [
+    "火",
+    "炎",
+    "火祭り",
+    "燃やす",
+    "燃やされ",
+    "燃え",
+    "焼",
+    "fire",
+    "flame",
+    "burn",
+    "burned",
+    "burnt"
+   ],
+   "broader": [
+    "environment"
+   ]
+  },
+  {
+   "id": "community",
+   "ja": "地域共同体",
+   "en": "local community",
+   "type": "social",
+   "aliases": [
+    "共同体",
+    "地域",
+    "地域住民",
+    "住民",
+    "町民",
+    "村",
+    "集落",
+    "人々",
+    "コミュニティ",
+    "community",
+    "residents",
+    "villagers",
+    "locals",
+    "townspeople"
+   ],
+   "broader": [
+    "culture"
+   ]
+  },
+  {
+   "id": "earthquake_2011",
+   "ja": "東日本大震災",
+   "en": "Great East Japan Earthquake",
+   "type": "event",
+   "aliases": [
+    "東日本大震災",
+    "震災",
+    "大震災",
+    "津波",
+    "被災",
+    "3.11",
+    "原発事故",
+    "great east japan earthquake",
+    "earthquake",
+    "tsunami",
+    "2011 disaster"
+   ],
+   "broader": [
+    "history"
+   ],
+   "related": [
+    {
+     "id": "recovery",
+     "status": "interpretation",
+     "reviewed": false
+    },
+    {
+     "id": "memory",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "recovery",
+   "ja": "復興",
+   "en": "recovery",
+   "type": "process",
+   "aliases": [
+    "復興",
+    "復旧",
+    "帰還",
+    "再生",
+    "reconstruction",
+    "recovery",
+    "revival"
+   ],
+   "broader": [
+    "history"
+   ]
+  },
+  {
+   "id": "rebuilding",
+   "ja": "再建",
+   "en": "rebuilding",
+   "type": "process",
+   "aliases": [
+    "再建",
+    "再興",
+    "移転",
+    "rebuilt",
+    "restored",
+    "relocated"
+   ],
+   "broader": [
+    "history"
+   ],
+   "related": [
+    {
+     "id": "recovery",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "ja": "記憶",
+   "en": "memory",
+   "type": "theme",
+   "aliases": [
+    "記憶",
+    "追悼",
+    "慰霊",
+    "供養",
+    "鎮魂",
+    "記念",
+    "記念碑",
+    "memory",
+    "memorial",
+    "commemorate",
+    "commemoration",
+    "remembrance"
+   ],
+   "broader": [
+    "culture"
+   ],
+   "related": [
+    {
+     "id": "time",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "belief",
+   "ja": "信仰",
+   "en": "belief and worship",
+   "type": "domain",
+   "aliases": [
+    "信仰",
+    "祈り",
+    "祈願",
+    "参拝",
+    "霊場",
+    "神仏",
+    "宗教",
+    "belief",
+    "faith",
+    "worship",
+    "prayer",
+    "religion",
+    "sacred"
+   ],
+   "broader": [
+    "culture"
+   ]
+  },
+  {
+   "id": "shrine",
+   "ja": "神社",
+   "en": "Shinto shrine",
+   "type": "category",
+   "aliases": [
+    "神社",
+    "稲荷",
+    "八幡",
+    "社殿",
+    "本殿",
+    "shrine",
+    "shrines",
+    "inari"
+   ],
+   "broader": [
+    "belief",
+    "heritage"
+   ]
+  },
+  {
+   "id": "temple",
+   "ja": "寺院",
+   "en": "Buddhist temple",
+   "type": "category",
+   "aliases": [
+    "寺院",
+    "お寺",
+    "寺",
+    "禅寺",
+    "曹洞宗",
+    "temple",
+    "temples"
+   ],
+   "broader": [
+    "belief",
+    "heritage"
+   ]
+  },
+  {
+   "id": "kannon",
+   "ja": "観音",
+   "en": "Kannon",
+   "type": "category",
+   "aliases": [
+    "観音",
+    "観音堂",
+    "観世音",
+    "千手観音",
+    "聖観音",
+    "馬頭観音",
+    "kannon",
+    "kannon hall"
+   ],
+   "broader": [
+    "belief",
+    "heritage"
+   ]
+  },
+  {
+   "id": "jizo",
+   "ja": "地蔵",
+   "en": "Jizo",
+   "type": "category",
+   "aliases": [
+    "地蔵",
+    "お地蔵さん",
+    "お地蔵様",
+    "地蔵尊",
+    "jizo",
+    "jizō"
+   ],
+   "broader": [
+    "belief",
+    "heritage"
+   ]
+  },
+  {
+   "id": "pilgrimage",
+   "ja": "巡礼",
+   "en": "pilgrimage",
+   "type": "practice",
+   "aliases": [
+    "巡礼",
+    "札所",
+    "三十三観音",
+    "霊場巡り",
+    "pilgrimage",
+    "pilgrimage site"
+   ],
+   "broader": [
+    "belief"
+   ]
+  },
+  {
+   "id": "legend",
+   "ja": "伝承",
+   "en": "legend and folklore",
+   "type": "theme",
+   "aliases": [
+    "伝承",
+    "伝説",
+    "民話",
+    "昔話",
+    "言い伝え",
+    "物語",
+    "白狐",
+    "安寿",
+    "厨子王",
+    "legend",
+    "folklore",
+    "tale",
+    "myth",
+    "mythical"
+   ],
+   "broader": [
+    "culture"
+   ],
+   "related": [
+    {
+     "id": "belief",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "heritage",
+   "ja": "史跡・文化財",
+   "en": "heritage",
+   "type": "domain",
+   "aliases": [
+    "史跡",
+    "文化財",
+    "遺跡",
+    "旧跡",
+    "名所",
+    "町指定",
+    "県指定",
+    "指定文化財",
+    "heritage",
+    "historic site",
+    "historic sites",
+    "cultural property"
+   ],
+   "broader": [
+    "history"
+   ]
+  },
+  {
+   "id": "history",
+   "ja": "歴史",
+   "en": "history",
+   "type": "domain",
+   "aliases": [
+    "歴史",
+    "由来",
+    "起源",
+    "沿革",
+    "創建",
+    "建立",
+    "開山",
+    "開創",
+    "昔",
+    "history",
+    "historical",
+    "origin",
+    "founded",
+    "erected"
+   ]
+  },
+  {
+   "id": "war",
+   "ja": "戦い",
+   "en": "war and battle",
+   "type": "event",
+   "aliases": [
+    "戦争",
+    "戊辰戦争",
+    "古戦場",
+    "前九年の役",
+    "合戦",
+    "軍馬",
+    "war",
+    "battle",
+    "boshin war"
+   ],
+   "broader": [
+    "history"
+   ]
+  },
+  {
+   "id": "castle",
+   "ja": "城跡",
+   "en": "castle ruins",
+   "type": "category",
+   "aliases": [
+    "城",
+    "城跡",
+    "山城",
+    "castle",
+    "castle ruins"
+   ],
+   "broader": [
+    "heritage",
+    "war"
+   ]
+  },
+  {
+   "id": "famine",
+   "ja": "飢饉",
+   "en": "famine",
+   "type": "event",
+   "aliases": [
+    "飢饉",
+    "天明の飢饉",
+    "famine"
+   ],
+   "broader": [
+    "history"
+   ]
+  },
+  {
+   "id": "song",
+   "ja": "童謡・唱歌",
+   "en": "songs",
+   "type": "category",
+   "aliases": [
+    "童謡",
+    "唱歌",
+    "歌碑",
+    "歌",
+    "東歌",
+    "万葉集",
+    "とんぼのめがね",
+    "汽車",
+    "song",
+    "songs",
+    "nursery rhyme",
+    "poem"
+   ],
+   "broader": [
+    "culture"
+   ]
+  },
+  {
+   "id": "railway",
+   "ja": "鉄道",
+   "en": "railway",
+   "type": "infrastructure",
+   "aliases": [
+    "鉄道",
+    "常磐線",
+    "駅",
+    "隧道",
+    "トンネル",
+    "汽車",
+    "電車",
+    "railway",
+    "train",
+    "station",
+    "tunnel",
+    "joban line"
+   ],
+   "broader": [
+    "history"
+   ]
+  },
+  {
+   "id": "landform",
+   "ja": "地形",
+   "en": "landform",
+   "type": "domain",
+   "aliases": [
+    "地形",
+    "地勢",
+    "地理",
+    "土地",
+    "風景",
+    "景観",
+    "landform",
+    "terrain",
+    "topography",
+    "geography",
+    "landscape"
+   ],
+   "broader": [
+    "environment"
+   ]
+  },
+  {
+   "id": "geology",
+   "ja": "地質",
+   "en": "geology",
+   "type": "domain",
+   "aliases": [
+    "地質",
+    "地層",
+    "岩石",
+    "geology",
+    "strata",
+    "rock"
+   ],
+   "broader": [
+    "landform"
+   ]
+  },
+  {
+   "id": "fossil",
+   "ja": "化石",
+   "en": "fossil",
+   "type": "category",
+   "aliases": [
+    "化石",
+    "恐竜",
+    "発掘",
+    "fossil",
+    "fossils",
+    "dinosaur",
+    "excavation"
+   ],
+   "broader": [
+    "geology",
+    "time"
+   ]
+  },
+  {
+   "id": "mountain",
+   "ja": "山",
+   "en": "mountain",
+   "type": "landform",
+   "aliases": [
+    "山",
+    "山岳",
+    "登山",
+    "展望台",
+    "五社山",
+    "mountain",
+    "mount",
+    "hill"
+   ],
+   "broader": [
+    "landform"
+   ]
+  },
+  {
+   "id": "takakura",
+   "ja": "高倉山",
+   "en": "Mount Takakura",
+   "type": "place",
+   "aliases": [
+    "高倉山",
+    "高倉",
+    "mount takakura",
+    "takakura"
+   ],
+   "broader": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "sea",
+   "ja": "海",
+   "en": "sea and coast",
+   "type": "landform",
+   "aliases": [
+    "海",
+    "海岸",
+    "浜",
+    "浜辺",
+    "沿岸",
+    "河口",
+    "太平洋",
+    "sea",
+    "coast",
+    "beach",
+    "shore",
+    "ocean",
+    "estuary"
+   ],
+   "broader": [
+    "landform"
+   ]
+  },
+  {
+   "id": "hinode_pine",
+   "ja": "日の出の松",
+   "en": "Hinode Pine",
+   "type": "place",
+   "aliases": [
+    "日の出の松",
+    "奥州日之出の松",
+    "日之出の松",
+    "松",
+    "hinode pine",
+    "pine of the rising sun",
+    "pine"
+   ],
+   "broader": [
+    "sea",
+    "legend"
+   ]
+  },
+  {
+   "id": "water",
+   "ja": "水・灌漑",
+   "en": "water and irrigation",
+   "type": "landform",
+   "aliases": [
+    "水",
+    "水道",
+    "灌漑",
+    "用水",
+    "川",
+    "沼",
+    "浅見川",
+    "二ツ沼",
+    "water",
+    "irrigation",
+    "river",
+    "pond"
+   ],
+   "broader": [
+    "landform"
+   ]
+  },
+  {
+   "id": "agriculture",
+   "ja": "農耕",
+   "en": "agriculture",
+   "type": "practice",
+   "aliases": [
+    "農耕",
+    "農業",
+    "田の神",
+    "新田",
+    "稲作",
+    "五穀豊穣",
+    "agriculture",
+    "farming",
+    "harvest",
+    "rice field"
+   ],
+   "broader": [
+    "culture"
+   ],
+   "related": [
+    {
+     "id": "belief",
+     "status": "interpretation",
+     "reviewed": false
+    }
+   ]
+  },
+  {
+   "id": "environment",
+   "ja": "環境",
+   "en": "environment",
+   "type": "domain",
+   "aliases": [
+    "環境",
+    "自然",
+    "生態",
+    "気候",
+    "季節",
+    "environment",
+    "nature",
+    "ecology",
+    "climate",
+    "season"
+   ]
+  },
+  {
+   "id": "snow",
+   "ja": "雪",
+   "en": "snow",
+   "type": "element",
+   "aliases": [
+    "雪",
+    "降雪",
+    "snow",
+    "snowfall"
+   ],
+   "broader": [
+    "environment"
+   ]
+  },
+  {
+   "id": "time",
+   "ja": "時間",
+   "en": "time",
+   "type": "theme",
+   "aliases": [
+    "時間",
+    "時代",
+    "千年",
+    "未来",
+    "過去",
+    "永遠",
+    "残照",
+    "time",
+    "future",
+    "past",
+    "era",
+    "thousand years",
+    "millennium"
+   ],
+   "broader": []
+  },
+  {
+   "id": "horse",
+   "ja": "馬",
+   "en": "horse",
+   "type": "theme",
+   "aliases": [
+    "馬",
+    "木馬",
+    "軍馬",
+    "horse",
+    "horses"
+   ],
+   "broader": [
+    "belief"
+   ]
+  },
+  {
+   "id": "tree",
+   "ja": "樹木",
+   "en": "trees",
+   "type": "theme",
+   "aliases": [
+    "カヤ",
+    "イチョウ",
+    "樹齢",
+    "巨木",
+    "tree",
+    "trees",
+    "ginkgo",
+    "torreya"
+   ],
+   "broader": [
+    "environment"
+   ]
+  },
+  {
+   "id": "education",
+   "ja": "教育",
+   "en": "education",
+   "type": "theme",
+   "aliases": [
+    "寺子屋",
+    "小学校",
+    "学校",
+    "education",
+    "school"
+   ],
+   "broader": [
+    "culture"
+   ]
+  },
+  {
+   "id": "museum",
+   "ja": "博物館・文化施設",
+   "en": "museum",
+   "type": "category",
+   "aliases": [
+    "博物館",
+    "資料館",
+    "文化施設",
+    "展示施設",
+    "museum"
+   ],
+   "broader": [
+    "culture"
+   ]
+  },
+  {
+   "id": "food",
+   "ja": "飲食",
+   "en": "food and dining",
+   "type": "domain",
+   "aliases": [
+    "飲食",
+    "食事",
+    "ランチ",
+    "昼食",
+    "夕食",
+    "ディナー",
+    "料理",
+    "レストラン",
+    "食堂",
+    "居酒屋",
+    "カフェ",
+    "そば",
+    "ラーメン",
+    "定食",
+    "food",
+    "restaurant",
+    "lunch",
+    "dinner",
+    "cafe",
+    "eat"
+   ],
+   "broader": []
+  },
+  {
+   "id": "shop",
+   "ja": "商店",
+   "en": "shops",
+   "type": "domain",
+   "aliases": [
+    "商店",
+    "店舗",
+    "買い物",
+    "お店",
+    "コンビニ",
+    "スーパー",
+    "薬局",
+    "shop",
+    "shops",
+    "store",
+    "shopping"
+   ],
+   "broader": []
+  },
+  {
+   "id": "population",
+   "ja": "人口・世帯",
+   "en": "population",
+   "type": "statistic",
+   "aliases": [
+    "人口",
+    "世帯",
+    "世帯数",
+    "住民数",
+    "実質人口",
+    "面積",
+    "population",
+    "households"
+   ],
+   "broader": []
+  }
+ ]
+}

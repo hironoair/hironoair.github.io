@@ -101,9 +101,9 @@ window.HIRONO_SHOPS = [
     "closedEn": "Tue + one day/month",
     "member": true,
     "coupon": true,
-    "lat": 37.2141839,
-    "lng": 140.9951452,
-    "precision": "published",
+    "lat": 37.214274,
+    "lng": 140.994944,
+    "precision": "facility",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004421.html",
     "state": "coupon"
   },
@@ -121,7 +121,7 @@ window.HIRONO_SHOPS = [
     "coupon": true,
     "lat": 37.214274,
     "lng": 140.994944,
-    "precision": "published",
+    "precision": "facility",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004417.html",
     "state": "coupon"
   },
@@ -353,11 +353,12 @@ window.HIRONO_SHOPS = [
     "closedEn": "Sun",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.2113127,
+    "lng": 140.99808225,
+    "precision": "published",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168877/"
   },
   {
     "id": "S021",
@@ -371,29 +372,31 @@ window.HIRONO_SHOPS = [
     "closedEn": "Sun",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.23209646,
+    "lng": 140.99913123,
+    "precision": "published",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730169007/"
   },
   {
     "id": "S022",
     "name": "丸屋酒店",
     "en": "Maruya Liquor Store",
     "category": "grocery",
-    "address": "下浅見川築地3-1",
+    "address": "下浅見川築地（番地は資料間で相違）",
     "phone": "0240-27-2331",
     "hours": "08:30–18:00",
     "closed": "日・祝",
     "closedEn": "Sun, holidays",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.21191263,
+    "lng": 140.99818221,
+    "precision": "approximate",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168857/"
   },
   {
     "id": "S023",
@@ -407,11 +410,12 @@ window.HIRONO_SHOPS = [
     "closedEn": "Sat, Sun, holidays",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.21071555,
+    "lng": 140.99732684,
+    "precision": "published",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168875/"
   },
   {
     "id": "S024",
@@ -492,15 +496,15 @@ window.HIRONO_SHOPS = [
     "category": "retail",
     "address": "下浅見川広長100-5",
     "phone": "0240-27-2265",
-    "hours": "平日 08:15–18:15 / 土 08:15–12:15",
-    "closed": "日・祝・盆・年末年始",
-    "closedEn": "Sun, holidays, Obon, New Year",
+    "hours": "月–金 08:30–18:00 / 土 09:00–12:00",
+    "closed": "日・祝",
+    "closedEn": "Sun, holidays",
     "member": true,
     "coupon": true,
     "lat": null,
     "lng": null,
     "precision": "none",
-    "source": null,
+    "source": "https://hirono-pharmacy.jp/about/shop/",
     "state": "coupon"
   },
   {
@@ -551,11 +555,12 @@ window.HIRONO_SHOPS = [
     "closedEn": "",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.21978376,
+    "lng": 141.00230981,
+    "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0000493031_ipclm/"
   },
   {
     "id": "S032",
@@ -569,11 +574,12 @@ window.HIRONO_SHOPS = [
     "closedEn": "",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.22527373,
+    "lng": 141.00238715,
+    "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0060594577_ipclm/"
   },
   {
     "id": "S033",
@@ -587,11 +593,12 @@ window.HIRONO_SHOPS = [
     "closedEn": "",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.19531905,
+    "lng": 140.99892799,
+    "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0063420632_ipclm/"
   },
   {
     "id": "S034",
@@ -623,11 +630,12 @@ window.HIRONO_SHOPS = [
     "closedEn": "Check hours",
     "member": true,
     "coupon": true,
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.2116437,
+    "lng": 140.9995559,
+    "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
-    "state": "coupon"
+    "state": "coupon",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0059415599_ipclm/"
   },
   {
     "id": "S036",

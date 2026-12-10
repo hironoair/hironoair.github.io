@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "maxPages": 48,
+  "sources": [
+    {
+      "id": "town",
+      "host": "www.town.hirono.fukushima.jp",
+      "prefixes": [
+        "/index.html",
+        "/event_calendar.html",
+        "/chousei/introduction/",
+        "/kurashi/koutsu/",
+        "/business/shoukou/",
+        "/ijyu/",
+        "/kankousports/bunka/",
+        "/promotion/"
+      ],
+      "label": [
+        "広野町公式サイト",
+        "Hirono Town"
+      ]
+    },
+    {
+      "id": "air",
+      "host": "hironoart.net",
+      "prefixes": [
+        "/"
+      ],
+      "label": [
+        "広野AIR公式サイト",
+        "Hirono AIR"
+      ]
+    },
+    {
+      "id": "kousha",
+      "host": "www.hirono-kousha.com",
+      "prefixes": [
+        "/"
+      ],
+      "label": [
+        "広野町振興公社",
+        "Hirono Promotion Corporation"
+      ]
+    },
+    {
+      "id": "chamber",
+      "host": "hirono-shokokai.com",
+      "prefixes": [
+        "/"
+      ],
+      "label": [
+        "広野町商工会",
+        "Hirono Chamber of Commerce"
+      ]
+    }
+  ],
+  "seeds": [
+    {
+      "url": "https://www.town.hirono.fukushima.jp/index.html",
+      "title": "広野町公式ウェブサイト",
+      "titleEn": "Hirono Town official website",
+      "source": "town",
+      "tags": [
+        "population",
+        "news"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/chousei/introduction/1002277.html",
+      "title": "広野町の概要",
+      "titleEn": "Hirono Town overview",
+      "source": "town",
+      "tags": [
+        "area",
+        "geography"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/chousei/introduction/1002279.html",
+      "title": "人口・世帯",
+      "titleEn": "Population and households (historical statistics)",
+      "source": "town",
+      "tags": [
+        "population"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/event_calendar.html",
+      "title": "イベントカレンダー",
+      "titleEn": "Official event calendar",
+      "source": "town",
+      "tags": [
+        "events"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/kurashi/koutsu/index.html",
+      "title": "交通",
+      "titleEn": "Local transport",
+      "source": "town",
+      "tags": [
+        "transport"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/kurashi/koutsu/1003700/1001821.html",
+      "title": "町民バス時刻表",
+      "titleEn": "Municipal bus timetable",
+      "source": "town",
+      "tags": [
+        "bus",
+        "transport"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/chousei/introduction/1002275.html",
+      "title": "アクセス情報",
+      "titleEn": "Access information",
+      "source": "town",
+      "tags": [
+        "rail",
+        "transport"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/business/shoukou/index.html",
+      "title": "商工",
+      "titleEn": "Commerce and industry",
+      "source": "town",
+      "tags": [
+        "commerce"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/business/shoukou/1002673.html",
+      "title": "広野町商工会会員事業者マップ（2025年1月31日）",
+      "titleEn": "Chamber of commerce directory (31 Jan 2025)",
+      "source": "town",
+      "tags": [
+        "commerce"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/ijyu/001.html",
+      "title": "広野を知る",
+      "titleEn": "About Hirono",
+      "source": "town",
+      "tags": [
+        "geography",
+        "living"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+      "title": "生活環境",
+      "titleEn": "Living environment",
+      "source": "town",
+      "tags": [
+        "living"
+      ]
+    },
+    {
+      "url": "https://www.town.hirono.fukushima.jp/kankousports/bunka/1002968/1004885.html",
+      "title": "二地域居住アーティスト・イン・レジデンス2023",
+      "titleEn": "Artist in residence 2023",
+      "source": "town",
+      "tags": [
+        "art"
+      ]
+    },
+    {
+      "url": "https://hironoart.net/about",
+      "title": "広野アーティスト・イン・レジデンスについて",
+      "titleEn": "About Hirono AIR",
+      "source": "air",
+      "tags": [
+        "art"
+      ]
+    },
+    {
+      "url": "https://hironoart.net/projects",
+      "title": "これまでの取り組み",
+      "titleEn": "Past projects of Hirono AIR",
+      "source": "air",
+      "tags": [
+        "art"
+      ]
+    },
+    {
+      "url": "https://hironoart.net/opencall20262027",
+      "title": "令和8年度 広野アーティスト・イン・レジデンス公募",
+      "titleEn": "FY2026 Hirono AIR open call",
+      "source": "air",
+      "tags": [
+        "art",
+        "opencall"
+      ]
+    },
+    {
+      "url": "https://hironoart.net/",
+      "title": "広野アーティスト・イン・レジデンス",
+      "titleEn": "Hirono Artist in Residence",
+      "source": "air",
+      "tags": [
+        "art",
+        "events"
+      ]
+    },
+    {
+      "url": "https://www.hirono-kousha.com/",
+      "title": "広野町振興公社",
+      "titleEn": "Hirono Town Promotion Corporation",
+      "source": "kousha",
+      "tags": [
+        "park",
+        "events"
+      ]
+    },
+    {
+      "url": "https://www.hirono-kousha.com/about/company/",
+      "title": "会社情報",
+      "titleEn": "Company information",
+      "source": "kousha",
+      "tags": [
+        "park"
+      ]
+    },
+    {
+      "url": "https://hirono-shokokai.com/",
+      "title": "広野町商工会",
+      "titleEn": "Hirono Chamber of Commerce",
+      "source": "chamber",
+      "tags": [
+        "commerce"
+      ]
+    }
+  ]
+}

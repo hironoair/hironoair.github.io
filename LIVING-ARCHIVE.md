@@ -9,3 +9,5 @@
 - Googleスプレッドシートの公開CSV連携は config.js に承認済みURLを設定した場合のみ有効。
 
 Actions: https://github.com/hironoair/hironoair.github.io/actions
+
+- 潮位表は公式の年次データを検証し、変更時のみ archive/ に保存します（年次表の取得に失敗した場合は既存キャッシュを保持）。初期キャッシュは2026年12月10–15日分。GitHub Actions の書き込み権限が必要です。

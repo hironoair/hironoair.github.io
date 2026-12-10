@@ -6,6 +6,7 @@ const report={checkedAt:new Date().toISOString(),errors:[],warnings:[],counts:{}
 const err=m=>report.errors.push(m),warn=m=>report.warnings.push(m);
 const read=p=>fs.readFileSync(p,'utf8');
 try{const out=execFileSync(process.execPath,['scripts/test-navigator.mjs'],{encoding:'utf8',timeout:20000});report.navigator=out.trim()}catch(e){err('Navigator regression: '+String(e.stderr||e.message).slice(0,2000))}
+try{const out=execFileSync(process.execPath,['scripts/test-web-knowledge.mjs'],{encoding:'utf8',timeout:20000});report.webKnowledge=out.trim()}catch(e){err('Web knowledge regression: '+String(e.stderr||e.message).slice(0,2000))}
 const context=vm.createContext({window:{}});
 for(const p of ['data.js','shops-data.js','heritage-data.js','config.js']){try{vm.runInContext(read(p),context,{filename:p})}catch(e){err(p+': '+e.message)}}
 const w=context.window,works=w.HIRONO_DATA?.works||[],shops=w.HIRONO_SHOPS||[],sites=w.HIRONO_HERITAGE?.sites||[];

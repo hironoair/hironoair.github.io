@@ -1,0 +1,63 @@
+name: Hirono Knowledge Build
+# Compiles knowledge/kb.json (units, concepts, knowledge graph, timeline) from the site data,
+# curator-approved texts and the concept dictionary. No network access, no paid API, no model.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data.js'
+      - 'shops-data.js'
+      - 'heritage-data.js'
+      - 'config.js'
+      - 'knowledge/editorial.json'
+      - 'knowledge/concepts.json'
+      - 'intelligence-text.js'
+      - 'intelligence-retrieval.js'
+      - 'intelligence-mind.js'
+      - 'intelligence-verify.js'
+      - 'scripts/build-knowledge.mjs'
+      - 'scripts/test-cognition.mjs'
+      - 'scripts/eval-intelligence.mjs'
+      - 'eval/cases.json'
+      - '.github/workflows/knowledge-build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: living-archive
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile knowledge base
+        run: node scripts/build-knowledge.mjs
+      - name: Regression tests and evaluation gates
+        run: |
+          node scripts/test-intelligence.mjs
+          node scripts/test-cognition.mjs --strict
+          node scripts/eval-intelligence.mjs --check
+      - name: Commit compiled knowledge only
+        run: |
+          git add knowledge/kb.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "hironoair-living-archive[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild Hirono knowledge base"
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hirono-knowledge-eval
+          path: eval/report.md
+          if-no-files-found: warn
+          retention-days: 14

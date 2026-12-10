@@ -24,7 +24,8 @@ jobs:
         with:
           node-version: '22'
       - name: Validate data, links and upstream feeds
-        run: node scripts/audit.mjs ${{ github.event_name == 'push' && '' || '--online' }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then node scripts/audit.mjs; else node scripts/audit.mjs --online; fi
       - name: Retain health report
         if: always()
         uses: actions/upload-artifact@v4
@@ -33,3 +34,25 @@ jobs:
           path: audit-output/health.json
           if-no-files-found: warn
           retention-days: 30
+  tide-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh verified annual JMA tide tables
+        run: node scripts/cache-tide.mjs
+      - name: Commit only changed tide tables
+        run: |
+          git add archive/tide-*.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "hironoair-living-archive[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh official Onahama tide table cache"
+          git push origin HEAD:main

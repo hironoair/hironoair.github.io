@@ -14,6 +14,7 @@
   const tr = (a, b) => lang === 'ja' ? a : b;
   let worker = null, state = 'idle', compatible = false, adapterInfo = null, turnId = 0, current = null;
   let kb = null, web = null, index = null, loaded = false, loadPromise = null, legacy = false;
+  let libraryUnits = [], libraryState = 'pending';
   const memory = new M.Memory();
   const pending = new Map(); // generation id → {resolve, onPartial}
   const metrics = [];        // page-local measurements (eval mode); never sent anywhere
@@ -94,10 +95,43 @@
   async function getJSON(url, limit = 3_000_000) {
     try { const r = await fetch(url, {credentials: 'omit', cache: 'no-cache'}); if (!r.ok) return null; const t = await r.text(); return t.length <= limit ? JSON.parse(t) : null; } catch { return null; }
   }
+  // Knowledge Library v1.0: gzip-compressed V5.1 extraUnits, no new model or user-data storage.
+  async function getLibrary() {
+    try {
+      const r = await fetch('knowledge/library-units.json.gz', {credentials: 'omit', cache: 'no-cache'});
+      if (!r.ok) throw new Error('Library HTTP ' + r.status);
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      if (bytes.length > 2_000_000) throw new Error('Library size limit');
+      const raw = bytes[0] === 31 && bytes[1] === 139
+        ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+        : new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+      if (raw.length > 3_000_000) throw new Error('Library decoded size limit');
+      const rows = JSON.parse(raw);
+      if (!Array.isArray(rows) || rows.length !== 782 || new Set(rows.map(u => u.id)).size !== 782 ||
+          rows.some(u => !u || !/^HIR-/.test(u.id) || !['ja','en'].includes(u.lang) || typeof u.text !== 'string' ||
+            typeof u.sourceLabel !== 'string' || !u.library || u.kind !== 'editorial') ||
+          rows.filter(u => u.lang === 'ja').length !== 391) throw new Error('Library schema mismatch');
+      libraryState = 'ready';
+      return rows.map(u => {
+        const ja = u.lang === 'ja', c = u.library.confidence, e = u.library.epistemic_type;
+        const caveat = c === 'recorded_in_repository_unrechecked' ? (ja ? '・既存記録、未再照合' : ' · repository record, not rechecked')
+          : c === 'low_single_source' ? (ja ? '・単一資料、要確認' : ' · single source, verify')
+          : c === 'not_available' ? (ja ? '・資料不足' : ' · insufficient documentation') : '';
+        const label = e === 'documented_tradition' ? (ja ? '【伝承】' : '[Recorded tradition] ')
+          : e === 'unknown' ? (ja ? '【不明】' : '[Unknown] ') : '';
+        return {...u, sourceLabel: u.sourceLabel + caveat, text: label + u.text};
+      });
+    } catch (err) {
+      libraryState = 'failed';
+      console.warn('Hirono Knowledge Library unavailable; keeping existing sources.', err);
+      return [];
+    }
+  }
   async function knowledge() {
     if (loadPromise) return loadPromise;
     loadPromise = (async () => {
-      const [k, w] = await Promise.all([getJSON('knowledge/kb.json'), (async () => { try { return await window.HironoWebKnowledge?.load(); } catch { return null; } })()]);
+      const [k, w, units] = await Promise.all([getJSON('knowledge/kb.json'), (async () => { try { return await window.HironoWebKnowledge?.load(); } catch { return null; } })(), getLibrary()]);
+      libraryUnits = units;
       kb = k && k.version === 2 && Array.isArray(k.units) ? k : null;
       web = w;
       if (!kb) { // fallback: V5 runtime corpus (keeps the AI usable if the compiled index is missing)
@@ -112,13 +146,15 @@
   }
   function rebuild() {
     if (!kb) return;
-    index = R.createIndex(kb, {lang, preview: !!window.HIRONO_CONFIG?.preview, extraUnits: R.webUnits(web, lang)});
+    index = R.createIndex(kb, {lang, preview: !!window.HIRONO_CONFIG?.preview, extraUnits: [...R.webUnits(web, lang), ...libraryUnits.filter(u => u.lang === lang)]});
     renderKnowledge();
   }
   function renderKnowledge() {
     $('hi-knowledge-count').textContent = loaded && index
       ? tr(`検索単位：${index.stats.units}件・概念${index.concepts.size}・関係${(kb.edges || []).length}${legacy ? '（簡易モード）' : ''}`, `Searchable units: ${index.stats.units}, concepts ${index.concepts.size}, relations ${(kb.edges || []).length}${legacy ? ' (fallback mode)' : ''}`)
       : tr('資料はAIの有効化後に読み込みます。', 'Sources load after enabling AI.');
+    if (loaded && libraryState === 'ready') $('hi-knowledge-count').textContent += tr(' ／ Knowledge Library v1.0：391件（日英各391件）', ' / Knowledge Library v1.0: 391 units per language');
+    if (loaded && libraryState === 'failed') $('hi-knowledge-count').textContent += tr(' ／ 追加ライブラリを読み込めませんでした。既存資料で動作しています。', ' / Additional library could not load; using existing sources.');
     $('hi-editorial').replaceChildren(...(kb?.docs || []).map(d => { const li = document.createElement('li'); li.textContent = d.title + ' — ' + d.source + (d.date ? ' · ' + d.date : ''); return li; }));
   }
 

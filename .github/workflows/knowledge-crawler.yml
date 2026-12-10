@@ -1,0 +1,56 @@
+name: Hirono Knowledge Crawler
+on:
+  schedule:
+    - cron: '23 5,13,21 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'knowledge-sources.json'
+      - 'knowledge-seed.json'
+      - 'navigator-web.js'
+      - 'scripts/crawl-knowledge.py'
+      - 'scripts/test-web-knowledge.mjs'
+      - 'scripts/test-crawler.py'
+      - '.github/workflows/knowledge-crawler.yml'
+permissions:
+  contents: read
+concurrency:
+  group: living-archive
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate dialogue and crawler
+        run: |
+          node scripts/test-navigator.mjs
+          node scripts/test-web-knowledge.mjs
+          python -m py_compile scripts/crawl-knowledge.py scripts/test-crawler.py
+          python scripts/test-crawler.py
+      - name: Crawl allowed public websites
+        run: python scripts/crawl-knowledge.py
+      - name: Validate index and commit data only
+        run: |
+          node -e 'const fs=require("fs"), e=require("./navigator-web.js"); if(!e.validateIndex(JSON.parse(fs.readFileSync("archive/web-index.json","utf8")))) process.exit(1)'
+          git add archive/web-index.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "hironoair-living-archive[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh official web knowledge index"
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hirono-knowledge-index
+          path: archive/web-index.json
+          if-no-files-found: warn
+          retention-days: 14

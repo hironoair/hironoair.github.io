@@ -192,13 +192,37 @@
     }
     return lines.join('\n');
   }
+  // Artist-supplied artwork descriptions: answer specific fields from the matching
+  // primary source rather than treating every "who" question as authorship.
+  function artistSource(q){
+    const fold=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+    const v=fold(q);
+    if(/現在|どこ|場所|鑑賞|展示中|営業|住所|アクセス|where|location|address|currently|open/i.test(q))return null;
+    if(!/制作|素材|技法|サイズ|大きさ|寸法|内容|解説|意味|背景|共同|協働|朗読|箏|ピアノ|詩|音楽|誰|いつ|年|何|教え|について|created|made|material|medium|size|dimension|collaborat|perform|read|poet|piano|koto|who|when|what|about|describe/i.test(q))return null;
+    const works=(window.HIRONO_DATA?.works||[]).filter(w=>w.content_source_verified==='yes'&&[w.title_ja,w.title_en].some(n=>n&&v.includes(fold(n))));
+    if(works.length!==1)return null;
+    const w=works[0], doc='TXT-ROY-'+w.work_id+'-'+lang.toUpperCase();
+    const units=index.units.filter(u=>u.doc===doc&&u.lang===lang);
+    if(!units.length)return null;
+    const text=units.map(u=>u.text).join(lang==='ja'?' ':' ');
+    const item={n:1,title:lang==='ja'?w.title_ja:w.title_en,url:units[0].url,label:tr('作家公式資料・2026-12-10参照','Artist primary source · accessed 2026-12-10'),text};
+    let answer=lang==='ja'?w.description_ja:w.description_en;
+    if(w.work_id==='W-0014'){
+      if(/朗読|reading|narrat|reader/i.test(q))answer=tr('朗読は坂城日日です。','The reading is by Hibi SAKAKI.');
+      else if(/箏|琴|koto/i.test(q))answer=tr('箏は中しま りんです。','The koto is played by Rin NAKASHIMA.');
+      else if(/ピアノ|piano/i.test(q))answer=tr('ピアノは後藤魂です。','The piano is played by Tamashi GOTO.');
+    }
+    return {text:answer+' [1]',items:[item]};
+  }
   async function ask(q){
     q=String(q||'').trim().slice(0,600);if(!q||state!=='ready')return;
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
     try{
+      const primary=artistSource(q);
+      if(primary){add('assistant',primary.text,{route:'direct',items:primary.items});return;}
       const stat=statistics(q);
       if(stat){add('assistant',stat.text,{route:stat.items.length?'aggregate':'abstain',items:stat.items});return;}
-      const turn=M.respond(q,{index,memory,lang,device});
+      const turn=M.respond(q.replace(/ロイ[・･\s]?タロウ/g,'Roy Taro'),{index,memory,lang,device});
       const items=enrich(turn.evidence.items);
       let a=turn.answer;
       if(turn.frame.primary==='meta')a={text:tr('V6は大規模言語モデルを使わず、資料検索・知識グラフ・記号処理・統計計算で回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V6 composes answers using retrieval, a knowledge graph, symbolic processing and statistics without a large language model. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
@@ -219,5 +243,5 @@
   $('hi-retry').onclick=start;
   window.addEventListener('pagehide',()=>{memory.reset();$('hi-log').replaceChildren();});
   labels();start();
-  window.HironoIntelligenceV6={get index(){return index;},statistics,compose};
+  window.HironoIntelligenceV6={get index(){return index;},statistics,compose,artistSource};
 })();

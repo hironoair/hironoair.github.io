@@ -1,0 +1,8 @@
+facility_id,category,name_ja,name_en,lat,lng,coord_type,coord_verified,area_ja,related_work_ids
+F-001,station,JR常磐線 広野駅,Hirono Station (JR Joban Line),37.21222,140.99917,wp_area_center,no,広野駅周辺,
+F-002,public_facility,ひろの未来館,Hirono Mirai-kan,37.21223,140.99477,wp_area_center,no,ひろの未来館周辺,W-0001;W-0002;W-0003;W-0004;W-0008
+F-003,public_facility,広野町役場,Hirono Town Office,37.2145,140.99462,sheet_work_coord,no,ひろの未来館周辺,W-0005;W-0006;W-0007
+F-004,park,二ツ沼総合公園,Futatsunuma Park,37.2340,141.0000,wp_area_center,no,二ツ沼総合公園,
+F-005,venue,二ツ沼総合公園 パークギャラリー,Futatsunuma Park Gallery,,,none,no,二ツ沼総合公園,
+F-006,station,JR常磐線 Jヴィレッジ駅,J-Village Station (JR Joban Line),,,none,no,二ツ沼総合公園,
+F-007,highway_ic,常磐自動車道 広野IC,Hirono IC (Joban Expressway),,,none,no,,

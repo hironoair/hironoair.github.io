@@ -8,7 +8,26 @@ assert.ok(rows.some(x=>x.id==='TXT-TEST-1'));assert.ok(!rows.some(x=>x.id.starts
 for(const [q,ids] of [['中華料理 かなめ',['S006']],['酉小屋と現代アートの関係は？',['W-0009','W-0010']],['下北迫地蔵尊について',['H001']],['Roy Taroの作品',['W-0002','W-0003','W-0004']]])assert.ok(K.retrieve(rows,q).some(r=>ids.includes(r.id)),q);
 assert.equal(K.retrieve(rows,'宇宙の年齢').length,0);assert.equal(K.retrieve(rows,'余白のアートフェアはどこで開催する').length,0);
 const h=[rows.find(r=>r.id==='H001')];assert.ok(K.verify('1788年に建立された。[1]',h));assert.ok(!K.verify('9999年に建立された。[1]',h));assert.ok(!K.verify('1788年に建立された。[2]',h));assert.ok(!K.verify('1788年に建立された。',h));
-const html=fs.readFileSync('intelligence.html','utf8'),ui=fs.readFileSync('intelligence.js','utf8'),worker=fs.readFileSync('intelligence-worker.js','utf8');new vm.Script(ui);new vm.Script(worker);
-assert.ok(html.includes('id="hi-consent"'));assert.ok(html.includes('id="hi-enable"'));assert.ok(!html.includes('intelligence-worker.js'));assert.ok(ui.includes("!$('hi-consent').checked"));assert.ok(worker.includes('CreateMLCEngine'));assert.ok(worker.includes('deleteModelAllInfoInCache'));
+const html=fs.readFileSync('intelligence.html','utf8'),ui=fs.readFileSync('intelligence-v6.js','utf8');new vm.Script(ui);
+assert.ok(html.includes('intelligence-v6.js'));assert.ok(!/hi-consent|hi-enable|Qwen3|WebLLM|intelligence-worker\.js/.test(html));
+assert.ok(!/new Worker|navigator\.gpu|CreateMLCEngine/.test(ui));
+const {gunzipSync}=await import('node:zlib');
+const library=gunzipSync(fs.readFileSync('knowledge/library-units.json.gz')).toString('utf8');
+assert.equal(JSON.parse(library).length,782);
+const elements=new Map();
+const el=()=>({textContent:'',value:'',dataset:{},children:[],append(...xs){this.children.push(...xs)},replaceChildren(...xs){this.children=xs},scrollHeight:0,scrollTop:0});
+const document={documentElement:{},getElementById(id){if(!elements.has(id))elements.set(id,el());return elements.get(id)},querySelectorAll(){return []},createElement:el,createTextNode:x=>x};
+const vctx=vm.createContext({document,navigator:{language:'ja',languages:['ja']},localStorage:{getItem(){return null},setItem(){}},addEventListener(){},console,URL,TextDecoder,DecompressionStream,Blob,Response,
+ fetch:async p=>p==='knowledge/kb.json'?{ok:true,text:async()=>fs.readFileSync(p,'utf8')}:p==='knowledge/library-units.json.gz'?{ok:true,arrayBuffer:async()=>Uint8Array.from(fs.readFileSync(p)).buffer}:{ok:false,status:404}});
+vctx.window=vctx;
+for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
+for(let i=0;i<200&&!vctx.HironoIntelligenceV6.index;i++)await new Promise(r=>setTimeout(r,10));
+const v6=vctx.HironoIntelligenceV6;
+assert.ok(v6.index,'V6 initializes without WebGPU');
+assert.equal(v6.index.units.filter(u=>u.library&&u.lang==='ja').length,391);
+assert.match(v6.statistics('2015年と2020年の人口を比較して').text,/25\.31%/);
+assert.match(v6.statistics('2015年と2020年の人口を比較して').text,/資料間の相違/);
+elements.get('hi-question').value='酉小屋と現代アートの関係は？';await elements.get('hi-form').onsubmit({preventDefault(){}});
+assert.match(elements.get('hi-log').children.at(-1).children.map(x=>x.textContent).join('\n'),/鳥小屋|酉小屋/);
 for(const p of ['index.html','shops.html','heritage.html','weather.html','layers.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('href="intelligence.html"'),p);assert.ok(!s.includes('intelligence-worker.js')&&!s.includes('src="intelligence.js"'),p)}
-console.log('V5: source retrieval, evidence checks, opt-in and isolated navigation passed');
+console.log('V6: source retrieval, evidence checks, model-free initialization, census comparison and isolated navigation passed');

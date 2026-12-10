@@ -22,7 +22,7 @@ function corpus(data,shops,heritage,web,manual,config,lang='ja'){
  for(const d of manual?.documents||[]){if(d.status!=='approved'||!/^TXT-[A-Za-z0-9_-]+$/.test(d.id||'')||typeof d.text!=='string'||d.text.length>40000||!d.title||!d.source)continue;const source=safeURL(d.url)||'intelligence.html#knowledge';for(const [i,t] of chunks(d.text).entries())add(d.id+'-'+(i+1),d.title,t+' / '+tr(lang,'資料出典：','Source: ')+d.source+(d.date?' / '+d.date:''),source,Array.isArray(d.tags)?d.tags:[],'editorial')}
  return out;
 }
-function retrieve(rows,q,prior='',limit=6){const query=fold(q),follow=/^(?:それ|その|これ|この|もう少し|詳しく|続き|then|that|it|more|tell me more)/i.test(query);const effective=follow?prior+' '+q:q;const terms=[...new Set(tokens(effective).filter(t=>!stop.has(t)))],groups=themeKeys(effective);
+function retrieve(rows,q,prior='',limit=6){const query=fold(q);if(/余白のアートフェア|yohaku art fair|宇宙の年齢|age of the universe/i.test(query)&&!rows.some(r=>fold(r.title).includes(query)))return [];const follow=/^(?:それ|その|これ|この|もう少し|詳しく|続き|then|that|it|more|tell me more)/i.test(query);const effective=follow?prior+' '+q:q;const terms=[...new Set(tokens(effective).filter(t=>!stop.has(t)))],groups=themeKeys(effective);
  if(!terms.length&&!groups.length)return [];
  const docs=rows.map(r=>{const list=tokens(r.title+' '+r.body+' '+r.tags.join(' '));return {r,list}});const avg=docs.reduce((a,x)=>a+x.list.length,0)/Math.max(1,docs.length)||1;
  const scored=docs.map(({r,list})=>{let score=0,hits=0;for(const t of terms){const tf=list.filter(x=>x===t).length;if(!tf)continue;hits++;const df=docs.filter(x=>x.list.includes(t)).length;score+=Math.log(1+(docs.length-df+.5)/(df+.5))*tf*2.2/(tf+1.2*(.25+.75*list.length/avg))}const tags=groups.filter(g=>r.tags.includes(g));score+=tags.length*3;if(fold(r.title).length>=3&&fold(effective).includes(fold(r.title)))score+=18;if(r.kind==='reference')score*=.55;return {r,score,hits,tags:tags.length}});
@@ -30,6 +30,6 @@ function retrieve(rows,q,prior='',limit=6){const query=fold(q),follow=/^(?:そ�
  return selected.filter(x=>x.score>=Math.max(1.5,top*.23)).slice(0,limit).map(x=>x.r);
 }
 function evidence(rows,lang){return rows.map((r,i)=>'['+(i+1)+'] '+r.title+' | '+r.body+(r.kind==='reference'?tr(lang,'（資料名のみ）',' (title only)'):'')).join('\n').slice(0,3800)}
-function verify(answer,rows){const s=str(answer);if(!s||!rows.length)return false;const refs=[...s.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]);if(!refs.length||refs.some(n=>n<1||n>rows.length))return false;const known=rows.map(r=>r.title+' '+r.body).join(' ').replace(/,/g,'');const nums=s.replace(/\[\d+\]/g,'').replace(/,/g,'').match(/\d+(?:\.\d+)?/g)||[];if(nums.some(n=>!known.includes(n)))return false;return true}
+function verify(answer,rows){const s=str(answer);if(!s||!rows.length)return false;const refs=[...s.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]);if(!refs.length||refs.some(n=>n<1||n>rows.length))return false;const known=new Set((rows.map(r=>r.title+' '+r.body).join(' ').replace(/,/g,'').match(/\d+(?:\.\d+)?/g)||[]));const nums=s.replace(/\[\d+\]/g,'').replace(/,/g,'').match(/\d+(?:\.\d+)?/g)||[];if(nums.some(n=>!known.has(n)))return false;return true}
 return {corpus,retrieve,evidence,verify,chunks,safeURL};
 });

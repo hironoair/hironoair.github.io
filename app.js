@@ -6,6 +6,7 @@ lang=browserLang();
 // Explicit language choices override the browser default on subsequent visits.
 try{const saved=localStorage.getItem('hirono-lang');if(saved==='ja'||saved==='en')lang=saved}catch{}
 const tr=(ja,en)=>lang==='ja'?ja:en;
+window.hironoNavigatorWorks=()=>data.works.filter(visible);
 const areas=[['二ツ沼総合公園','Futatsunuma Park','#2f7a5b'],['広野駅周辺','Around Hirono Station','#c0602c'],['ひろの未来館周辺','Around Hirono Mirai-kan','#3d5a9e']];
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

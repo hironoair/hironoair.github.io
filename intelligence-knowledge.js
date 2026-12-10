@@ -1,0 +1,35 @@
+'use strict';
+(function(root,factory){const api=factory();if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.HironoIntelligenceKnowledge=api})(typeof globalThis!=='undefined'?globalThis:this,()=>{
+const str=s=>String(s??'').replace(/\s+/g,' ').trim();
+const fold=s=>str(s).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const tr=(lang,a,b)=>lang==='ja'?a:b;
+const tokens=s=>{const t=fold(s).match(/[a-z0-9]+|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]+/gu)||[];return t.flatMap(w=>/^[a-z0-9]+$/.test(w)?[w]:Array.from({length:Math.max(0,w.length-1)},(_,i)=>w.slice(i,i+2)))};
+const stop=new Set(['広野','野町','につ','つい','いて','教え','えて','くだ','ださ','さい','です','ます','とは','たい','ある','どこ','どの','what','where','how','the','is','in','of','about','tell','me','hirono','town']);
+const themes=[['art',['作品','作家','アート','芸術','展示','絵画','art','artwork','artist','painting','exhibition']],['heritage',['史跡','歴史','文化','祭事','信仰','寺院','神社','地蔵','遺跡','history','heritage','culture','festival','temple','shrine']],['shop',['飲食','食事','ランチ','夕食','店舗','商店','料理','restaurant','food','lunch','dinner','shop']],['ritual',['酉小屋','とりごや','torigoya']],['geo',['地形','自然','地理','公園','海岸','山','geography','landscape','nature','park']],['population',['人口','世帯','population','households']]];
+function themeKeys(q){return themes.filter(([,ws])=>ws.some(w=>fold(q).includes(fold(w)))).map(([k])=>k)}
+function safeURL(v){try{const u=new URL(v,'https://hironoair.github.io/');return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+function chunks(s,max=650){const out=[];let text=String(s??'').trim();while(text.length){let n=Math.min(text.length,max);if(n<text.length){const k=Math.max(text.lastIndexOf('\n',n),text.lastIndexOf('。',n),text.lastIndexOf('. ',n));if(k>max*.5)n=k+1}out.push(text.slice(0,n));text=text.slice(n).trimStart()}return out}
+function corpus(data,shops,heritage,web,manual,config,lang='ja'){
+ const out=[];const add=(id,title,body,url,tags,kind='fact')=>{if(!title||!body)return;out.push({id,title:str(title),body:str(body).slice(0,900),url:safeURL(url),tags,kind})};
+ const j=(x,k)=>x[k+'_'+lang]||x[k+'_ja']||x[k+'_en']||'';
+ for(const w of data?.works||[]){if(!['public','approximate','archive_only'].includes(w.map_visibility)||(!config?.preview&&w.publication_verified!=='yes'))continue;const note=j(w,'archive_note');const status=w.map_visibility==='archive_only'?tr(lang,'アーカイブ。現地鑑賞を保証しない。','Archive; not confirmed viewable.'):tr(lang,'設置・公開状況は未確認。','Installation/access unconfirmed.');add(w.work_id,j(w,'title'),[j(w,'title'),j(w,'artist_name'),w.residency_fy?tr(lang,'レジデンス年度：','Residency FY: ')+w.residency_fy:'',j(w,'location_name'),j(w,'residency_theme'),note,status].filter(Boolean).join(' / '),'./?work='+encodeURIComponent(w.work_id)+'#'+encodeURIComponent(w.work_id),['art',...(note&&/酉小屋|Torigoya/i.test(note)?['ritual']:[])])}
+ for(const w of shops||[]){if(w.state==='review')continue;add(w.id,lang==='ja'?w.name:w.en,[w.name,w.en,(lang==='ja'?w.tags_ja:w.tags_en)?.join('・'),lang==='ja'?w.menu_ja:w.menu_en,w.address,w.hours,lang==='ja'?w.closed:w.closedEn,w.phone,tr(lang,'掲載情報。営業日・営業中かは未確認。','Published information; current operation unconfirmed.')].filter(Boolean).join(' / '),w.source||'shops.html#'+w.id,['shop',...(w.tags||[])])}
+ for(const w of heritage?.sites||[]){add(w.id,lang==='ja'?w.name:w.en,[w.name,w.en,lang==='ja'?w.description:w.descriptionEn,w.address,tr(lang,'見学条件は要確認。','Verify access before visiting.')].filter(Boolean).join(' / '),w.source||'heritage.html#'+w.id,['heritage',w.category])}
+ for(const f of data?.facilities||[])add(f.facility_id,j(f,'name'),[j(f,'name'),f.area_ja,tr(lang,'施設の利用条件は未確認。','Access conditions unconfirmed.')].filter(Boolean).join(' / '),'layers.html',['geo']);
+ const dates=new Map();for(const f of web?.facts||[]){if(!f?.asOf||!Number.isFinite(f.value)||!safeURL(f.url))continue;const old=dates.get(f.key);if(!old||f.asOf>old.asOf)dates.set(f.key,f)}
+ for(const [key,f] of dates){const labels={population:['住民基本台帳人口','Registered population'],households:['世帯数','Households'],actual_population:['実質人口','Actual population'],area:['面積','Area']};if(!labels[key])continue;const label=tr(lang,...labels[key]);add('FACT-'+key,label,label+': '+f.value+' '+f.unit+' / '+tr(lang,'基準日：','Reference date: ')+f.asOf+' / '+tr(lang,'現在値とは異なる場合がある。','May differ from current values.'),f.url,['population','geo',key])}
+ for(const [i,d] of (web?.documents||[]).entries()){if(!safeURL(d.url))continue;add('WEB-'+i,lang==='ja'?d.title:d.titleEn||d.title,tr(lang,'公式資料の名称のみ。本文・開催日等はこの索引では未確認。','Reference title only. Contents and dates are not verified in this index.')+' '+d.title,d.url,d.tags||[],'reference')}
+ for(const d of manual?.documents||[]){if(d.status!=='approved'||!/^TXT-[A-Za-z0-9_-]+$/.test(d.id||'')||typeof d.text!=='string'||d.text.length>40000||!d.title||!d.source)continue;const source=safeURL(d.url)||'intelligence.html#knowledge';for(const [i,t] of chunks(d.text).entries())add(d.id+'-'+(i+1),d.title,t+' / '+tr(lang,'資料出典：','Source: ')+d.source+(d.date?' / '+d.date:''),source,Array.isArray(d.tags)?d.tags:[],'editorial')}
+ return out;
+}
+function retrieve(rows,q,prior='',limit=6){const query=fold(q),follow=/^(?:それ|その|これ|この|もう少し|詳しく|続き|then|that|it|more|tell me more)/i.test(query);const effective=follow?prior+' '+q:q;const terms=[...new Set(tokens(effective).filter(t=>!stop.has(t)))],groups=themeKeys(effective);
+ if(!terms.length&&!groups.length)return [];
+ const docs=rows.map(r=>{const list=tokens(r.title+' '+r.body+' '+r.tags.join(' '));return {r,list}});const avg=docs.reduce((a,x)=>a+x.list.length,0)/Math.max(1,docs.length)||1;
+ const scored=docs.map(({r,list})=>{let score=0,hits=0;for(const t of terms){const tf=list.filter(x=>x===t).length;if(!tf)continue;hits++;const df=docs.filter(x=>x.list.includes(t)).length;score+=Math.log(1+(docs.length-df+.5)/(df+.5))*tf*2.2/(tf+1.2*(.25+.75*list.length/avg))}const tags=groups.filter(g=>r.tags.includes(g));score+=tags.length*3;if(fold(r.title).length>=3&&fold(effective).includes(fold(r.title)))score+=18;if(r.kind==='reference')score*=.55;return {r,score,hits,tags:tags.length}});
+ const selected=scored.filter(x=>x.hits>=2||x.tags&&x.hits>=1||x.score>=18).sort((a,b)=>b.score-a.score||a.r.id.localeCompare(b.r.id));const top=selected[0]?.score||0;
+ return selected.filter(x=>x.score>=Math.max(1.5,top*.23)).slice(0,limit).map(x=>x.r);
+}
+function evidence(rows,lang){return rows.map((r,i)=>'['+(i+1)+'] '+r.title+' | '+r.body+(r.kind==='reference'?tr(lang,'（資料名のみ）',' (title only)'):'')).join('\n').slice(0,3800)}
+function verify(answer,rows){const s=str(answer);if(!s||!rows.length)return false;const refs=[...s.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]);if(!refs.length||refs.some(n=>n<1||n>rows.length))return false;const known=rows.map(r=>r.title+' '+r.body).join(' ').replace(/,/g,'');const nums=s.replace(/\[\d+\]/g,'').replace(/,/g,'').match(/\d+(?:\.\d+)?/g)||[];if(nums.some(n=>!known.includes(n)))return false;return true}
+return {corpus,retrieve,evidence,verify,chunks,safeURL};
+});

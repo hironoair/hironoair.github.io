@@ -86,8 +86,17 @@ class Page(html.parser.HTMLParser):
         self.body.append(s)
 TOPICS={'population':['人口','世帯','住基人口'],'area':['面積'],'geography':['地勢','地理','概要'],'events':['イベント','祭り','開催','カレンダー'],'transport':['交通','アクセス','バス','鉄道'],'bus':['町民バス','バス時刻表'],'rail':['鉄道','JR','常磐線'],'commerce':['商工会','商工','事業者'],'living':['生活環境','移住','定住'],'art':['アーティスト','アート','展覧会','作品'],'opencall':['公募','募集'],'park':['二ツ沼','公園'],'news':['お知らせ','新着']}
 def extract_facts(body,url,stamp):
-    if url!='https://www.town.hirono.fukushima.jp/index.html':return []
     s=norm(body)
+    if url=='https://www.town.hirono.fukushima.jp/chousei/introduction/1002277.html':
+        d=re.search(r'更新日\s*(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日',s)
+        v=re.search(r'面積\s*(\d{1,3}(?:\.\d+)?)\s*平方キロメートル',s)
+        if not d or not v:return []
+        try:date=dt.date(*map(int,d.groups()))
+        except ValueError:return []
+        n=float(v[1])
+        if date<=dt.datetime.now(JST).date() and 10<=n<=500:return [dict(key='area',value=n,unit='km²',kind='area',asOf=date.isoformat(),checkedAt=stamp,url=url,source='town')]
+        return []
+    if url!='https://www.town.hirono.fukushima.jp/index.html':return []
     # Require explicit date in the population table, not the crawl date.
     match=re.search(r'戸籍のまど\s*令和\s*(\d+)年\s*(\d+)月末現在(.{0,180})',s)
     if not match:return []
@@ -101,6 +110,10 @@ def extract_facts(body,url,stamp):
         if v:
             n=int(v[1].replace(',',''))
             if 100<=n<=100000:result.append(dict(key=key,value=n,unit=unit,kind=kind,asOf=date.isoformat(),checkedAt=stamp,url=url,source='town'))
+    actual=re.search(r'実質人口\s*([\d,]+)\s*人\s*[（(]\s*(\d+)月末現在\s*[）)]',s)
+    if actual and int(actual[2])==m:
+        n=int(actual[1].replace(',',''))
+        if 100<=n<=100000:result.append(dict(key='actual_population',value=n,unit='人',kind='actual_population',asOf=date.isoformat(),checkedAt=stamp,url=url,source='town'))
     return result
 def main():
     previous={}

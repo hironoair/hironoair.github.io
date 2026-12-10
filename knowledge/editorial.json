@@ -1,4 +1,313 @@
 {
   "version": 1,
-  "documents": []
+  "documents": [
+    {
+      "id": "TXT-ROY-W-0003-JA",
+      "title": "山をめぐる視点",
+      "lang": "ja",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "山をめぐる視点は広野AIR 2025–26の作品。2026年制作。油彩、アクリル絵の具、麻布 · 130 × 162 cm。高倉山と広野町を歩いて描いたスケッチをもとにした、ワークショップとは独立した個人制作。絵の具を10層重ねた下地の上に、山頂から見える姥嶽権現堂の丘を描いた。伝説では姥嶽権現堂と高倉山は井戸でつながる。 現在の設置場所・鑑賞可否は公式作家資料では確認できない。",
+      "entities": [
+        "A-009",
+        "W-0003"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0003-EN",
+      "title": "Perspectives of Mountain",
+      "lang": "en",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "Perspectives of Mountain is documented in Hirono AIR 2025–26. Created in 2026. Oil and acrylic on linen · 130 × 162 cm. A solo painting developed from sketches made around Hirono and Mount Takakura, independently of the workshops. Ten paint layers form the ground for the hill of Ubadake Gongen-do seen from the summit. Local legend connects the two sites through a well. Current installation and viewing access are not confirmed by the artist's source.",
+      "entities": [
+        "A-009",
+        "W-0003"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0004-JA",
+      "title": "神話の海",
+      "lang": "ja",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "神話の海は広野AIR 2025–26の作品。2026年制作。アクリル絵の具、キャンバス（英語版では麻布と表記） · 275 × 140 cm。ふたば未来学園美術部の学生との共同制作。3回にわたり色彩、モチーフ、その掘り下げを扱った。広野の海の日の出を題材に、雲、天体、海洋生物などを通して学生同士の表現が呼応する。パレットも共同制作の過程を記録する作品として残した。 現在の設置場所・鑑賞可否は公式作家資料では確認できない。",
+      "entities": [
+        "A-009",
+        "W-0004"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0004-EN",
+      "title": "Mythical Sea",
+      "lang": "en",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "Mythical Sea is documented in Hirono AIR 2025–26. Created in 2026. Acrylic on linen (Japanese page says canvas) · 275 × 140 cm. Co-created with art club students of Futaba Future High School in three sessions on color, motifs and their development. The sunrise over Hirono's sea, clouds, celestial bodies and marine life became a shared field of expression. Palettes were retained as a record of co-creation. Current installation and viewing access are not confirmed by the artist's source.",
+      "entities": [
+        "A-009",
+        "W-0004"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0012-JA",
+      "title": "山の目",
+      "lang": "ja",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "山の目は広野AIR 2025–26の作品。2026年制作。クレヨン、紙、写真 · 300 × 110 cm。児童館の子どもたちが少人数のグループで、高倉山の写真を蜜蝋・米粉クレヨンで描いた。写真と絵を組み合わせ、山をめぐる複数の風景を構成した。 現在の設置場所・鑑賞可否は公式作家資料では確認できない。",
+      "entities": [
+        "A-009",
+        "W-0012"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0012-EN",
+      "title": "The Eye of Mountain",
+      "lang": "en",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "The Eye of Mountain is documented in Hirono AIR 2025–26. Created in 2026. Crayon, paper, photographs · 300 × 110 cm. Children at a local community center worked in small groups, drawing from photographs of Mount Takakura with beeswax and rice-flour crayons. Photographs and drawings form a composite landscape. Current installation and viewing access are not confirmed by the artist's source.",
+      "entities": [
+        "A-009",
+        "W-0012"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0013-JA",
+      "title": "それぞれの風景",
+      "lang": "ja",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "それぞれの風景は広野AIR 2025–26の作品。2026年制作。アクリル絵の具、キャンバス · 250 × 140 cm。余白のアートフェア広野での参加型ライブペインティング。Taroが描いた浅見川河口の風景に、町外から訪れた作家を含む参加者がそれぞれの視点を重ねた。 現在の設置場所・鑑賞可否は公式作家資料では確認できない。",
+      "entities": [
+        "A-009",
+        "W-0013"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0013-EN",
+      "title": "Collective Landscape",
+      "lang": "en",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "Collective Landscape is documented in Hirono AIR 2025–26. Created in 2026. Acrylic on canvas · 250 × 140 cm. Participatory live painting at Marginal Art Fair in Hirono. Participants, including visiting artists, added their own perspectives to Taro's painting of the Asami River estuary. Current installation and viewing access are not confirmed by the artist's source.",
+      "entities": [
+        "A-009",
+        "W-0013"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0014-JA",
+      "title": "夜明けの星",
+      "lang": "ja",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "夜明けの星は広野AIR 2025–26の作品。2026年制作。詩の朗読・音楽。広野を歩きながら書いた詩をCOMNALが朗読・箏・ピアノのパフォーマンスに展開し、展示ではヘッドフォンでループ再生した。詩：Roy Taro、朗読：坂城日日、箏：中しま りん、ピアノ：後藤魂。 現在の設置場所・鑑賞可否は公式作家資料では確認できない。",
+      "entities": [
+        "A-009",
+        "W-0014"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-W-0014-EN",
+      "title": "Morning Star",
+      "lang": "en",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "record",
+      "epistemic": "fact",
+      "reliability": "artist-primary-source",
+      "text": "Morning Star is documented in Hirono AIR 2025–26. Created in 2026. Poetry reading and music. COMNAL developed poetry written on Taro's walks in Hirono into a performance with voice, koto and piano. The recording was presented on headphones as a continuous loop. Poem: Roy Taro; reading: Hibi SAKAKI; koto: Rin NAKASHIMA; piano: Tamashi GOTO. Current installation and viewing access are not confirmed by the artist's source.",
+      "entities": [
+        "A-009",
+        "W-0014"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-HIRONO-STATEMENT-JA",
+      "title": "Roy Taro — 広野AIR 2025–26 制作の背景",
+      "lang": "ja",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "statement",
+      "epistemic": "statement",
+      "reliability": "artist-primary-source",
+      "text": "作家自身のステートメントによれば、広野を外から訪れた自身の視点から高倉山をめぐる多様な見方を探った。地域の伝説の調査、写真、スケッチを作品へ展開し、共同制作では参加者の表現が呼応する場をつくり、必要な場合に技法の助言をした。個々の視点が重なって新しい風景が生まれることを目指した。制作過程の映像と『夜明けの星』の音源は公式展示ページに掲載。",
+      "entities": [
+        "A-009",
+        "W-0003",
+        "W-0004",
+        "W-0012",
+        "W-0013",
+        "W-0014"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    },
+    {
+      "id": "TXT-ROY-HIRONO-STATEMENT-EN",
+      "title": "Roy Taro — Hirono AIR 2025–26 statement",
+      "lang": "en",
+      "source": "Roy Taro Official Website",
+      "url": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
+      "date": "2026-12-10",
+      "status": "approved",
+      "kind": "statement",
+      "epistemic": "statement",
+      "reliability": "artist-primary-source",
+      "text": "The artist's statement describes exploring multiple views of Mount Takakura from his perspective as a visitor. Local legends, photography and sketches informed the works. In collaborative sessions he fostered dialogue through participants' expressions, offering technical advice only when needed. The aim was to bring individual perspectives together into new landscapes. Process video and Morning Star audio are available on the exhibition page.",
+      "entities": [
+        "A-009",
+        "W-0003",
+        "W-0004",
+        "W-0012",
+        "W-0013",
+        "W-0014"
+      ],
+      "concepts": [
+        "art",
+        "air"
+      ],
+      "tags": [
+        "art",
+        "air"
+      ]
+    }
+  ]
 }

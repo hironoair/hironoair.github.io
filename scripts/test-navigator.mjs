@@ -286,6 +286,6 @@ const tests=[
     null
   ]
 ];
-let language='';for(const [lang,q,id] of tests){if(language!==lang){engine.clearContext();ctx.document.documentElement.lang=language=lang}const a=engine.answer(q);assert.ok(id?a.cards.some(c=>c.url.includes(id)):a.kind==='unknown'&&!a.cards.some(c=>/#S\\d|#H\\d|work=/.test(c.url)),q+' => '+JSON.stringify(a));}
+let language='';for(const [lang,q,id] of tests){if(language!==lang){engine.clearContext();ctx.document.documentElement.lang=language=lang}const a=engine.answer(q);assert.ok(id?a.cards.some(c=>c.url.includes(id)):a.kind==='unknown'&&!a.cards.some(c=>/#S\d|#H\d|work=/.test(c.url)),q+' => '+JSON.stringify(a));}
 const multi=engine.answer('かなめの営業時間と電話番号');assert.ok(multi.cards[0]?.detail.includes('0240-28-0580')&&multi.cards[0]?.detail.includes('11:00'));
 console.log('Navigator: '+(tests.length+1)+' regression checks passed');

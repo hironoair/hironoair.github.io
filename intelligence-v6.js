@@ -1,0 +1,223 @@
+'use strict';
+/* Hirono Intelligence V6: model-free local symbolic answer composition. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const K = window.HironoIntelligenceKnowledge, R = window.HironoRetrieval, M = window.HironoMind;
+  let lang = /^ja(?:-|$)/i.test(navigator.languages?.[0] || navigator.language || '') ? 'ja' : 'en';
+  try { const v = localStorage.getItem('hirono-lang'); if (['ja', 'en'].includes(v)) lang = v; } catch {}
+  const tr = (a, b) => lang === 'ja' ? a : b;
+  let kb=null, web=null, index=null, loaded=false, loadPromise=null, legacy=false, libraryUnits=[], libraryState='pending', state='loading';
+  const memory=new M.Memory();
+  const status=s=>$('hi-status').textContent=s;
+  const device={tier:'symbolic',evidenceChars:3200,maxTokensScale:1};
+  function ui(){
+    const ready=state==='ready';
+    $('hi-send').disabled=!ready; $('hi-question').disabled=!ready; $('hi-clear').disabled=!ready;
+    $('hi-retry').hidden=state!=='error'; $('lang').disabled=state==='asking';
+    document.querySelectorAll('#hi-suggestions button,.hi-clarify button').forEach(b=>b.disabled=!ready);
+  }
+  function labels(){
+    document.documentElement.lang=lang; document.querySelectorAll('[data-ja]').forEach(x=>x.textContent=x.dataset[lang]);
+    $('lang').textContent=tr('EN','日本語');
+    $('hi-question').placeholder=tr('広野町の歴史や芸術について…','Ask about Hirono’s history or art…');
+    const examples=tr(['酉小屋と現代アートの関係は？','2010年と2020年の人口を比較して','Roy Taroの作品は？','下北迫地蔵尊はなぜ建てられた？'],['How does Torigoya relate to contemporary art?','Compare the census population in 2010 and 2020','Works by Roy Taro','Why was Shimokitaba Jizō built?']);
+    $('hi-suggestions').replaceChildren(...examples.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);return b;}));
+    renderKnowledge();ui();
+  }
+  async function getJSON(url, limit = 3_000_000) {
+    try { const r = await fetch(url, {credentials: 'omit', cache: 'no-cache'}); if (!r.ok) return null; const t = await r.text(); return t.length <= limit ? JSON.parse(t) : null; } catch { return null; }
+  }
+  // Knowledge Library v1.0: gzip-compressed V5.1 extraUnits, no new model or user-data storage.
+  async function getLibrary() {
+    try {
+      const r = await fetch('knowledge/library-units.json.gz', {credentials: 'omit', cache: 'no-cache'});
+      if (!r.ok) throw new Error('Library HTTP ' + r.status);
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      if (bytes.length > 2_000_000) throw new Error('Library size limit');
+      const raw = bytes[0] === 31 && bytes[1] === 139
+        ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+        : new TextDecoder('utf-8', {fatal: true}).decode(bytes);
+      if (raw.length > 3_000_000) throw new Error('Library decoded size limit');
+      const rows = JSON.parse(raw);
+      if (!Array.isArray(rows) || rows.length !== 782 || new Set(rows.map(u => u.id)).size !== 782 ||
+          rows.some(u => !u || !/^HIR-/.test(u.id) || !['ja','en'].includes(u.lang) || typeof u.text !== 'string' ||
+            typeof u.sourceLabel !== 'string' || !u.library || u.kind !== 'editorial') ||
+          rows.filter(u => u.lang === 'ja').length !== 391) throw new Error('Library schema mismatch');
+      libraryState = 'ready';
+      return rows.map(u => {
+        const ja = u.lang === 'ja', c = u.library.confidence, e = u.library.epistemic_type;
+        const caveat = c === 'recorded_in_repository_unrechecked' ? (ja ? '・既存記録、未再照合' : ' · repository record, not rechecked')
+          : c === 'low_single_source' ? (ja ? '・単一資料、要確認' : ' · single source, verify')
+          : c === 'not_available' ? (ja ? '・資料不足' : ' · insufficient documentation') : '';
+        const label = e === 'documented_tradition' ? (ja ? '【伝承】' : '[Recorded tradition] ')
+          : e === 'unknown' ? (ja ? '【不明】' : '[Unknown] ') : '';
+        return {...u, sourceLabel: u.sourceLabel + caveat, text: label + u.text};
+      });
+    } catch (err) {
+      libraryState = 'failed';
+      console.warn('Hirono Knowledge Library unavailable; keeping existing sources.', err);
+      return [];
+    }
+  }
+  async function knowledge() {
+    if (loadPromise) return loadPromise;
+    loadPromise = (async () => {
+      const [k, w, units] = await Promise.all([getJSON('knowledge/kb.json'), (async () => { try { return await window.HironoWebKnowledge?.load(); } catch { return null; } })(), getLibrary()]);
+      libraryUnits = units;
+      kb = k && k.version === 2 && Array.isArray(k.units) ? k : null;
+      web = w;
+      if (!kb) { // fallback: V5 runtime corpus (keeps the AI usable if the compiled index is missing)
+        legacy = true;
+        const editorial = await getJSON('knowledge/editorial.json', 1_000_000);
+        kb = R.kbFromRows(K.corpus(window.HIRONO_DATA, window.HIRONO_SHOPS, window.HIRONO_HERITAGE, null, editorial?.version === 1 ? editorial : {documents: []}, window.HIRONO_CONFIG, lang));
+      }
+      loaded = true;
+      rebuild();
+    })();
+    await loadPromise;
+  }
+  function rebuild() {
+    if (!kb) return;
+    index = R.createIndex(kb, {lang, preview: !!window.HIRONO_CONFIG?.preview, extraUnits: [...R.webUnits(web, lang), ...libraryUnits.filter(u => u.lang === lang)]});
+    renderKnowledge();
+  }
+  function renderKnowledge() {
+    $('hi-knowledge-count').textContent = loaded && index
+      ? tr(`検索単位：${index.stats.units}件・概念${index.concepts.size}・関係${(kb.edges || []).length}${legacy ? '（簡易モード）' : ''}`, `Searchable units: ${index.stats.units}, concepts ${index.concepts.size}, relations ${(kb.edges || []).length}${legacy ? ' (fallback mode)' : ''}`)
+      : tr('知識資料を読み込み中です。', 'Loading knowledge sources.');
+    if (loaded && libraryState === 'ready') $('hi-knowledge-count').textContent += tr(' ／ Knowledge Library v1.0：391件（日英各391件）', ' / Knowledge Library v1.0: 391 units per language');
+    if (loaded && libraryState === 'failed') $('hi-knowledge-count').textContent += tr(' ／ 追加ライブラリを読み込めませんでした。既存資料で動作しています。', ' / Additional library could not load; using existing sources.');
+    $('hi-editorial').replaceChildren(...(kb?.docs || []).map(d => { const li = document.createElement('li'); li.textContent = d.title + ' — ' + d.source + (d.date ? ' · ' + d.date : ''); return li; }));
+  }
+
+  /* ---------- rendering ---------- */
+  const BADGE = {
+    canned: ['案内', 'Guide'], live: ['リアルタイム情報は対象外', 'No live data'], clarify: ['確認', 'Clarify'], direct: ['資料から直接回答', 'Direct from sources'], aggregate: ['資料を集計', 'Computed from sources'],
+    extract: ['資料の抜粋', 'Source excerpt'], abstain: ['資料不足', 'Insufficient sources'], generate: ['資料に基づく構成', 'Source-based composition'], synthesize: ['資料の比較', 'Source comparison'], reason: ['事実＋考察', 'Facts + interpretation'], creative: ['創作', 'Creative']
+  };
+  const CONF = {high: ['確度：高', 'confidence: high'], medium: ['確度：中', 'confidence: medium'], low: ['確度：低', 'confidence: low']};
+  function add(role, text, o = {}) {
+    const box = document.createElement('div');
+    box.className = 'hi-message ' + role + (o.draft ? ' draft' : '');
+    if (role === 'assistant' && o.route) {
+      const b = document.createElement('p'); b.className = 'hi-badge';
+      b.textContent = tr(...(BADGE[o.route] || BADGE.generate)) + (o.confidence ? ' · ' + tr(...CONF[o.confidence]) : '');
+      box.append(b);
+    }
+    for (const line of String(text || '').split('\n')) {
+      if (!line.trim()) continue;
+      const p = document.createElement('p');
+      if (/^\s*(考察|解釈|Interpretation)\s*[:：]/.test(line)) p.className = 'hi-reflection';
+      p.textContent = line;
+      box.append(p);
+    }
+    for (const n of o.notes || []) { const p = document.createElement('p'); p.className = 'hi-note'; p.textContent = n; box.append(p); }
+    if (o.clarify?.length) {
+      const div = document.createElement('div'); div.className = 'hi-clarify';
+      for (const c of o.clarify) { const b = document.createElement('button'); b.type = 'button'; b.textContent = c.label; b.onclick = () => ask(c.query); div.append(b); }
+      box.append(div);
+    }
+    if (o.links?.length) {
+      const ul = document.createElement('ul'); ul.className = 'hi-links';
+      for (const l of o.links) { const li = document.createElement('li'); const a = document.createElement('a'); a.textContent = l.title; a.href = l.url; if (/^https:/.test(l.url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } li.append(a); ul.append(li); }
+      box.append(ul);
+    }
+    const items = o.items || [];
+    if (items.length) {
+      const details = document.createElement('details');
+      const sum = document.createElement('summary');
+      sum.textContent = tr('参照資料（' + items.length + '件）', 'Sources (' + items.length + ')');
+      details.append(sum);
+      for (const r of items) {
+        const p = document.createElement('p');
+        const a = document.createElement('a');
+        a.textContent = '[' + r.n + '] ' + r.title;
+        if (r.url && (/^https?:\/\//i.test(r.url) || /^[a-z0-9][a-z0-9_./#?=&%-]*$/i.test(r.url))) { a.href = r.url; if (/^https:/.test(r.url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } }
+        const lab = document.createElement('span'); lab.className = 'hi-label'; lab.textContent = ' 〔' + r.label + '〕 ';
+        p.append(a, lab, document.createTextNode(r.text));
+        details.append(p);
+      }
+      box.append(details);
+    }
+    $('hi-log').append(box);
+    $('hi-log').scrollTop = $('hi-log').scrollHeight;
+    return box;
+  }
+
+
+  // Population series from Knowledge Library v1.0 statistics/population.csv.
+  // Only the census definition; competing values are kept separately.
+  const census=[[1920,5202,0],[1930,4672,0],[1940,4853,0],[1950,6214,0],[1955,6532,1],[1960,5934,0],[1970,4939,0],[1975,4796,1],[1980,5335,0],[1990,5591,0],[1995,5767,2],[2000,5813,2],[2005,5533,2],[2010,5418,2],[2015,4319,2],[2020,5412,2]];
+  const alternate={1980:4796,2015:4323,2020:5408};
+  const statSources=[
+    ['Hirono, Fukushima','https://en.wikipedia.org/wiki/Hirono,_Fukushima'],
+    ['第２期広野町まち・ひと・しごと創生推進計画','https://www.chisou.go.jp/tiiki/tiikisaisei/plan/a(954).pdf'],
+    ['City Population — Hirono','https://citypopulation.de/en/japan/fukushima/_/07541__hirono']
+  ];
+  function statistics(q){
+    if(!/人口|population/i.test(q)||/密度|年齢|世帯|外国|男女|出生|死亡|転入|転出|推計|住民基本台帳|登録|現在|最新|今年|今日|density|age|household|foreign|male|female|birth|death|migration|projection|registered|current|latest|today/i.test(q))return null;
+    const years=[...new Set((q.normalize('NFKC').match(/(?:19|20)\d{2}/g)||[]).map(Number))].sort((a,b)=>a-b);
+    if(years.length!==2||!/比較|変化|増減|増加|減少|差|割合|率|compare|change|difference|increase|decrease|percent/i.test(q))return null;
+    const a=census.find(r=>r[0]===years[0]),b=census.find(r=>r[0]===years[1]);
+    if(!a||!b)return {text:tr('指定年の国勢調査人口がそろっていません。欠損年は補間しません。','Census data are missing for a requested year; missing years are not interpolated.'),items:[]};
+    const items=[], cite=(id,body)=>{let it=items.find(x=>x.sid===id);if(!it){it={sid:id,n:items.length+1,title:statSources[id][0],url:statSources[id][1],label:tr('国勢調査人口・資料参照日 2026-12-10','Census population · accessed 2026-12-10'),text:''};items.push(it);}it.text+=(it.text?' / ':'')+body;return '['+it.n+']';};
+    const num=n=>n.toLocaleString(lang), signed=n=>(n>0?'+':'')+num(n);
+    const av=cite(a[2],a[0]+': '+num(a[1])),bv=cite(b[2],b[0]+': '+num(b[1]));
+    let text=tr('国勢調査（常住人口、各年10月1日）を比較します。','Comparison of census resident population (October 1 of each year).')+'\n'+a[0]+': '+num(a[1])+tr('人',' people')+av+'\n'+b[0]+': '+num(b[1])+tr('人',' people')+bv+'\n'+tr('差：','Difference: ')+signed(b[1]-a[1])+tr('人',' people')+' / '+signed(Math.round((b[1]-a[1])/a[1]*10000)/100)+'%';
+    const conflict=[a,b].filter(r=>alternate[r[0]]!==undefined);
+    if(conflict.length)text+='\n'+tr('資料間の相違（地域再生計画）：','Conflicting figures (regional revitalization plan): ')+conflict.map(r=>r[0]+': '+num(alternate[r[0]])+cite(1,r[0]+': '+num(alternate[r[0]]))).join(' / ')+tr('。計算は上記の主系列によります。',' . Calculation uses the main series above.');
+    return {text,items};
+  }
+  const epi={fact:['事実','Fact'],statistic:['統計','Statistic'],documented_tradition:['伝承','Recorded tradition'],inference:['推論','Inference'],interpretation:['考察','Interpretation'],hypothesis:['仮説','Hypothesis'],disputed:['資料間の相違','Conflicting sources'],unknown:['不明','Unknown'],tradition:['伝承','Tradition']};
+  function enrich(items){
+    return items.map(it=>{
+      const u=index.byId.get(it.unitId)||index.docs.get(it.doc)?.[lang];const e=u?.library?.epistemic_type||it.epistemic;
+      const lab=epi[e]?tr(...epi[e]):tr('登録資料','Registered source');
+      return {...it,epi:e,label:lab+' / '+it.label+(it.asOf?' / '+tr('基準日 ','As of ')+it.asOf:'')};
+    });
+  }
+  function compose(turn,items){
+    if(turn.route==='creative')return tr('V6は資料に基づく回答に特化しています。自由な詩や物語の生成は行いません。','V6 specializes in source-based answers, not free-form poems or stories.');
+    if(!items.length)return tr('資料から回答を構成できませんでした。','The sources do not support an answer.');
+    const lines=[],facts=items.filter(x=>['fact','statistic','documented_tradition','tradition'].includes(x.epi)),other=items.filter(x=>!facts.includes(x));
+    const line=x=> '・'+x.title+' — '+(epi[x.epi]?tr(...epi[x.epi]):tr('登録資料','Registered source'))+'：'+x.text+(x.asOf?' ('+tr('基準日 ','as of ')+x.asOf+')':'')+' ['+x.n+']';
+    lines.push(turn.route==='synthesize'?tr('比較できる資料：','Sources for comparison:'):tr('資料に基づく回答：','Source-based answer:'));
+    lines.push(...facts.map(line));
+    if(other.length)lines.push(tr('考察・推論・不確かな記録（事実と区別）：','Interpretation, inference and uncertain records (distinct from facts):'),...other.map(line));
+    if(turn.route==='synthesize'||turn.route==='reason'){
+      const trace=turn.trace?.find(x=>x.compare)?.compare;
+      if(trace?.shared?.length){const shared=trace.shared.filter(x=>!['art','history','culture','heritage','artist','air','belief'].includes(x.id)).slice(0,4).map(x=>index.concepts.get(x.id)?.[lang]).filter(Boolean);if(shared.length)lines.push(tr('比較の手がかり（共通概念であり、因果関係を示すものではありません）：','Comparison cues (shared concepts, not causal evidence): ')+shared.join(tr('・',', ')));}
+      if(turn.evidence.relations?.length)lines.push(tr('登録資料上の関係：','Registered relationships:'),...turn.evidence.relations.map(r=>'・'+r.text+' ['+r.n+']'));
+      lines.push(tr('資料に明示されない因果関係や結論は断定できません。','Causal links or conclusions not stated by the sources cannot be established.'));
+    }
+    return lines.join('\n');
+  }
+  async function ask(q){
+    q=String(q||'').trim().slice(0,600);if(!q||state!=='ready')return;
+    $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
+    try{
+      const stat=statistics(q);
+      if(stat){add('assistant',stat.text,{route:stat.items.length?'aggregate':'abstain',items:stat.items});return;}
+      const turn=M.respond(q,{index,memory,lang,device});
+      const items=enrich(turn.evidence.items);
+      let a=turn.answer;
+      if(turn.frame.primary==='meta')a={text:tr('V6は大規模言語モデルを使わず、資料検索・知識グラフ・記号処理・統計計算で回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V6 composes answers using retrieval, a knowledge graph, symbolic processing and statistics without a large language model. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
+      else if(turn.prompt)a={text:compose(turn,items),confidence:'medium'};
+      add('assistant',a.text,{route:turn.prompt?(turn.route==='creative'?'canned':turn.route):turn.route,items,clarify:turn.clarify,links:a.links,notes:turn.notes});
+      memory.update(turn,a);
+    }catch(e){console.error(e);add('assistant',tr('回答処理に失敗しました。質問を言い換えて再試行してください。','Answer processing failed. Please rephrase and retry.'),{route:'abstain'});}
+    finally{state='ready';status(tr('V6 利用可能','V6 ready'));ui();}
+  }
+  async function start(){
+    state='loading';ui();status(tr('知識資料を読み込み中…','Loading knowledge sources…'));
+    try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('V6 利用可能 — モデル取得不要','V6 ready — no model download'));}
+    catch(e){console.error(e);loadPromise=null;state='error';status(tr('資料の読み込みに失敗しました。再試行してください。','Knowledge loading failed. Please retry.'));}ui();
+  }
+  $('lang').onclick=()=>{lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}memory.reset();$('hi-log').replaceChildren();if(loaded)rebuild();labels();if(state==='ready')status(tr('V6 利用可能','V6 ready'));};
+  $('hi-clear').onclick=()=>{memory.reset();$('hi-log').replaceChildren();};
+  $('hi-form').onsubmit=e=>{e.preventDefault();ask($('hi-question').value);};
+  $('hi-retry').onclick=start;
+  window.addEventListener('pagehide',()=>{memory.reset();$('hi-log').replaceChildren();});
+  labels();start();
+  window.HironoIntelligenceV6={get index(){return index;},statistics,compose};
+})();

@@ -15,7 +15,26 @@ window.HIRONO_SHOPS = [
     "lng": 140.992781,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004416.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "setmeal",
+      "japanese",
+      "fish",
+      "chicken"
+    ],
+    "tags_ja": [
+      "定食",
+      "和食",
+      "魚料理",
+      "唐揚げ"
+    ],
+    "tags_en": [
+      "Set meals",
+      "Japanese food",
+      "Fish dishes",
+      "Fried chicken"
+    ],
+    "aliases": []
   },
   {
     "id": "S002",
@@ -33,7 +52,38 @@ window.HIRONO_SHOPS = [
     "lng": 140.994778,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004419.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "soba",
+      "udon",
+      "setmeal",
+      "curry",
+      "japanese",
+      "katsudon",
+      "tempura"
+    ],
+    "tags_ja": [
+      "そば",
+      "うどん",
+      "定食",
+      "カレー",
+      "和食",
+      "カツ丼",
+      "天ぷら"
+    ],
+    "tags_en": [
+      "Soba",
+      "Udon",
+      "Set meals",
+      "Curry",
+      "Japanese food",
+      "Katsudon",
+      "Tempura"
+    ],
+    "aliases": [
+      "鈴芳",
+      "すずよし"
+    ]
   },
   {
     "id": "S003",
@@ -51,7 +101,21 @@ window.HIRONO_SHOPS = [
     "lng": 140.9981409,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004420.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "ramen"
+    ],
+    "tags_ja": [
+      "ラーメン"
+    ],
+    "tags_en": [
+      "Ramen"
+    ],
+    "aliases": [
+      "白土家",
+      "しらどや",
+      "Shiradoya"
+    ]
   },
   {
     "id": "S004",
@@ -69,7 +133,17 @@ window.HIRONO_SHOPS = [
     "lng": 141.002499,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004422.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "curry"
+    ],
+    "tags_ja": [
+      "カレー"
+    ],
+    "tags_en": [
+      "Curry"
+    ],
+    "aliases": []
   },
   {
     "id": "S005",
@@ -87,7 +161,26 @@ window.HIRONO_SHOPS = [
     "lng": 141.001849,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004425.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "sushi",
+      "fish",
+      "japanese",
+      "takeaway"
+    ],
+    "tags_ja": [
+      "寿司",
+      "魚料理",
+      "和食",
+      "持ち帰り"
+    ],
+    "tags_en": [
+      "Sushi",
+      "Fish dishes",
+      "Japanese food",
+      "Takeaway"
+    ],
+    "aliases": []
   },
   {
     "id": "S006",
@@ -105,7 +198,39 @@ window.HIRONO_SHOPS = [
     "lng": 140.994944,
     "precision": "facility",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004421.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "chinese",
+      "ramen",
+      "gyoza",
+      "rice",
+      "mapo",
+      "takeaway"
+    ],
+    "tags_ja": [
+      "中華料理",
+      "ラーメン",
+      "餃子",
+      "チャーハン",
+      "麻婆丼",
+      "持ち帰り"
+    ],
+    "tags_en": [
+      "Chinese cuisine",
+      "Ramen",
+      "Gyoza",
+      "Fried rice",
+      "Mapo rice bowl",
+      "Takeaway"
+    ],
+    "aliases": [
+      "かなめ",
+      "カナメ",
+      "Kaname"
+    ],
+    "menu_ja": "チャーハン、麻婆丼、天津丼、ラーメン、餃子",
+    "menu_en": "Fried rice, mapo and Tianjin rice bowls, ramen, gyoza",
+    "menu_source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004421.html"
   },
   {
     "id": "S007",
@@ -123,7 +248,30 @@ window.HIRONO_SHOPS = [
     "lng": 140.994944,
     "precision": "facility",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004417.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "pasta",
+      "curry",
+      "setmeal",
+      "takeaway"
+    ],
+    "tags_ja": [
+      "パスタ",
+      "カレー",
+      "定食",
+      "持ち帰り"
+    ],
+    "tags_en": [
+      "Pasta",
+      "Curry",
+      "Set meals",
+      "Takeaway"
+    ],
+    "aliases": [
+      "くっちーな",
+      "クッチーナ",
+      "CUCCINA"
+    ]
   },
   {
     "id": "S008",
@@ -141,7 +289,26 @@ window.HIRONO_SHOPS = [
     "lng": 140.997623,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004418.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "japanese",
+      "fish",
+      "sashimi",
+      "setmeal"
+    ],
+    "tags_ja": [
+      "和食",
+      "魚料理",
+      "刺身",
+      "定食"
+    ],
+    "tags_en": [
+      "Japanese food",
+      "Fish dishes",
+      "Sashimi",
+      "Set meals"
+    ],
+    "aliases": []
   },
   {
     "id": "S009",
@@ -159,7 +326,11 @@ window.HIRONO_SHOPS = [
     "lng": 140.998778,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004423.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S010",
@@ -177,7 +348,17 @@ window.HIRONO_SHOPS = [
     "lng": 141.002194,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004426.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "pub"
+    ],
+    "tags_ja": [
+      "居酒屋"
+    ],
+    "tags_en": [
+      "Izakaya"
+    ],
+    "aliases": []
   },
   {
     "id": "S011",
@@ -195,7 +376,20 @@ window.HIRONO_SHOPS = [
     "lng": 141.003447,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004431.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "pub",
+      "fish"
+    ],
+    "tags_ja": [
+      "居酒屋",
+      "魚料理"
+    ],
+    "tags_en": [
+      "Izakaya",
+      "Fish dishes"
+    ],
+    "aliases": []
   },
   {
     "id": "S012",
@@ -213,7 +407,17 @@ window.HIRONO_SHOPS = [
     "lng": 140.993294,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004430.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "pub"
+    ],
+    "tags_ja": [
+      "居酒屋"
+    ],
+    "tags_en": [
+      "Izakaya"
+    ],
+    "aliases": []
   },
   {
     "id": "S013",
@@ -231,7 +435,17 @@ window.HIRONO_SHOPS = [
     "lng": 141.0006821,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004429.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "pub"
+    ],
+    "tags_ja": [
+      "居酒屋"
+    ],
+    "tags_en": [
+      "Izakaya"
+    ],
+    "aliases": []
   },
   {
     "id": "S014",
@@ -249,7 +463,20 @@ window.HIRONO_SHOPS = [
     "lng": 141.000815,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004424.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "takeaway",
+      "bento"
+    ],
+    "tags_ja": [
+      "持ち帰り",
+      "弁当"
+    ],
+    "tags_en": [
+      "Takeaway",
+      "Bento"
+    ],
+    "aliases": []
   },
   {
     "id": "S015",
@@ -267,7 +494,17 @@ window.HIRONO_SHOPS = [
     "lng": 141.000546,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004427.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "cafe"
+    ],
+    "tags_ja": [
+      "カフェ"
+    ],
+    "tags_en": [
+      "Café"
+    ],
+    "aliases": []
   },
   {
     "id": "S016",
@@ -285,7 +522,23 @@ window.HIRONO_SHOPS = [
     "lng": 141.002376,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004428.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "cafe",
+      "dessert",
+      "fruit"
+    ],
+    "tags_ja": [
+      "カフェ",
+      "スイーツ",
+      "果物"
+    ],
+    "tags_en": [
+      "Café",
+      "Desserts",
+      "Fruit"
+    ],
+    "aliases": []
   },
   {
     "id": "S017",
@@ -303,7 +556,26 @@ window.HIRONO_SHOPS = [
     "lng": 141.001086,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004432.html",
-    "state": "official"
+    "state": "official",
+    "tags": [
+      "pub",
+      "soba",
+      "udon",
+      "chicken"
+    ],
+    "tags_ja": [
+      "居酒屋",
+      "そば",
+      "うどん",
+      "唐揚げ"
+    ],
+    "tags_en": [
+      "Izakaya",
+      "Soba",
+      "Udon",
+      "Fried chicken"
+    ],
+    "aliases": []
   },
   {
     "id": "S018",
@@ -321,7 +593,17 @@ window.HIRONO_SHOPS = [
     "lng": 140.989419,
     "precision": "published",
     "source": "https://www.town.hirono.fukushima.jp/promotion/eat/1004415.html",
-    "state": "official"
+    "state": "official",
+    "tags": [
+      "cafe"
+    ],
+    "tags_ja": [
+      "カフェ"
+    ],
+    "tags_en": [
+      "Café"
+    ],
+    "aliases": []
   },
   {
     "id": "S019",
@@ -339,7 +621,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": "https://tabelog.com/fukushima/A0704/A070402/7019863/",
-    "state": "recent"
+    "state": "recent",
+    "tags": [
+      "ramen"
+    ],
+    "tags_ja": [
+      "ラーメン"
+    ],
+    "tags_en": [
+      "Ramen"
+    ],
+    "aliases": []
   },
   {
     "id": "S020",
@@ -358,7 +650,17 @@ window.HIRONO_SHOPS = [
     "precision": "published",
     "source": null,
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168877/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168877/",
+    "tags": [
+      "butcher"
+    ],
+    "tags_ja": [
+      "精肉"
+    ],
+    "tags_en": [
+      "Butcher"
+    ],
+    "aliases": []
   },
   {
     "id": "S021",
@@ -377,7 +679,11 @@ window.HIRONO_SHOPS = [
     "precision": "published",
     "source": null,
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730169007/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730169007/",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S022",
@@ -396,7 +702,17 @@ window.HIRONO_SHOPS = [
     "precision": "approximate",
     "source": null,
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168857/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168857/",
+    "tags": [
+      "liquor"
+    ],
+    "tags_ja": [
+      "酒店"
+    ],
+    "tags_en": [
+      "Liquor store"
+    ],
+    "aliases": []
   },
   {
     "id": "S023",
@@ -415,7 +731,17 @@ window.HIRONO_SHOPS = [
     "precision": "published",
     "source": null,
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168875/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02014/07541/20730168875/",
+    "tags": [
+      "liquor"
+    ],
+    "tags_ja": [
+      "酒店"
+    ],
+    "tags_en": [
+      "Liquor store"
+    ],
+    "aliases": []
   },
   {
     "id": "S024",
@@ -433,7 +759,20 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "stationery",
+      "pharmacy"
+    ],
+    "tags_ja": [
+      "文具",
+      "薬局"
+    ],
+    "tags_en": [
+      "Stationery",
+      "Pharmacy"
+    ],
+    "aliases": []
   },
   {
     "id": "S025",
@@ -451,7 +790,17 @@ window.HIRONO_SHOPS = [
     "lng": 140.994944,
     "precision": "facility",
     "source": "https://www.town.hirono.fukushima.jp/chousei/koukyoshisetsu/1003557/1002286.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "supermarket"
+    ],
+    "tags_ja": [
+      "スーパー"
+    ],
+    "tags_en": [
+      "Supermarket"
+    ],
+    "aliases": []
   },
   {
     "id": "S026",
@@ -469,7 +818,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "hardware"
+    ],
+    "tags_ja": [
+      "金物"
+    ],
+    "tags_en": [
+      "Hardware"
+    ],
+    "aliases": []
   },
   {
     "id": "S027",
@@ -487,7 +846,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "hardware"
+    ],
+    "tags_ja": [
+      "金物"
+    ],
+    "tags_en": [
+      "Hardware"
+    ],
+    "aliases": []
   },
   {
     "id": "S028",
@@ -505,7 +874,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": "https://hirono-pharmacy.jp/about/shop/",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "pharmacy"
+    ],
+    "tags_ja": [
+      "薬局"
+    ],
+    "tags_en": [
+      "Pharmacy"
+    ],
+    "aliases": []
   },
   {
     "id": "S029",
@@ -523,7 +902,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S030",
@@ -541,7 +924,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S031",
@@ -560,7 +947,17 @@ window.HIRONO_SHOPS = [
     "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0000493031_ipclm/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0000493031_ipclm/",
+    "tags": [
+      "convenience"
+    ],
+    "tags_ja": [
+      "コンビニ"
+    ],
+    "tags_en": [
+      "Convenience store"
+    ],
+    "aliases": []
   },
   {
     "id": "S032",
@@ -579,7 +976,17 @@ window.HIRONO_SHOPS = [
     "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0060594577_ipclm/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0060594577_ipclm/",
+    "tags": [
+      "convenience"
+    ],
+    "tags_ja": [
+      "コンビニ"
+    ],
+    "tags_en": [
+      "Convenience store"
+    ],
+    "aliases": []
   },
   {
     "id": "S033",
@@ -598,7 +1005,17 @@ window.HIRONO_SHOPS = [
     "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0063420632_ipclm/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0063420632_ipclm/",
+    "tags": [
+      "convenience"
+    ],
+    "tags_ja": [
+      "コンビニ"
+    ],
+    "tags_en": [
+      "Convenience store"
+    ],
+    "aliases": []
   },
   {
     "id": "S034",
@@ -616,7 +1033,17 @@ window.HIRONO_SHOPS = [
     "lng": 140.998205,
     "precision": "published",
     "source": "https://www.navitime.co.jp/poi?spot=01151-60593",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "convenience"
+    ],
+    "tags_ja": [
+      "コンビニ"
+    ],
+    "tags_en": [
+      "Convenience store"
+    ],
+    "aliases": []
   },
   {
     "id": "S035",
@@ -635,7 +1062,17 @@ window.HIRONO_SHOPS = [
     "precision": "published",
     "source": "https://tokubai.co.jp/prefectures/7/cities/%E5%8F%8C%E8%91%89%E9%83%A1%E5%BA%83%E9%87%8E%E7%94%BA",
     "state": "coupon",
-    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0059415599_ipclm/"
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02005/07541/ILSP0059415599_ipclm/",
+    "tags": [
+      "convenience"
+    ],
+    "tags_ja": [
+      "コンビニ"
+    ],
+    "tags_en": [
+      "Convenience store"
+    ],
+    "aliases": []
   },
   {
     "id": "S036",
@@ -653,7 +1090,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": "https://www.hirono-kousha.com/our-business/norakko/",
-    "state": "recent"
+    "state": "recent",
+    "tags": [
+      "produce"
+    ],
+    "tags_ja": [
+      "農産物直売"
+    ],
+    "tags_en": [
+      "Local produce"
+    ],
+    "aliases": []
   },
   {
     "id": "S037",
@@ -671,7 +1118,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": "https://www.hirono-kousha.com/",
-    "state": "recent"
+    "state": "recent",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S038",
@@ -689,7 +1140,17 @@ window.HIRONO_SHOPS = [
     "lng": 140.994944,
     "precision": "facility",
     "source": "https://www.town.hirono.fukushima.jp/chousei/koukyoshisetsu/1003557/1002286.html",
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "cleaning"
+    ],
+    "tags_ja": [
+      "クリーニング"
+    ],
+    "tags_en": [
+      "Laundry"
+    ],
+    "aliases": []
   },
   {
     "id": "S039",
@@ -707,7 +1168,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "fuel"
+    ],
+    "tags_ja": [
+      "給油"
+    ],
+    "tags_en": [
+      "Fuel"
+    ],
+    "aliases": []
   },
   {
     "id": "S040",
@@ -725,7 +1196,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "fuel"
+    ],
+    "tags_ja": [
+      "給油"
+    ],
+    "tags_en": [
+      "Fuel"
+    ],
+    "aliases": []
   },
   {
     "id": "S041",
@@ -743,7 +1224,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "hair"
+    ],
+    "tags_ja": [
+      "理美容"
+    ],
+    "tags_en": [
+      "Hair salon"
+    ],
+    "aliases": []
   },
   {
     "id": "S042",
@@ -761,7 +1252,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "hair"
+    ],
+    "tags_ja": [
+      "理美容"
+    ],
+    "tags_en": [
+      "Hair salon"
+    ],
+    "aliases": []
   },
   {
     "id": "S043",
@@ -779,7 +1280,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "hair"
+    ],
+    "tags_ja": [
+      "理美容"
+    ],
+    "tags_en": [
+      "Hair salon"
+    ],
+    "aliases": []
   },
   {
     "id": "S044",
@@ -797,7 +1308,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "hair"
+    ],
+    "tags_ja": [
+      "理美容"
+    ],
+    "tags_en": [
+      "Hair salon"
+    ],
+    "aliases": []
   },
   {
     "id": "S045",
@@ -815,7 +1336,17 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [
+      "hair"
+    ],
+    "tags_ja": [
+      "理美容"
+    ],
+    "tags_en": [
+      "Hair salon"
+    ],
+    "aliases": []
   },
   {
     "id": "S046",
@@ -833,7 +1364,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "coupon"
+    "state": "coupon",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S047",
@@ -851,7 +1386,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "review"
+    "state": "review",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S048",
@@ -869,7 +1408,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": "https://tabelog.com/fukushima/A0704/A070402/7012832/",
-    "state": "review"
+    "state": "review",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S049",
@@ -887,7 +1430,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "review"
+    "state": "review",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S050",
@@ -905,7 +1452,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "review"
+    "state": "review",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S051",
@@ -923,7 +1474,11 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "review"
+    "state": "review",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   },
   {
     "id": "S052",
@@ -941,6 +1496,10 @@ window.HIRONO_SHOPS = [
     "lng": null,
     "precision": "none",
     "source": null,
-    "state": "review"
+    "state": "review",
+    "tags": [],
+    "tags_ja": [],
+    "tags_en": [],
+    "aliases": []
   }
 ];

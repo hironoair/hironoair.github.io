@@ -22,10 +22,10 @@ class Session{
   }
   const rule=compiled.find(x=>x.re.test(q));if(!rule)return null;const ja=lang==='ja';
   if(rule.id==='follow'){if(!this.topic)return null;const topic=this.topic;this.topic=null;return {intent:'follow',query:followQueries[topic][ja?0:1]}}
-  if(rule.topic==='reset')this.knowledge();else if(rule.topic){this.topic=rule.topic;this.last=now}
+  if(rule.topic==='reset')this.knowledge();else if(rule.topic){this.topic=rule.topic;this.last=now}else if(this.topic&&['ack','agree','thanks','surprise'].includes(rule.id)){this.last=now}else if(!['ack','agree','thanks','surprise'].includes(rule.id)){this.knowledge()}
   const topic=rule.topic&&rule.topic!=='reset'?rule.topic:null;
   const a=ja?rule.ja:rule.en,b=ja?rule.jtail:rule.etail;const n=this.counts[rule.id]||0;this.counts[rule.id]=n+1;
-  let text=a[n%a.length];if(b.length)text+=' '+b[Math.floor(n/a.length)%b.length];
+  let text=a[n%a.length];if(b.length)text+=(ja?'':' ')+b[Math.floor(n/a.length)%b.length];
   return {intent:rule.id,text,links:(links[topic]||[]).map(([j,e,url])=>({title:ja?j:e,url}))};
  }
 }

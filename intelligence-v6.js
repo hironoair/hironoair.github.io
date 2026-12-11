@@ -112,7 +112,7 @@
 
   /* ---------- rendering ---------- */
   const BADGE = {
-    canned: ['案内', 'Guide'], live: ['リアルタイム情報は対象外', 'No live data'], clarify: ['確認', 'Clarify'], direct: ['資料から直接回答', 'Direct from sources'], aggregate: ['資料を集計', 'Computed from sources'],
+    marine: ['最新の海洋モデル予報','Latest marine model forecast'], canned: ['案内', 'Guide'], live: ['リアルタイム情報は対象外', 'No live data'], clarify: ['確認', 'Clarify'], direct: ['資料から直接回答', 'Direct from sources'], aggregate: ['資料を集計', 'Computed from sources'],
     extract: ['資料の抜粋', 'Source excerpt'], abstain: ['資料不足', 'Insufficient sources'], generate: ['資料に基づく構成', 'Source-based composition'], synthesize: ['資料の比較', 'Source comparison'], reason: ['事実＋考察', 'Facts + interpretation'], creative: ['創作', 'Creative']
   };
   const CONF = {high: ['確度：高', 'confidence: high'], medium: ['確度：中', 'confidence: medium'], low: ['確度：低', 'confidence: low']};
@@ -263,6 +263,16 @@
     q=String(q||'').trim().slice(0,600);if(!q||state!=='ready')return;
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
     try{
+      const marine=window.HironoMarineData,request=marine?.intent(q);
+      if(request){
+        memory.reset();
+        if(request.unsupported){add('assistant',tr('過去や任意の日時の海洋データは確認できません。現在・今日から3日後までの予報を質問してください。','Historical or arbitrary-time marine data are unavailable. Ask for current values or forecasts up to three days ahead.'),{route:'abstain'});return;}
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+        let values=null;
+        try{const r=await fetch(marine.url(request.site),{signal:controller.signal,credentials:'omit',cache:'no-cache'});if(r.ok)values=marine.extract(await r.json(),request);}catch{}finally{clearTimeout(timer);}
+        const text=marine.answer(values,lang,request);
+        add('assistant',text||tr('現在、海洋予報データを取得できません。推測で数値を回答することはしません。','Marine forecast unavailable. I will not guess the values.'),{route:text?'marine':'abstain',links:[{title:'Open-Meteo Marine API',url:'https://open-meteo.com/en/docs/marine-weather-api'}]});return;
+      }
       const primary=artistSource(q);
       if(primary){add('assistant',primary.text,{route:'direct',items:primary.items});return;}
       const stat=statistics(q);

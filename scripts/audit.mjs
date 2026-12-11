@@ -15,6 +15,7 @@ try{report.heritageFolklore=execFileSync(process.execPath,['scripts/test-heritag
 try{report.sunrise=execFileSync(process.execPath,['scripts/test-sunrise.mjs'],{encoding:'utf8',timeout:20000}).trim()}catch(e){err('Sunrise regression: '+String(e.stderr||e.message).slice(0,2000))}
 try{report.surf=execFileSync(process.execPath,['scripts/test-surf.mjs'],{encoding:'utf8',timeout:20000}).trim()}catch(e){err('Surf regression: '+String(e.stderr||e.message).slice(0,2000))}
 try{report.marineAI=execFileSync(process.execPath,['scripts/test-marine-data.mjs'],{encoding:'utf8',timeout:20000}).trim()}catch(e){err('Marine AI regression: '+String(e.stderr||e.message).slice(0,2000))}
+try{report.conversation=execFileSync(process.execPath,['scripts/test-conversation.mjs'],{encoding:'utf8',timeout:20000}).trim()}catch(e){err('Conversation regression: '+String(e.stderr||e.message).slice(0,2000))}
 const context=vm.createContext({window:{}});
 for(const p of ['data.js','shops-data.js','heritage-data.js','config.js']){try{vm.runInContext(read(p),context,{filename:p})}catch(e){err(p+': '+e.message)}}
 const w=context.window,works=w.HIRONO_DATA?.works||[],shops=w.HIRONO_SHOPS||[],sites=w.HIRONO_HERITAGE?.sites||[];

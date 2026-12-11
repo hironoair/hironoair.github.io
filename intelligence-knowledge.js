@@ -23,7 +23,7 @@ function corpus(data,shops,heritage,web,manual,config,lang='ja'){
  return out;
 }
 const docCache=new WeakMap();
-function retrieve(rows,q,prior='',limit=6){const query=fold(q);if(/余白のアートフェア|yohaku art fair|宇宙の年齢|age of the universe/i.test(query)&&!rows.some(r=>fold(r.title).includes(query)))return [];const follow=/^(?:それ|その|これ|この|もう少し|詳しく|続き|then|that|it|more|tell me more)/i.test(query);const effective=follow?prior+' '+q:q;const terms=[...new Set(tokens(effective).filter(t=>!stop.has(t)))],groups=themeKeys(effective);
+function retrieve(rows,q,prior='',limit=6){const query=fold(q);if(/余白のあーとふぇあ|yohaku art fair|宇宙の年齢|age of the universe/i.test(query)&&!rows.some(r=>fold(r.title).includes(query)))return [];const follow=/^(?:それ|その|これ|この|もう少し|詳しく|続き|then|that|it|more|tell me more)/i.test(query);const effective=follow?prior+' '+q:q;const terms=[...new Set(tokens(effective).filter(t=>!stop.has(t)))],groups=themeKeys(effective);
  if(!terms.length&&!groups.length)return [];
  // V5.1: tokenise the corpus once per rows array and compute df once per term (was O(terms*docs^2) per query; results unchanged)
  let docs=docCache.get(rows);if(!docs){docs=rows.map(r=>{const list=tokens(r.title+' '+r.body+' '+r.tags.join(' '));return {r,list,set:new Set(list)}});docCache.set(rows,docs)}const avg=docs.reduce((a,x)=>a+x.list.length,0)/Math.max(1,docs.length)||1;

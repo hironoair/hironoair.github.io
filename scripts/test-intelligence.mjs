@@ -20,7 +20,7 @@ const document={documentElement:{},getElementById(id){if(!elements.has(id))eleme
 const vctx=vm.createContext({document,navigator:{language:'ja',languages:['ja']},localStorage:{getItem(){return null},setItem(){}},addEventListener(){},console,URL,TextDecoder,DecompressionStream,Blob,Response,
  fetch:async p=>['knowledge/kb.json','knowledge/living-industry-v1.json','knowledge/folklore-v1.json'].includes(p)?{ok:true,text:async()=>fs.readFileSync(p,'utf8')}:p==='knowledge/library-units.json.gz'?{ok:true,arrayBuffer:async()=>Uint8Array.from(fs.readFileSync(p)).buffer}:{ok:false,status:404}});
 vctx.window=vctx;
-for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
+for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js','intelligence-conversation.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
 for(let i=0;i<200&&!vctx.HironoIntelligenceV6.index;i++)await new Promise(r=>setTimeout(r,10));
 const v6=vctx.HironoIntelligenceV6;
 assert.ok(v6.index,'V6 initializes without WebGPU');
@@ -38,6 +38,12 @@ assert.equal(supplement.units.length,80);assert.equal(new Set(supplement.units.m
 for(const q of ['広野町の町内総生産','広野町の家賃補助','広野町の農業経営体数','広野町の自治会','広野町の物価高騰対策'])assert.ok(v6.index.search(q,{k:6}).hits.some(h=>h.unit.id.startsWith('HIR-LIFE-')),q);
 assert.match(v6.statistics('2015年と2020年の人口を比較して').text,/25\.31%/);
 assert.match(v6.statistics('2015年と2020年の人口を比較して').text,/資料間の相違/);
+async function chat(q){elements.get('hi-question').value=q;await elements.get('hi-form').onsubmit({preventDefault(){}});return elements.get('hi-log').children.at(-1).children.map(x=>x.textContent).join('\n')}
+assert.match(await chat('こんにちは'),/こんにちは|はじめまして/);
+assert.match(await chat('今日は疲れました'),/疲れ|休め|ゆっくり/);
+assert.match(await chat('歴史に興味がある'),/歴史|伝説/);
+assert.match(await chat('もっと教えて'),/伝承|伝説/);
+assert.match(await chat('ありがとう'),/どういたしまして|お役に立|ありがとう/);
 elements.get('hi-question').value='酉小屋と現代アートの関係は？';await elements.get('hi-form').onsubmit({preventDefault(){}});
 assert.match(elements.get('hi-log').children.at(-1).children.map(x=>x.textContent).join('\n'),/鳥小屋|酉小屋/);
 for(const p of ['index.html','shops.html','heritage.html','weather.html','layers.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('href="intelligence.html"'),p);assert.ok(!s.includes('intelligence-worker.js')&&!s.includes('src="intelligence.js"'),p)}

@@ -20,7 +20,7 @@ const document={documentElement:{},getElementById(id){if(!elements.has(id))eleme
 const vctx=vm.createContext({document,navigator:{language:'ja',languages:['ja']},localStorage:{getItem(){return null},setItem(){}},addEventListener(){},console,URL,TextDecoder,DecompressionStream,Blob,Response,
  fetch:async p=>['knowledge/kb.json','knowledge/living-industry-v1.json','knowledge/folklore-v1.json'].includes(p)?{ok:true,text:async()=>fs.readFileSync(p,'utf8')}:p==='knowledge/library-units.json.gz'?{ok:true,arrayBuffer:async()=>Uint8Array.from(fs.readFileSync(p)).buffer}:{ok:false,status:404}});
 vctx.window=vctx;
-for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js','intelligence-conversation.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
+for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js','intelligence-conversation.js','navigator.js','intelligence-contextual.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
 for(let i=0;i<200&&!vctx.HironoIntelligenceV6.index;i++)await new Promise(r=>setTimeout(r,10));
 const v6=vctx.HironoIntelligenceV6;
 assert.ok(v6.index,'V6 initializes without WebGPU');
@@ -44,6 +44,14 @@ assert.match(await chat('今日は疲れました'),/疲れ|休め|ゆっくり/
 assert.match(await chat('歴史に興味がある'),/歴史|伝説/);
 assert.match(await chat('もっと教えて'),/伝承|伝説/);
 assert.match(await chat('ありがとう'),/どういたしまして|お役に立|ありがとう/);
+assert.match(await chat('運営に雨男がいるらしいんだが'),/雨男/);
+assert.match(await chat('暮市の最中に凄い音がするらしいんだが'),/音の正体/);
+assert.match(await chat('二ツ沼総合公園に戊辰戦争の落ち武者の幽霊が住んでいるらしいんだが'),/1868年/);
+assert.match(await chat('戊辰戦争に関連する場所を見たい'),/戊辰戦争ゆかり/);
+assert.match(await chat('広野で中華を食べたい'),/登録情報に一致/);
+assert.match(await chat('広野駅周辺で作品を見たい'),/直線3km/);
+assert.ok(vctx.HironoIntelligenceV7===v6);
+
 elements.get('hi-question').value='酉小屋と現代アートの関係は？';await elements.get('hi-form').onsubmit({preventDefault(){}});
 assert.match(elements.get('hi-log').children.at(-1).children.map(x=>x.textContent).join('\n'),/鳥小屋|酉小屋/);
 for(const p of ['index.html','shops.html','heritage.html','weather.html','layers.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('href="intelligence.html"'),p);assert.ok(!s.includes('intelligence-worker.js')&&!s.includes('src="intelligence.js"'),p)}

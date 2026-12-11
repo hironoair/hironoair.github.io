@@ -391,7 +391,7 @@
     // retrieval with route-specific breadth
     const exploratory = ['compare', 'reason', 'creative'].includes(frame.primary);
     const r = index.search(frame.resolvedQuery, {linked: frame.linked, entities: frame.entities, concepts: frame.concepts, k: exploratory ? 5 : 4, expand: exploratory, intent: frame.primary,
-      types: frame.types, years: frame.time.years, period: frame.time.period, minRatio: frame.entities.length ? 0.42 : 0.22, focus: frame.primary !== 'compare'});
+      semanticScores: device.semanticScores, types: frame.types, years: frame.time.years, period: frame.time.period, minRatio: frame.entities.length ? 0.42 : 0.22, focus: frame.primary !== 'compare'});
     turn.retrieval = {strength: r.strength, oov: r.oov, lexCoverage: r.lexCoverage, conceptCoverage: r.conceptCoverage, hits: r.hits.map(h => h.doc)};
     const weak = !r.hits.length || r.strength < 0.3 || (r.oov >= 0.4 && !r.entities.length && !r.specificConcepts.length);
     if (weak) {

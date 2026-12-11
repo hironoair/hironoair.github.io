@@ -68,7 +68,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -99,7 +101,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -130,7 +134,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -161,7 +167,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -192,7 +200,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -223,7 +233,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -254,7 +266,9 @@
    "date": "2026-12-11",
    "asOf": "2025-03-21",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [
     2023,
     2025
@@ -288,7 +302,9 @@
    "date": "2026-12-11",
    "asOf": "2025-03-21",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [
     2023,
     2025
@@ -322,7 +338,9 @@
    "date": "2026-12-11",
    "asOf": "2025-03-21",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [
     2025
    ],
@@ -355,7 +373,9 @@
    "date": "2026-12-11",
    "asOf": "2025-03-21",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-everyday"
+   ],
    "years": [
     2025
    ],
@@ -388,7 +408,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-labor"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -419,7 +441,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-labor"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -450,7 +474,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-labor"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -481,7 +507,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-labor"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -512,7 +540,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-labor"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -543,7 +573,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-labor"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -572,9 +604,11 @@
    "sourceLabel": "福島県統計課 令和5年度市町村民経済計算の概要 統計表1",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2024-03-31",
+   "asOf": "2023年度 / FY2023",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-industry-economy"
+   ],
    "years": [
     2022
    ],
@@ -605,9 +639,11 @@
    "sourceLabel": "Fukushima Statistics Division FY2023 municipal accounts Table 1",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2024-03-31",
+   "asOf": "2023年度 / FY2023",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-industry-economy"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -636,9 +672,11 @@
    "sourceLabel": "福島県統計課 令和5年度市町村民経済計算の概要 統計表1",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2024-03-31",
+   "asOf": "2023年度 / FY2023",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-industry-economy"
+   ],
    "years": [
     2023
    ],
@@ -669,9 +707,11 @@
    "sourceLabel": "Fukushima Statistics Division FY2023 municipal accounts Table 1",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2024-03-31",
+   "asOf": "2023年度 / FY2023",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-industry-economy"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -702,7 +742,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -733,7 +775,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -764,7 +808,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -795,7 +841,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -826,7 +874,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -857,7 +907,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -886,9 +938,11 @@
    "sourceLabel": "広野町 令和8年度福島県12市町村移住支援制度",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2026-04-01",
+   "asOf": "2026年度 / FY2026",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -917,9 +971,11 @@
    "sourceLabel": "Hirono Town FY2026 relocation support",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2026-04-01",
+   "asOf": "2026年度 / FY2026",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -948,9 +1004,11 @@
    "sourceLabel": "広野町 令和8年度福島県12市町村移住支援制度",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2026-04-01",
+   "asOf": "2026年度 / FY2026",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -979,9 +1037,11 @@
    "sourceLabel": "Hirono Town FY2026 relocation support",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2026-04-01",
+   "asOf": "2026年度 / FY2026",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1010,9 +1070,11 @@
    "sourceLabel": "広野町 令和8年度福島県12市町村移住支援制度",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2026-04-01",
+   "asOf": "2026年度 / FY2026",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1041,9 +1103,11 @@
    "sourceLabel": "Hirono Town FY2026 relocation support",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2026-04-01",
+   "asOf": "2026年度 / FY2026",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-migration"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1074,7 +1138,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1105,7 +1171,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1136,7 +1204,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1167,7 +1237,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1198,7 +1270,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1229,7 +1303,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1260,7 +1336,9 @@
    "date": "2026-12-11",
    "asOf": "2026-03-06",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [
     2026
    ],
@@ -1293,7 +1371,9 @@
    "date": "2026-12-11",
    "asOf": "2026-03-06",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-health-welfare"
+   ],
    "years": [
     2026
    ],
@@ -1326,7 +1406,9 @@
    "date": "2026-12-11",
    "asOf": "2022",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [
     2010,
     2022,
@@ -1362,7 +1444,9 @@
    "date": "2026-12-11",
    "asOf": "2022",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [
     2010,
     2022,
@@ -1388,7 +1472,7 @@
    "lang": "ja",
    "title": "経営耕地面積・震災前後の比較",
    "text": "同資料の広野町経営耕地面積は2010年269ha、2022年185ha。自治体ヒアリング等による比較であり、町の全農地面積や現在の作付面積ではない。",
-   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=4",
+   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=5",
    "kind": "editorial",
    "type": "text",
    "epistemic": "fact",
@@ -1398,7 +1482,9 @@
    "date": "2026-12-11",
    "asOf": "2022",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [
     2010,
     2022
@@ -1422,7 +1508,7 @@
    "lang": "en",
    "title": "Managed farmland area before and after the disaster",
    "text": "The same national comparison gives managed farmland of 269 ha in 2010 and 185 ha in 2022. Based on municipal interviews and related sources; not total agricultural land or current planted area.",
-   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=4",
+   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=5",
    "kind": "editorial",
    "type": "text",
    "epistemic": "fact",
@@ -1432,7 +1518,9 @@
    "date": "2026-12-11",
    "asOf": "2022",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [
     2010,
     2022
@@ -1466,7 +1554,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1497,7 +1587,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1528,7 +1620,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1559,7 +1653,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1590,7 +1686,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1621,7 +1719,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1652,7 +1752,9 @@
    "date": "2026-12-11",
    "asOf": "2025-03-07",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [
     2025,
     2026
@@ -1686,7 +1788,9 @@
    "date": "2026-12-11",
    "asOf": "2025-03-07",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-agriculture-forestry-fisheries"
+   ],
    "years": [
     2025
    ],
@@ -1719,7 +1823,9 @@
    "date": "2026-12-11",
    "asOf": "2023-01",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2023,
     2026
@@ -1753,7 +1859,9 @@
    "date": "2026-12-11",
    "asOf": "2023-01",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2023,
     2026
@@ -1787,7 +1895,9 @@
    "date": "2026-12-11",
    "asOf": "2023-01",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2023
    ],
@@ -1820,7 +1930,9 @@
    "date": "2026-12-11",
    "asOf": "2023-01",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2023
    ],
@@ -1853,7 +1965,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1884,7 +1998,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -1915,7 +2031,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2010
    ],
@@ -1948,7 +2066,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2010
    ],
@@ -1981,7 +2101,9 @@
    "date": "2026-12-11",
    "asOf": "2025-04-17",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2025
    ],
@@ -2014,7 +2136,9 @@
    "date": "2026-12-11",
    "asOf": "2025-04-17",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-community"
+   ],
    "years": [
     2025
    ],
@@ -2047,7 +2171,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-food-culture"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2078,7 +2204,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-food-culture"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2109,7 +2237,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2140,7 +2270,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2171,7 +2303,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2202,7 +2336,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2233,7 +2369,9 @@
    "date": "2026-12-11",
    "asOf": "2025-04-25",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [
     2025
    ],
@@ -2266,7 +2404,9 @@
    "date": "2026-12-11",
    "asOf": "2025-04-25",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [
     2025
    ],
@@ -2299,7 +2439,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2330,7 +2472,9 @@
    "date": "2026-12-11",
    "asOf": "",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-youth"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2359,9 +2503,11 @@
    "sourceLabel": "福島県統計課 令和5年度市町村民経済計算の概要 統計表2",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2024-03-31",
+   "asOf": "2023年度 / FY2023",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-living-economy"
+   ],
    "years": [
     2023,
     2022,
@@ -2394,9 +2540,11 @@
    "sourceLabel": "Fukushima Statistics Division FY2023 municipal accounts Table 2",
    "reliability": "primary",
    "date": "2026-12-11",
-   "asOf": "2024-03-31",
+   "asOf": "2023年度 / FY2023",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-living-economy"
+   ],
    "years": [],
    "primary": "",
    "pub": "listed",
@@ -2427,7 +2575,9 @@
    "date": "2026-12-11",
    "asOf": "2026-03-19",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-living-economy"
+   ],
    "years": [
     2026
    ],
@@ -2460,7 +2610,9 @@
    "date": "2026-12-11",
    "asOf": "2026-03-19",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-living-economy"
+   ],
    "years": [
     2026
    ],
@@ -2493,7 +2645,9 @@
    "date": "2026-12-11",
    "asOf": "2014-09-03",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-life-history"
+   ],
    "years": [
     2014
    ],
@@ -2526,7 +2680,9 @@
    "date": "2026-12-11",
    "asOf": "2014-09-03",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-life-history"
+   ],
    "years": [
     2014
    ],
@@ -2559,7 +2715,9 @@
    "date": "2026-12-11",
    "asOf": "2024-04-01",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-life-history"
+   ],
    "years": [
     2024
    ],
@@ -2592,7 +2750,9 @@
    "date": "2026-12-11",
    "asOf": "2024-04-01",
    "entities": [],
-   "concepts": [],
+   "concepts": [
+    "life-life-history"
+   ],
    "years": [
     2024
    ],
@@ -2608,6 +2768,194 @@
     ],
     "gap": false
    }
+  }
+ ],
+ "concepts": [
+  {
+   "id": "life-everyday",
+   "ja": "暮らし",
+   "en": "Everyday life",
+   "type": "theme",
+   "aliases": [
+    "日常生活",
+    "暮らし",
+    "生活環境",
+    "買い物",
+    "everyday life",
+    "shopping",
+    "living environment"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-labor",
+   "ja": "雇用・労働",
+   "en": "Work and labor",
+   "type": "theme",
+   "aliases": [
+    "雇用",
+    "労働",
+    "求人",
+    "仕事",
+    "通勤",
+    "employment",
+    "labor",
+    "jobs",
+    "commuting"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-industry-economy",
+   "ja": "産業経済",
+   "en": "Industrial economy",
+   "type": "theme",
+   "aliases": [
+    "産業経済",
+    "町内総生産",
+    "産業別総生産",
+    "GDP",
+    "municipal product",
+    "industrial economy"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-migration",
+   "ja": "移住・定住",
+   "en": "Migration and settlement",
+   "type": "theme",
+   "aliases": [
+    "移住",
+    "定住",
+    "住宅",
+    "家賃",
+    "空き家",
+    "relocation",
+    "housing",
+    "rent",
+    "migration"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-health-welfare",
+   "ja": "医療・福祉",
+   "en": "Health and welfare",
+   "type": "theme",
+   "aliases": [
+    "医療",
+    "福祉",
+    "介護",
+    "病院",
+    "healthcare",
+    "welfare",
+    "medical care"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-agriculture-forestry-fisheries",
+   "ja": "農林水産業",
+   "en": "Agriculture, forestry and fisheries",
+   "type": "theme",
+   "aliases": [
+    "農林水産業",
+    "農業経営体",
+    "耕地面積",
+    "林業",
+    "agricultural management",
+    "farmland",
+    "forestry"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-community",
+   "ja": "地域共同体",
+   "en": "Community",
+   "type": "theme",
+   "aliases": [
+    "自治会",
+    "町内会",
+    "地域交流",
+    "住民交流",
+    "neighborhood association",
+    "community space",
+    "community activities"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-food-culture",
+   "ja": "食文化",
+   "en": "Food culture",
+   "type": "theme",
+   "aliases": [
+    "食文化",
+    "特産品",
+    "郷土料理",
+    "local products",
+    "food culture"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-youth",
+   "ja": "若者の暮らし",
+   "en": "Youth and education",
+   "type": "theme",
+   "aliases": [
+    "若者の暮らし",
+    "子育て",
+    "進学",
+    "youth",
+    "childcare",
+    "child-rearing"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-living-economy",
+   "ja": "生活経済",
+   "en": "Household economy",
+   "type": "theme",
+   "aliases": [
+    "生活経済",
+    "町民所得",
+    "市町村民所得",
+    "物価高騰",
+    "家計",
+    "municipal income",
+    "household economy",
+    "inflation"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "life-life-history",
+   "ja": "生活史",
+   "en": "Life history",
+   "type": "theme",
+   "aliases": [
+    "生活史",
+    "震災後の生活",
+    "帰町",
+    "life history",
+    "post-disaster life"
+   ],
+   "broader": [],
+   "related": []
   }
  ]
 }

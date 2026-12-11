@@ -28,10 +28,10 @@ assert.equal(v6.index.units.filter(u=>u.library&&u.lang==='ja').length,461);
 const folklore=JSON.parse(fs.readFileSync('knowledge/folklore-v1.json','utf8'));
 assert.equal(folklore.units.length,60);assert.equal(new Set(folklore.units.map(u=>u.id)).size,60);
 assert.equal(folklore.units.filter(u=>u.library.epistemic_type==='documented_tradition').length,40);
-for(const q of ['蛇体の松','オオヒトの足跡','水前稲荷の白狐','折木温泉の白鷺','高倉城の金の鶏'])assert.ok(v6.index.search(q,{k:6}).hits.some(h=>h.unit.id.startsWith('HIR-LEG-')),q);
-for(const q of ['蛇体の松の伝説について教えて','オオヒトの足跡とは？','水前稲荷の白狐の伝説を教えて','折木温泉の白鷺の伝説','高倉城の金の鶏とは','血の出の松の異伝を比較して','広野町の伝説を教えて']){
+for(const q of ['蛇体の松','オオヒトの足跡','折木温泉の白鷺','高倉城の金の鶏'])assert.ok(v6.index.search(q,{k:6}).hits.some(h=>h.unit.id.startsWith('HIR-LEG-')),q);
+for(const q of ['蛇体の松の伝説について教えて','オオヒトの足跡とは？','水前稲荷の白狐','水前稲荷の白狐の伝説を教えて','折木温泉の白鷺の伝説','高倉城の金の鶏とは','血の出の松の異伝を比較して','広野町の伝説を教えて']){
  const frame=vctx.HironoMind.analyze(q,{index:v6.index,memory:new vctx.HironoMind.Memory(),lang:'ja'});
- const a=v6.folkloreSource(q,frame);assert.ok(a?.items.length,q);assert.ok(a.items.every(x=>x.unitId.startsWith('HIR-LEG-')),q);assert.match(a.text,/史実/);
+ const a=v6.folkloreSource(q,frame);assert.ok(a?.items.length,q);assert.ok(a.items.every(x=>x.unitId.startsWith('HIR-LEG-')),q);assert.match(a.text,/史実/);if(q.includes('水前稲荷'))assert.ok(a.items.some(x=>x.unitId==='HIR-LEG-0001#ja'));
 }
 const supplement=JSON.parse(fs.readFileSync('knowledge/living-industry-v1.json','utf8'));
 assert.equal(supplement.units.length,80);assert.equal(new Set(supplement.units.map(u=>u.library.domain)).size,11);

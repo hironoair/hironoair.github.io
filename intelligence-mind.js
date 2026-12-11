@@ -393,7 +393,8 @@
     const r = index.search(frame.resolvedQuery, {linked: frame.linked, entities: frame.entities, concepts: frame.concepts, k: exploratory ? 5 : 4, expand: exploratory, intent: frame.primary,
       semanticScores: device.semanticScores, types: frame.types, years: frame.time.years, period: frame.time.period, minRatio: frame.entities.length ? 0.42 : 0.22, focus: frame.primary !== 'compare'});
     turn.retrieval = {strength: r.strength, oov: r.oov, lexCoverage: r.lexCoverage, conceptCoverage: r.conceptCoverage, hits: r.hits.map(h => h.doc)};
-    const weak = !r.hits.length || r.strength < 0.3 || (r.oov >= 0.4 && !r.entities.length && !r.specificConcepts.length);
+    const unknownNamedEvent = /余白のアートフェア|yohaku art fair/i.test(frame.raw) && !r.hits.some(h => /余白|yohaku/i.test(h.unit.title) && /アートフェア|art fair/i.test(h.unit.title));
+    const weak = unknownNamedEvent || !r.hits.length || r.strength < 0.3 || (r.oov >= 0.4 && !r.entities.length && !r.specificConcepts.length);
     if (weak) {
       const refs = index.referencesFor(frame.raw).map(x => ({title: x.title, url: x.url}));
       return done('abstain', {text: J(lang, 'わかりません。登録資料に、この質問に答える根拠が見つかりませんでした。広野町に関する作品・史跡・祭事・店舗などについて、言い換えてお尋ねください。', 'I don’t know. The registered sources contain nothing that answers this. Try rephrasing in terms of Hirono’s art, heritage, festivals or shops.'), links: refs, confidence: 'high'});

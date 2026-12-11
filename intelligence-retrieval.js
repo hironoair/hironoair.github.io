@@ -230,6 +230,13 @@
         const ranked = [...m.entries()].sort((a, b) => b[1] - a[1]);
         ranked.forEach(([id], r) => fused.set(id, (fused.get(id) || 0) + w / (20 + r)));
       }
+      // Semantic reranking is bounded to independently retrieved candidates; it cannot create evidence.
+      if (!qEnt.length && !o.years?.length && !o.period && o.semanticScores instanceof Map && fused.size) {
+        for (const [id,s] of fused) {
+          const sim=o.semanticScores.get(id);
+          if(Number.isFinite(sim)&&sim>=0.43)fused.set(id,s*(1+0.22*Math.min(1,(sim-0.43)/0.57)));
+        }
+      }
       // preferred entity types (e.g. 「お店」→ shop, 「作品」→ work)
       if (o.types && o.types.length) for (const [id, s] of fused) { const u = byId.get(id); if (u && (o.types.includes(u.type) || (u.kind === 'editorial' && o.types.includes('text')))) fused.set(id, s * 1.5); else if (u && u.kind === 'record') fused.set(id, s * 0.6); }
       // collapse to documents; keep best unit, evidence uses answer-language variant

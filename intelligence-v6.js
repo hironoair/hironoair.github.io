@@ -6,7 +6,7 @@
   let lang = /^ja(?:-|$)/i.test(navigator.languages?.[0] || navigator.language || '') ? 'ja' : 'en';
   try { const v = localStorage.getItem('hirono-lang'); if (['ja', 'en'].includes(v)) lang = v; } catch {}
   const tr = (a, b) => lang === 'ja' ? a : b;
-  let kb=null, web=null, index=null, loaded=false, loadPromise=null, legacy=false, libraryUnits=[], libraryState='pending', livingUnits=[], livingConcepts=[], livingState='pending', state='loading';
+  let kb=null, web=null, index=null, loaded=false, loadPromise=null, legacy=false, libraryUnits=[], libraryState='pending', livingUnits=[], livingConcepts=[], livingState='pending', folkloreUnits=[], folkloreConcepts=[], folkloreState='pending', state='loading';
   const memory=new M.Memory();
   const status=s=>$('hi-status').textContent=s;
   let semanticWorker=null,semanticState='off',semanticSeq=0,semanticPending=null,semanticTimer=null;
@@ -70,11 +70,16 @@
     const ok=x?.version===1&&Array.isArray(x.units)&&x.units.length>0&&x.units.length<=500&&Array.isArray(x.concepts)&&x.concepts.length<=30&&new Set(x.units.map(u=>u.id)).size===x.units.length&&x.units.every(u=>u&&/^HIR-LIFE-\d{4}#(?:ja|en)$/.test(u.id)&&u.id===u.doc+'#'+u.lang&&['ja','en'].includes(u.lang)&&typeof u.title==='string'&&typeof u.text==='string'&&u.text.length<2000&&typeof u.sourceLabel==='string'&&/^https:\/\/(?:www\.town\.hirono\.fukushima\.jp|www\.pref\.fukushima\.lg\.jp|www\.affrc\.maff\.go\.jp)\//.test(u.url)&&u.kind==='editorial'&&u.library?.confidence==='verified_primary')&&x.units.every(u=>x.units.some(v=>v.doc===u.doc&&v.lang!==u.lang))&&x.concepts.every(c=>/^life-[a-z-]+$/.test(c.id)&&Array.isArray(c.aliases)&&c.aliases.every(a=>typeof a==='string'));
     livingState=ok?'ready':'failed';return ok?x:{units:[],concepts:[]};
   }
+  async function getFolklore() {
+    const x=await getJSON('knowledge/folklore-v1.json',250000);
+    const ok=x?.version===1&&Array.isArray(x.units)&&x.units.length>0&&x.units.length<=400&&Array.isArray(x.concepts)&&x.concepts.length<=40&&new Set(x.units.map(u=>u.id)).size===x.units.length&&x.units.every(u=>u&&/^HIR-LEG-\d{4}#(?:ja|en)$/.test(u.id)&&u.id===u.doc+'#'+u.lang&&['ja','en'].includes(u.lang)&&typeof u.title==='string'&&typeof u.text==='string'&&u.text.length<2500&&typeof u.sourceLabel==='string'&&/^https:\/\/(?:www\.town\.hirono\.fukushima\.jp|www\.gimu\.fks\.ed\.jp|www\.nichibun\.ac\.jp|sekiei\.nichibun\.ac\.jp|opac\.library\.fcs\.ed\.jp)\//.test(u.url)&&u.kind==='editorial'&&u.library?.confidence==='source_record_verified'&&['fact','documented_tradition'].includes(u.library.epistemic_type))&&x.units.every(u=>x.units.some(v=>v.doc===u.doc&&v.lang!==u.lang))&&x.concepts.every(c=>/^folklore-[a-z-]+$/.test(c.id)&&Array.isArray(c.aliases)&&c.aliases.every(a=>typeof a==='string'));
+    folkloreState=ok?'ready':'failed';return ok?x:{units:[],concepts:[]};
+  }
   async function knowledge() {
     if (loadPromise) return loadPromise;
     loadPromise = (async () => {
-      const [k, w, units, living] = await Promise.all([getJSON('knowledge/kb.json'), (async () => { try { return await window.HironoWebKnowledge?.load(); } catch { return null; } })(), getLibrary(), getLiving()]);
-      libraryUnits = units;livingUnits=living.units;livingConcepts=living.concepts;
+      const [k, w, units, living, folklore] = await Promise.all([getJSON('knowledge/kb.json'), (async () => { try { return await window.HironoWebKnowledge?.load(); } catch { return null; } })(), getLibrary(), getLiving(), getFolklore()]);
+      libraryUnits = units;livingUnits=living.units;livingConcepts=living.concepts;folkloreUnits=folklore.units;folkloreConcepts=folklore.concepts;
       kb = k && k.version === 2 && Array.isArray(k.units) ? k : null;
       web = w;
       if (!kb) { // fallback: V5 runtime corpus (keeps the AI usable if the compiled index is missing)
@@ -89,7 +94,7 @@
   }
   function rebuild() {
     if (!kb) return;
-    index = R.createIndex({...kb,concepts:[...(kb.concepts||[]),...livingConcepts]}, {lang, preview: !!window.HIRONO_CONFIG?.preview, extraUnits: [...R.webUnits(web, lang), ...libraryUnits.filter(u => u.lang === lang), ...livingUnits.filter(u => u.lang === lang)]});
+    index = R.createIndex({...kb,concepts:[...(kb.concepts||[]),...livingConcepts,...folkloreConcepts]}, {lang, preview: !!window.HIRONO_CONFIG?.preview, extraUnits: [...R.webUnits(web, lang), ...libraryUnits.filter(u => u.lang === lang), ...livingUnits.filter(u => u.lang === lang),...folkloreUnits.filter(u => u.lang === lang)]});
     renderKnowledge();
   }
   function renderKnowledge() {
@@ -100,6 +105,8 @@
     if (loaded && libraryState === 'failed') $('hi-knowledge-count').textContent += tr(' ／ 追加ライブラリを読み込めませんでした。既存資料で動作しています。', ' / Additional library could not load; using existing sources.');
     if(loaded&&livingState==='ready') $('hi-knowledge-count').textContent += tr(' ／ 暮らし・産業の追加資料：'+(livingUnits.length/2)+'件（日英対応）',' / Living and industry supplement: '+(livingUnits.length/2)+' bilingual records');
     if(loaded&&livingState==='failed') $('hi-knowledge-count').textContent += tr(' ／ 暮らし・産業の追加資料は取得できませんでした。',' / Living and industry supplement unavailable.');
+    if(loaded&&folkloreState==='ready') $('hi-knowledge-count').textContent += tr(' ／ 伝承・伝説の追加資料：'+(folkloreUnits.length/2)+'件（日英対応）',' / Folklore supplement: '+(folkloreUnits.length/2)+' bilingual records');
+    if(loaded&&folkloreState==='failed') $('hi-knowledge-count').textContent += tr(' ／ 伝承資料は取得できませんでした。',' / Folklore supplement unavailable.');
     $('hi-editorial').replaceChildren(...(kb?.docs || []).map(d => { const li = document.createElement('li'); li.textContent = d.title + ' — ' + d.source + (d.date ? ' · ' + d.date : ''); return li; }));
   }
 

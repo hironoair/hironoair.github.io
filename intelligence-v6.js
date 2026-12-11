@@ -8,6 +8,7 @@
   const tr = (a, b) => lang === 'ja' ? a : b;
   let kb=null, web=null, index=null, loaded=false, loadPromise=null, legacy=false, libraryUnits=[], libraryState='pending', livingUnits=[], livingConcepts=[], livingState='pending', folkloreUnits=[], folkloreConcepts=[], folkloreState='pending', state='loading';
   const memory=new M.Memory();
+  const conversation=window.HironoConversation?new window.HironoConversation.Session():null;
   const status=s=>$('hi-status').textContent=s;
   let semanticWorker=null,semanticState='off',semanticSeq=0,semanticPending=null,semanticTimer=null;
   function semanticUI(){const b=$('hi-semantic');b.disabled=state==='asking'||state==='loading'||state==='error';b.textContent=semanticState==='off'?tr('意味検索を有効にする（約5MB）','Enable semantic search (~5 MB)'):semanticState==='loading'?tr('意味モデル取得を中止','Cancel semantic model retrieval'):tr('意味検索を停止','Disable semantic search');}
@@ -25,8 +26,8 @@
   function labels(){
     document.documentElement.lang=lang; document.querySelectorAll('[data-ja]').forEach(x=>x.textContent=x.dataset[lang]);
     $('lang').textContent=tr('EN','日本語');
-    $('hi-question').placeholder=tr('広野町の歴史や芸術について…','Ask about Hirono’s history or art…');
-    const examples=tr(['酉小屋と現代アートの関係は？','2010年と2020年の人口を比較して','Roy Taroの作品は？','下北迫地蔵尊はなぜ建てられた？'],['How does Torigoya relate to contemporary art?','Compare the census population in 2010 and 2020','Works by Roy Taro','Why was Shimokitaba Jizō built?']);
+    $('hi-question').placeholder=tr('こんにちは。広野について何でも聞いてください…','Say hello or ask about Hirono…');
+    const examples=tr(['こんにちは','海を見に行きたいな','広野町の伝説を教えて','酉小屋と現代アートの関係は？'],['Hello','I want to see the sea','Tell me about Hirono legends','How does Torigoya relate to contemporary art?']);
     $('hi-suggestions').replaceChildren(...examples.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);return b;}));
     renderKnowledge();ui();
   }
@@ -112,6 +113,7 @@
 
   /* ---------- rendering ---------- */
   const BADGE = {
+    social: ['対話','Conversation'],
     marine: ['最新の海洋モデル予報','Latest marine model forecast'], canned: ['案内', 'Guide'], live: ['リアルタイム情報は対象外', 'No live data'], clarify: ['確認', 'Clarify'], direct: ['資料から直接回答', 'Direct from sources'], aggregate: ['資料を集計', 'Computed from sources'],
     extract: ['資料の抜粋', 'Source excerpt'], abstain: ['資料不足', 'Insufficient sources'], generate: ['資料に基づく構成', 'Source-based composition'], synthesize: ['資料の比較', 'Source comparison'], reason: ['事実＋考察', 'Facts + interpretation'], creative: ['創作', 'Creative']
   };
@@ -263,6 +265,12 @@
     q=String(q||'').trim().slice(0,600);if(!q||state!=='ready')return;
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
     try{
+      const C=window.HironoConversation;
+      q=C?.stripGreeting(q)||q;
+      const social=conversation?.reply(q,lang);
+      if(social?.query){q=social.query;memory.reset();}
+      else if(social){if(social.intent==='topicChange'||social.intent==='urgent')memory.reset();add('assistant',social.text,{route:'social',links:social.links});return;}
+      else conversation?.knowledge();
       const marine=window.HironoMarineData,request=marine?.intent(q);
       if(request){
         memory.reset();
@@ -287,23 +295,23 @@
       const turn=M.respond(normalized,{index,memory,lang,device:{...device,semanticScores:scores}});
       const items=enrich(turn.evidence.items);
       let a=turn.answer;
-      if(turn.frame.primary==='meta')a={text:tr('V6.1は生成LLMを使わず、資料検索・知識グラフ・記号処理・統計計算と任意の意味解析モデルで回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V6.1 composes answers using retrieval, a knowledge graph, symbolic processing, statistics and an optional semantic encoder, without a generative LLM. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
+      if(turn.frame.primary==='meta')a={text:tr('V6.2は生成LLMを使わず、対話ルール、資料検索・知識グラフ・記号処理・統計計算と任意の意味解析モデルで回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V6.2 composes answers using conversation rules, retrieval, a knowledge graph, symbolic processing, statistics and an optional semantic encoder, without a generative LLM. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
       else if(turn.prompt)a={text:compose(turn,items),confidence:'medium'};
       if(turn.route==='abstain'&&semantic.length&&eligible){const seen=new Set();const related=semantic.filter(h=>h.score>=.58&&index.byId.has(h.id)&&!seen.has(h.doc)&&seen.add(h.doc)).slice(0,3);if(related.length){const hits=related.map(h=>{const u=index.byId.get(h.id);return {doc:u.doc,unit:u,matched:u,score:h.score}});const ev=index.pack(hits,{query:normalized,budget:1000,maxItems:3,maxRelations:0});const refs=enrich(ev.items);if(refs.length){add('assistant',a.text+'\n'+tr('意味が近い可能性のある資料を示します。質問の答えであることは確認できていません。','These sources may be semantically related; they are not verified answers.'),{route:'abstain',items:refs,links:a.links});return;}}}
       add('assistant',a.text,{route:turn.prompt?(turn.route==='creative'?'canned':turn.route):turn.route,items,clarify:turn.clarify,links:a.links,notes:turn.notes});
       memory.update(turn,a);
     }catch(e){console.error(e);add('assistant',tr('回答処理に失敗しました。質問を言い換えて再試行してください。','Answer processing failed. Please rephrase and retry.'),{route:'abstain'});}
-    finally{state='ready';status(tr('V6 利用可能','V6 ready'));ui();}
+    finally{state='ready';status(tr('V6.2 利用可能','V6.2 ready'));ui();}
   }
   async function start(){
     state='loading';ui();status(tr('知識資料を読み込み中…','Loading knowledge sources…'));
-    try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('V6 利用可能 — モデル取得不要','V6 ready — no model download'));}
+    try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('V6.2 利用可能 — モデル取得不要','V6.2 ready — no model download'));}
     catch(e){console.error(e);loadPromise=null;state='error';status(tr('資料の読み込みに失敗しました。再試行してください。','Knowledge loading failed. Please retry.'));}ui();
   }
-  $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}memory.reset();$('hi-log').replaceChildren();if(loaded)rebuild();labels();if(state==='ready')status(tr('V6 利用可能','V6 ready'));};
+  $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}memory.reset();conversation?.reset();$('hi-log').replaceChildren();if(loaded)rebuild();labels();if(state==='ready')status(tr('V6.2 利用可能','V6.2 ready'));};
   $('hi-semantic').onclick=semanticStart;
   $('hi-clear').onclick=()=>{memory.reset();$('hi-log').replaceChildren();};
-  $('hi-form').onsubmit=e=>{e.preventDefault();ask($('hi-question').value);};
+  $('hi-form').onsubmit=e=>{e.preventDefault();return ask($('hi-question').value);};
   $('hi-retry').onclick=start;
   window.addEventListener('pagehide',()=>{semanticStop();memory.reset();$('hi-log').replaceChildren();});
   labels();start();

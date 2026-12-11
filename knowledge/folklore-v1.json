@@ -1,0 +1,2378 @@
+{
+ "version": 1,
+ "verifiedOn": "2026-12-11",
+ "scope": "Documented local legends and associated historical records; not verification of supernatural events. Nichibunken abstracts and public town sources were consulted, not the full original scholarly articles or town history volume.",
+ "sources": {
+  "fox": [
+   "https://www.town.hirono.fukushima.jp/promotion/look/1004378.html",
+   "広野町公式「水前稲荷」（広野町史 通史編より）",
+   "Hirono Town, Suizen Inari (town history, general volume)",
+   "2024-02-26"
+  ],
+  "horse": [
+   "https://www.town.hirono.fukushima.jp/promotion/look/1004570.html",
+   "広野町公式「馬頭観音堂」",
+   "Hirono Town, Batō Kannon Hall",
+   "2024-02-29"
+  ],
+  "pine": [
+   "https://www.town.hirono.fukushima.jp/promotion/look/1004372.html",
+   "広野町公式「姥嶽蛇王神社と奥州日之出の松」",
+   "Hirono Town, Ubatake Jaō Shrine and Ōshū Hinode Pine",
+   "2024-05-07"
+  ],
+  "edu": [
+   "https://www.gimu.fks.ed.jp/plugin/databases/detail/2/18/51",
+   "うつくしま電子事典「奥州日の出の松伝説」（広野町史 民俗・自然編 第8章）",
+   "Utsukushima electronic encyclopedia, Hinode Pine legend (Hirono town history, folklore volume)",
+   ""
+  ],
+  "blood": [
+   "https://www.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=C0730309-000",
+   "日文研 怪異・妖怪伝承DB C0730309-000／和田文夫『福島県史24 民俗2』1967年 pp.548–549",
+   "Nichibunken C0730309-000; Fumio Wada, Fukushima Prefectural History 24, Folklore 2 (1967), pp.548–549",
+   "1967"
+  ],
+  "snake": [
+   "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=C0730320-000",
+   "日文研 怪異・妖怪伝承DB C0730320-000／和田文夫『福島県史24 民俗2』1967年 p.555",
+   "Nichibunken C0730320-000; Fumio Wada, Fukushima Prefectural History 24, Folklore 2 (1967), p.555",
+   "1967"
+  ],
+  "pine1936": [
+   "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=1230300",
+   "日文研 怪異・妖怪伝承DB 1230300／山口彌一郎・岩崎敏夫『旅と伝説』9巻6号 1936年 pp.46–48",
+   "Nichibunken 1230300; Yaichirō Yamaguchi and Toshio Iwasaki, Tabi to Densetsu 9(6), 1936, pp.46–48",
+   "1936"
+  ],
+  "giant": [
+   "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=2240075",
+   "日文研 怪異・妖怪伝承DB 2240075／高木誠一「磐城の大人足跡」『民族』2巻1号 1926年 p.182",
+   "Nichibunken 2240075; Seiichi Takagi, Iwaki giant footprints, Minzoku 2(1), 1926, p.182",
+   "1926"
+  ],
+  "fall": [
+   "https://www.town.hirono.fukushima.jp/kankousports/kankou/1001587/1001975.html",
+   "広野町公式「大滝」大滝さま伝説",
+   "Hirono Town, Ōtaki waterfall legend",
+   ""
+  ],
+  "shrine": [
+   "https://www.town.hirono.fukushima.jp/promotion/look/1004586.html",
+   "広野町公式「大滝神社」",
+   "Hirono Town, Ōtaki Shrine",
+   "2024-05-07"
+  ],
+  "kashima": [
+   "https://www.town.hirono.fukushima.jp/promotion/look/1004369.html",
+   "広野町公式「鹿島神社」",
+   "Hirono Town, Kashima Shrine",
+   ""
+  ],
+  "gosha": [
+   "https://www.town.hirono.fukushima.jp/promotion/know/1004354/index.html",
+   "広野町公式「五社山」",
+   "Hirono Town, Mount Gosha",
+   ""
+  ],
+  "hachi": [
+   "https://www.town.hirono.fukushima.jp/promotion/look/1004377.html",
+   "広野町公式「楢葉八幡神社」（広野町史 通史編より）",
+   "Hirono Town, Naraha Hachiman Shrine (town history)",
+   ""
+  ],
+  "castle": [
+   "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
+   "広野町公式「高倉山」",
+   "Hirono Town, Mount Takakura",
+   ""
+  ],
+  "jizo": [
+   "https://www.town.hirono.fukushima.jp/promotion/look/1004376.html",
+   "広野町公式「下北迫地蔵尊」（広野町史 通史編より）",
+   "Hirono Town, Shimokitaba Jizō (town history)",
+   ""
+  ],
+  "hama": [
+   "https://www.town.hirono.fukushima.jp/promotion/play/1004390.html",
+   "広野町公式「浜下り神事たんたんぺろぺろ」",
+   "Hirono Town, Tan-tan Pero-pero coastal ritual",
+   ""
+  ],
+  "hamare": [
+   "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001746/1002579.html",
+   "広野町広報「まちの話題（平成30年4月）」",
+   "Hirono Town news, April 2018",
+   "2018-04-08"
+  ],
+  "arrow": [
+   "https://www.town.hirono.fukushima.jp/promotion/play/1004389.html",
+   "広野町公式「亀山神社百矢祭」",
+   "Hirono Town, Kameyama Shrine Hundred Arrows Festival",
+   ""
+  ],
+  "arrowre": [
+   "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001745/1002558.html",
+   "広野町広報「まちの話題（平成30年1月）」",
+   "Hirono Town news, January 2018",
+   "2018-01-21"
+  ],
+  "play": [
+   "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001744/1002548.html",
+   "広野町広報「まちの話題（平成28年11月）」",
+   "Hirono Town news, November 2016",
+   "2016-11-05"
+  ],
+  "toc": [
+   "https://opac.library.fcs.ed.jp/assets/pdf/hirono-choshi.pdf",
+   "福島県立図書館公開『広野町史 民俗・自然編』目次（1991年刊）第8章 pp.566–621",
+   "Fukushima Prefectural Library, table of contents of Hirono Town History, Folklore and Nature (1991), chapter 8, pp.566–621",
+   "1991"
+  ]
+ },
+ "concepts": [
+  {
+   "id": "folklore-local",
+   "ja": "広野の伝承・伝説",
+   "en": "Hirono legends and folklore",
+   "type": "theme",
+   "aliases": [
+    "伝説",
+    "伝承",
+    "民話",
+    "昔話",
+    "怪異",
+    "妖怪",
+    "言い伝え",
+    "legend",
+    "legends",
+    "folklore",
+    "folktale",
+    "folktales",
+    "oral tradition"
+   ],
+   "broader": [],
+   "related": []
+  },
+  {
+   "id": "folklore-fox",
+   "ja": "水前稲荷・白狐",
+   "en": "Suizen Inari and white fox",
+   "type": "theme",
+   "aliases": [
+    "水前稲荷",
+    "白狐",
+    "狐火",
+    "江形水道",
+    "稲荷江筋",
+    "狐石",
+    "Suizen Inari",
+    "white fox",
+    "Egata irrigation"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-horse",
+   "ja": "木馬物語",
+   "en": "Wooden horse legend",
+   "type": "theme",
+   "aliases": [
+    "木馬物語",
+    "木馬伝説",
+    "こなみ",
+    "タカ",
+    "馬頭観音",
+    "wooden horse",
+    "Konami",
+    "Batō Kannon"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-pine",
+   "ja": "日の出松伝説",
+   "en": "Hinode Pine legend",
+   "type": "theme",
+   "aliases": [
+    "日の出の松",
+    "日之出の松",
+    "日の出松",
+    "日之出松",
+    "血の出松",
+    "血の出の松",
+    "安寿",
+    "厨子王",
+    "竹女",
+    "姥嶽",
+    "蛇王神社",
+    "Hinode Pine",
+    "Anju",
+    "Zushiō",
+    "Takejo",
+    "Ubatake"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-snake",
+   "ja": "蛇体の松",
+   "en": "Jatai Pine",
+   "type": "theme",
+   "aliases": [
+    "蛇体の松",
+    "お松",
+    "与吉",
+    "Jatai Pine",
+    "O-Matsu",
+    "Yokichi"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-giant",
+   "ja": "大人の足跡",
+   "en": "Giant footprint",
+   "type": "theme",
+   "aliases": [
+    "大人の足跡",
+    "オオヒト",
+    "ハイザク",
+    "Haizaku",
+    "giant footprint",
+    "Ōhito"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-water",
+   "ja": "大滝・鹿島の伝承",
+   "en": "Ōtaki and Kashima tradition",
+   "type": "theme",
+   "aliases": [
+    "大滝さま",
+    "大滝伝説",
+    "瀬織津姫",
+    "南山",
+    "水垢離",
+    "Ōtaki legend",
+    "Seoritsuhime",
+    "Minamiyama"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-gosha",
+   "ja": "五社山伝説",
+   "en": "Mount Gosha legend",
+   "type": "theme",
+   "aliases": [
+    "五社山伝説",
+    "源頼義",
+    "源義家",
+    "叶沢",
+    "酒造庭",
+    "箒平",
+    "Mount Gosha",
+    "Yoriyoshi",
+    "Yoshiie"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-spring",
+   "ja": "折木温泉伝説",
+   "en": "Oriki hot spring legend",
+   "type": "theme",
+   "aliases": [
+    "折木温泉",
+    "白鷺",
+    "Oriki hot spring",
+    "white heron"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-castle",
+   "ja": "高倉城伝説",
+   "en": "Takakura Castle legends",
+   "type": "theme",
+   "aliases": [
+    "高倉城伝説",
+    "金の鶏",
+    "金のニワトリ",
+    "黄金の鶏",
+    "井戸",
+    "猪狩氏",
+    "Takakura Castle legend",
+    "golden rooster",
+    "Igari clan"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-jizo",
+   "ja": "地蔵伝説",
+   "en": "Jizō legend",
+   "type": "theme",
+   "aliases": [
+    "地蔵伝説",
+    "下北迫地蔵尊",
+    "天道念仏",
+    "地蔵講",
+    "Jizō legend",
+    "Shimokitaba Jizō"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-ritual",
+   "ja": "祭礼の伝承",
+   "en": "Ritual tradition",
+   "type": "theme",
+   "aliases": [
+    "たんたんぺろぺろ",
+    "浜下り",
+    "百矢祭",
+    "潮垢離",
+    "Tan-tan Pero-pero",
+    "Hamakudari",
+    "Hundred Arrows Festival"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  },
+  {
+   "id": "folklore-bibliography",
+   "ja": "伝説文献",
+   "en": "Folklore bibliography",
+   "type": "theme",
+   "aliases": [
+    "広野町史",
+    "民俗自然編",
+    "民俗・自然編",
+    "伝説の資料",
+    "folklore bibliography",
+    "Hirono Town History"
+   ],
+   "broader": [
+    "folklore-local"
+   ],
+   "related": []
+  }
+ ],
+ "units": [
+  {
+   "id": "HIR-LEG-0001#ja",
+   "doc": "HIR-LEG-0001",
+   "lang": "ja",
+   "title": "水前稲荷・白狐と江形水道（稲荷江筋）",
+   "text": "【伝承】上浅見川で水路工事が難航した際、稲荷への祈願で現れた白狐が、血の跡で水路の経路を、狐火で勾配を教えたという伝説。工事は成功したと語られる。町史通史編を引く町公式記事に記録されるが、開削年は史料がなく不明。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004378.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「水前稲荷」（広野町史 通史編より）",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-26",
+   "entities": [],
+   "concepts": [
+    "folklore-fox"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fox"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0001#en",
+   "doc": "HIR-LEG-0001",
+   "lang": "en",
+   "title": "Suizen Inari: white fox and Egata irrigation channel",
+   "text": "[Recorded tradition] A local legend says a white fox appeared during difficult irrigation works in Kami-Asamigawa, marking the route with blood and indicating the slope with foxfire. The works then succeeded in the story. The town cites its general history volume; the actual construction date is undocumented.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004378.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Suizen Inari (town history, general volume)",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-26",
+   "entities": [],
+   "concepts": [
+    "folklore-fox"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fox"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0002#ja",
+   "doc": "HIR-LEG-0002",
+   "lang": "ja",
+   "title": "狐石・長畑の水前稲荷の勧請伝承",
+   "text": "【伝承】狐石の稲荷は百姓蒔七が京都の伏見稲荷から勧請したと伝わる。江形水道の伝説に結び付き、長畑と狐石の集落が大切に祭祀したと町史は記す。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004378.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「水前稲荷」（広野町史 通史編より）",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-26",
+   "entities": [],
+   "concepts": [
+    "folklore-fox"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fox"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0002#en",
+   "doc": "HIR-LEG-0002",
+   "lang": "en",
+   "title": "Suizen Inari foundation tradition at Kitsuneishi and Nagahata",
+   "text": "[Recorded tradition] The town history records a tradition that farmer Makishichi invited the Inari deity from Fushimi Inari in Kyoto. The Kitsuneishi and Nagahata communities revered the shrine in connection with the irrigation legend.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004378.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Suizen Inari (town history, general volume)",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-26",
+   "entities": [],
+   "concepts": [
+    "folklore-fox"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fox"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0003#ja",
+   "doc": "HIR-LEG-0003",
+   "lang": "ja",
+   "title": "大平の馬頭観音・こなみとタカの木馬物語",
+   "text": "【伝承】日露戦争期を舞台に、折木村の少女こなみが軍馬に取られた愛馬タカを案じ、観音堂の木馬に祈る。少女の死後、木馬が戦地へ向かったと村人が語り、後に戻ったという物語。弾痕のある笹が馬を元気にするとの信仰も伝わる。超自然的出来事の史実性や治療効果は確認されない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004570.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「馬頭観音堂」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-29",
+   "entities": [],
+   "concepts": [
+    "folklore-horse"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "horse"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0003#en",
+   "doc": "HIR-LEG-0003",
+   "lang": "en",
+   "title": "Ōdaira Batō Kannon: Konami, Taka and the wooden horse",
+   "text": "[Recorded tradition] Set during the Russo-Japanese War, the story tells of Konami, a girl from Oriki, praying before a wooden horse after her beloved Taka was requisitioned. After her death, villagers said the wooden horse went to the battlefield and later returned. Bamboo grass said to bear bullet marks was believed to help horses. Neither supernatural events nor healing effects are established facts.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004570.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Batō Kannon Hall",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-29",
+   "entities": [],
+   "concepts": [
+    "folklore-horse"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "horse"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0004#ja",
+   "doc": "HIR-LEG-0004",
+   "lang": "ja",
+   "title": "大平の馬頭観音に残る木馬と軍馬の碑",
+   "text": "町公式資料は、観音堂脇に実物大の木馬が納められ、松下朝見作と伝わると説明する。近くの碑には軍馬提供者と馬の名が刻まれている。作者は伝承上の帰属である。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004570.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町公式「馬頭観音堂」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-29",
+   "entities": [],
+   "concepts": [
+    "folklore-horse"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "horse"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0004#en",
+   "doc": "HIR-LEG-0004",
+   "lang": "en",
+   "title": "Wooden horse and military-horse memorial at Ōdaira",
+   "text": "The municipal source describes a life-sized wooden horse beside the hall, attributed by tradition to Matsushita Chōken, and a nearby monument naming military-horse providers and horses. The attribution is traditional.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004570.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Batō Kannon Hall",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-02-29",
+   "entities": [],
+   "concepts": [
+    "folklore-horse"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "horse"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0005#ja",
+   "doc": "HIR-LEG-0005",
+   "lang": "ja",
+   "title": "安寿と厨子王・姥嶽蛇王神社の伝説",
+   "text": "【伝承】町公式の語りでは岩城判官の死後、妻と子の安寿・厨子王、乳母竹女が旅に出る。妻と安寿を悼む松、海に身を投じた竹女、大蛇、切り口から血が出る松が結び付き、竹女の霊を弔う社の由来として語られる。歴史的事件の証明ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004372.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「姥嶽蛇王神社と奥州日之出の松」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-05-07",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "pine"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0005#en",
+   "doc": "HIR-LEG-0005",
+   "lang": "en",
+   "title": "Anju and Zushiō: Ubatake Jaō Shrine legend",
+   "text": "[Recorded tradition] In the town's version, the Iwaki lord's death is followed by the journey of his wife, children Anju and Zushiō, and nurse Takejo. A memorial pine, Takejo's death at sea, a serpent and a bleeding tree form an origin legend for a shrine commemorating her spirit. This is not proof of historical events.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004372.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Ubatake Jaō Shrine and Ōshū Hinode Pine",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-05-07",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "pine"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0006#ja",
+   "doc": "HIR-LEG-0006",
+   "lang": "ja",
+   "title": "奥州日の出の松・五色の蛇と竹女の異伝",
+   "text": "【伝承】うつくしま電子事典の伝承では、五色の蛇が松に絡み、切った松から血が出たため血の出の松と呼ばれた。竹女は広野出身で、船頭にだまされ子どもと離別し、故郷の浜で亡くなったとされる。町公式の語りと細部が異なる。",
+   "url": "https://www.gimu.fks.ed.jp/plugin/databases/detail/2/18/51",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "うつくしま電子事典「奥州日の出の松伝説」（広野町史 民俗・自然編 第8章）",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "edu"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0006#en",
+   "doc": "HIR-LEG-0006",
+   "lang": "en",
+   "title": "Ōshū Hinode Pine: five-colored snake and Takejo variant",
+   "text": "[Recorded tradition] The educational encyclopedia records a five-colored serpent and a pine that bleeds when cut, hence the name Blood-Coming Pine. Takejo is said to have been born in Hirono, separated from the children through a boatman's deception and died on her home shore. Details differ from the municipal version.",
+   "url": "https://www.gimu.fks.ed.jp/plugin/databases/detail/2/18/51",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Utsukushima electronic encyclopedia, Hinode Pine legend (Hirono town history, folklore volume)",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "edu"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0007#ja",
+   "doc": "HIR-LEG-0007",
+   "lang": "ja",
+   "title": "血の出の松・1967年の福島県史に収録された異伝",
+   "text": "【伝承】日文研が要約する1967年の福島県史では、岩城判官正道の妻が子どもを海賊に奪われ、この地で亡くなる。逃げた安寿も死に、村人が松と祠を設けた。伐ろうとすると血が流れ、傷が消えたとされる。1967年は記録の刊行年で物語の年代ではない。",
+   "url": "https://www.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=C0730309-000",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "日文研 怪異・妖怪伝承DB C0730309-000／和田文夫『福島県史24 民俗2』1967年 pp.548–549",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1967",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "blood"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0007#en",
+   "doc": "HIR-LEG-0007",
+   "lang": "en",
+   "title": "Chi-no-de Pine: variant recorded in 1967",
+   "text": "[Recorded tradition] Nichibunken's summary of the 1967 prefectural history describes the Iwaki lord's wife losing her children to pirates and dying locally. Anju also dies after escaping; villagers erect a pine and shrine. The tree is said to bleed when cut and then heal. 1967 is publication year, not the date of events.",
+   "url": "https://www.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=C0730309-000",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Nichibunken C0730309-000; Fumio Wada, Fukushima Prefectural History 24, Folklore 2 (1967), pp.548–549",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1967",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "blood"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0008#ja",
+   "doc": "HIR-LEG-0008",
+   "lang": "ja",
+   "title": "日の出松・1936年の民俗学記録",
+   "text": "【伝承】山口彌一郎・岩崎敏夫の1936年の論考を日文研が索引化している。安寿の没地の松を伐ると血が出たといい、血の出松から日の出松への呼び名の変化を朝日の見える場所と結び付ける。",
+   "url": "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=1230300",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "日文研 怪異・妖怪伝承DB 1230300／山口彌一郎・岩崎敏夫『旅と伝説』9巻6号 1936年 pp.46–48",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1936",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "pine1936"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0008#en",
+   "doc": "HIR-LEG-0008",
+   "lang": "en",
+   "title": "Hinode Pine in a 1936 folklore record",
+   "text": "[Recorded tradition] Nichibunken indexes a 1936 article by Yamaguchi and Iwasaki. Its variant links a bleeding pine at Anju's place of death and the shift from Chi-no-de to Hinode with the site's view of sunrise.",
+   "url": "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=1230300",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Nichibunken 1230300; Yaichirō Yamaguchi and Toshio Iwasaki, Tabi to Densetsu 9(6), 1936, pp.46–48",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1936",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "pine1936"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0009#ja",
+   "doc": "HIR-LEG-0009",
+   "lang": "ja",
+   "title": "奥州日の出の松・天然記念物指定と倒木",
+   "text": "うつくしま電子事典によると1976年9月1日に町の天然記念物に指定され、2004年7月に倒木し、同年8月25日に指定解除された。伝説の内容とは別の文化財記録である。",
+   "url": "https://www.gimu.fks.ed.jp/plugin/databases/detail/2/18/51",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "うつくしま電子事典「奥州日の出の松伝説」（広野町史 民俗・自然編 第8章）",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "edu"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0009#en",
+   "doc": "HIR-LEG-0009",
+   "lang": "en",
+   "title": "Hinode Pine: monument designation and fall",
+   "text": "The educational encyclopedia records municipal natural monument designation on 1 September 1976, the tree's fall in July 2004 and revocation of designation on 25 August 2004. These are heritage records, distinct from the legend.",
+   "url": "https://www.gimu.fks.ed.jp/plugin/databases/detail/2/18/51",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Utsukushima electronic encyclopedia, Hinode Pine legend (Hirono town history, folklore volume)",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "edu"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0010#ja",
+   "doc": "HIR-LEG-0010",
+   "lang": "ja",
+   "title": "奥州日之出の松の子孫樹",
+   "text": "町の2024年更新資料は2004年の台風で旧木が倒れ、その子孫の松が植えられたと説明する。旧木が現存するという意味ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004372.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町公式「姥嶽蛇王神社と奥州日之出の松」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-05-07",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "pine"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0010#en",
+   "doc": "HIR-LEG-0010",
+   "lang": "en",
+   "title": "Descendant of the original Hinode Pine",
+   "text": "The municipal page updated in 2024 reports that the original tree fell in a 2004 typhoon and a descendant was planted. This does not mean the original survives.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004372.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Ubatake Jaō Shrine and Ōshū Hinode Pine",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-05-07",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "pine"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0011#ja",
+   "doc": "HIR-LEG-0011",
+   "lang": "ja",
+   "title": "蛇体の松・お松と与吉の伝説",
+   "text": "【伝承】1967年刊の県史を典拠とする日文研の記録では、慶長期の百姓与吉の娘お松が領主のもとに連れていかれ、帰郷を望んで海に捨てられ、女の顔と蛇の体の姿で浜に漂着したという。親が名をしのび松を植えたとされる。日の出松との同一性や現存位置は未確認。",
+   "url": "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=C0730320-000",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "日文研 怪異・妖怪伝承DB C0730320-000／和田文夫『福島県史24 民俗2』1967年 p.555",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1967",
+   "entities": [],
+   "concepts": [
+    "folklore-snake"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "snake"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0011#en",
+   "doc": "HIR-LEG-0011",
+   "lang": "en",
+   "title": "Jatai Pine: O-Matsu and Yokichi",
+   "text": "[Recorded tradition] A Nichibunken record citing the 1967 prefectural history tells of O-Matsu, daughter of farmer Yokichi in the Keichō era. Taken to a lord's household, she longs for home, is cast into the sea and washes ashore with a woman's face and serpent body. Her parents plant a commemorative pine. Identity with Hinode Pine and present location are unverified.",
+   "url": "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=C0730320-000",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Nichibunken C0730320-000; Fumio Wada, Fukushima Prefectural History 24, Folklore 2 (1967), p.555",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1967",
+   "entities": [],
+   "concepts": [
+    "folklore-snake"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "snake"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0012#ja",
+   "doc": "HIR-LEG-0012",
+   "lang": "ja",
+   "title": "大人（オオヒト）の足跡・ハイザクの池",
+   "text": "【伝承】1926年刊『民族』の高木誠一「磐城の大人足跡」を典拠とする日文研記録は、広野町のハイザクと呼ばれる湿った足形のくぼ地を巨人の足跡とする伝承を収める。具体的な現地位置や現存状況は今回未確認。",
+   "url": "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=2240075",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "日文研 怪異・妖怪伝承DB 2240075／高木誠一「磐城の大人足跡」『民族』2巻1号 1926年 p.182",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1926",
+   "entities": [],
+   "concepts": [
+    "folklore-giant"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "giant"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0012#en",
+   "doc": "HIR-LEG-0012",
+   "lang": "en",
+   "title": "Ōhito giant footprint: Haizaku pond",
+   "text": "[Recorded tradition] Nichibunken's record citing Takagi's 1926 Minzoku article describes a damp footprint-shaped hollow called Haizaku in Hirono, interpreted in tradition as a giant's footprint. Exact location and survival were not verified.",
+   "url": "https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=2240075",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Nichibunken 2240075; Seiichi Takagi, Iwaki giant footprints, Minzoku 2(1), 1926, p.182",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1926",
+   "entities": [],
+   "concepts": [
+    "folklore-giant"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "giant"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0013#ja",
+   "doc": "HIR-LEG-0013",
+   "lang": "ja",
+   "title": "大滝さま・髪を洗う女神と南山の禁忌",
+   "text": "【伝承】浅見川上流の大滝さまと下流の鹿島さまを夫婦神とする伝承がある。上浅見川の南山では女神の髪が川に流れるという理由で川水を飲まない習俗があったと町は記す。現代の飲用可否を示すものではない。",
+   "url": "https://www.town.hirono.fukushima.jp/kankousports/kankou/1001587/1001975.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「大滝」大滝さま伝説",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fall"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0013#en",
+   "doc": "HIR-LEG-0013",
+   "lang": "en",
+   "title": "Ōtaki deity: hair-washing goddess and Minamiyama taboo",
+   "text": "[Recorded tradition] The upper-stream Ōtaki and downstream Kashima deities are regarded as spouses in local tradition. The town records a former Minamiyama taboo against drinking river water because the goddess's hair was said to flow in it. This does not establish present water safety.",
+   "url": "https://www.town.hirono.fukushima.jp/kankousports/kankou/1001587/1001975.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Ōtaki waterfall legend",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fall"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0014#ja",
+   "doc": "HIR-LEG-0014",
+   "lang": "ja",
+   "title": "大滝の行屋と水垢離の記憶",
+   "text": "【伝承】大滝には行屋があり、出征する男性が武運を祈って籠もり、水垢離をしたと町公式資料に記される。個々の事例や実施年代は未確認。",
+   "url": "https://www.town.hirono.fukushima.jp/kankousports/kankou/1001587/1001975.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「大滝」大滝さま伝説",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fall"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0014#en",
+   "doc": "HIR-LEG-0014",
+   "lang": "en",
+   "title": "Ōtaki retreat and purification tradition",
+   "text": "[Recorded tradition] The town records a retreat hut at Ōtaki where men departing for military service reportedly prayed and performed water purification. Individual cases and dates are not verified.",
+   "url": "https://www.town.hirono.fukushima.jp/kankousports/kankou/1001587/1001975.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Ōtaki waterfall legend",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "fall"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0015#ja",
+   "doc": "HIR-LEG-0015",
+   "lang": "ja",
+   "title": "大滝神社の創建伝承・瀬織津姫",
+   "text": "【伝承】大滝神社は1050年創建と伝わり、瀬織津姫命を祀る。鹿島神社の武甕槌命・経津主命との夫婦神の語りは広野の地域伝承である。2024年更新資料では旧社への立入不可と記される。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004586.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「大滝神社」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-05-07",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "shrine"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0015#en",
+   "doc": "HIR-LEG-0015",
+   "lang": "en",
+   "title": "Ōtaki Shrine foundation tradition and Seoritsuhime",
+   "text": "[Recorded tradition] Ōtaki Shrine is traditionally dated to 1050 and enshrines Seoritsuhime. The spousal relationship with Kashima's Takemikazuchi and Futsunushi is local tradition. The 2024 page notes the original shrine was inaccessible.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004586.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Ōtaki Shrine",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2024-05-07",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "shrine"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0016#ja",
+   "doc": "HIR-LEG-0016",
+   "lang": "ja",
+   "title": "鹿島神社・常陸国からの勧請",
+   "text": "【伝承】町公式資料では866年に常陸国の鹿島神社から勧請したとされる。祭神は武甕槌命と経津主命。創建年は伝承として扱う。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004369.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「鹿島神社」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "kashima"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0016#en",
+   "doc": "HIR-LEG-0016",
+   "lang": "en",
+   "title": "Kashima Shrine foundation tradition",
+   "text": "[Recorded tradition] The municipal account dates the invitation of deities from Kashima Shrine in Hitachi to 866. It names Takemikazuchi and Futsunushi; the foundation date is treated as traditional.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004369.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Kashima Shrine",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-water"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "kashima"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0017#ja",
+   "doc": "HIR-LEG-0017",
+   "lang": "ja",
+   "title": "五社山・源頼義と源義家の五神勧請",
+   "text": "【伝承】楢葉山で源頼義が戦勝祈願し、源義家が神託を受けて八幡、熊野、白山、羽黒、稲荷の五神を祀ったことが五社山の名の由来と伝わる。個々の歴史的出来事を確定するものではない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004354/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「五社山」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-gosha"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "gosha"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0017#en",
+   "doc": "HIR-LEG-0017",
+   "lang": "en",
+   "title": "Mount Gosha: Minamoto no Yoriyoshi and Yoshiie",
+   "text": "[Recorded tradition] Tradition says Yoriyoshi prayed for victory at Naraha Mountain, and Yoshiie later received an oracle and enshrined Hachiman, Kumano, Hakusan, Haguro and Inari, explaining the name Mount Gosha. The account does not establish each historical event.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004354/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Mount Gosha",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-gosha"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "gosha"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0018#ja",
+   "doc": "HIR-LEG-0018",
+   "lang": "ja",
+   "title": "五社山周辺の地名伝説・叶沢・酒造庭・箒平",
+   "text": "【伝承】楢葉八幡神社の町史由来記事では、叶沢を勝利祈願の成就、酒造庭を義家の神酒造り、箒平を神々を祀る山々の呼称「宝基山」と結び付ける。地名学的に確定した語源ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004377.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「楢葉八幡神社」（広野町史 通史編より）",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-gosha"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "hachi"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0018#en",
+   "doc": "HIR-LEG-0018",
+   "lang": "en",
+   "title": "Gosha place-name traditions: Kanozawa, sake-brewing site and Hōkidaira",
+   "text": "[Recorded tradition] The town-history account connects Kanozawa with victory fulfilled, a sake-brewing site with Yoshiie's ritual sake, and Hōkidaira with the name Hōkizan for sacred mountains. These are traditional etymologies, not established linguistic derivations.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004377.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Naraha Hachiman Shrine (town history)",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-gosha"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "hachi"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0019#ja",
+   "doc": "HIR-LEG-0019",
+   "lang": "ja",
+   "title": "折木温泉の由来・傷ついた白鷺",
+   "text": "【伝承】五社山の叶川で猟師に傷つけられた白鷺が、南沢の芦山付近の水湯で回復したと伝わる。猟師がその水を持ち帰って入浴したことを折木温泉の由来とする。物語で語られる効能は医療上の証明ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004354/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「五社山」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-spring"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "gosha"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0019#en",
+   "doc": "HIR-LEG-0019",
+   "lang": "en",
+   "title": "Oriki hot spring origin: injured white heron",
+   "text": "[Recorded tradition] A hunter reportedly wounded a white heron near the Kano River; it recovered by bathing in water near Ashiyama in Minamisawa. The hunter's subsequent use of the water for bathing is told as the origin of Oriki hot spring. The healing story is not medical evidence.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004354/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Mount Gosha",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-spring"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "gosha"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0020#ja",
+   "doc": "HIR-LEG-0020",
+   "lang": "ja",
+   "title": "高倉城の落城伝説・金のニワトリと井戸",
+   "text": "【伝承】落城時に奥方が金の鶏の置物を預けられ、井戸に身を投じたと語られる。山の光は金の鶏だと言われたが見つからなかった。伝説上の井戸の実在は確認されていない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「高倉山」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-castle"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "castle"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0020#en",
+   "doc": "HIR-LEG-0020",
+   "lang": "en",
+   "title": "Takakura Castle legend: golden rooster and well",
+   "text": "[Recorded tradition] At the castle's fall, the lord's wife is said to have received a golden rooster and thrown herself into a well. Lights on the mountain were attributed to the rooster, which was never found. The legendary well is unverified.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Mount Takakura",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-castle"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "castle"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0021#ja",
+   "doc": "HIR-LEG-0021",
+   "lang": "ja",
+   "title": "高倉城と日の出の松を結ぶ地下道伝説",
+   "text": "【伝承】高倉城の井戸に横穴があり、浅見川河口の日之出の松近くの姥嶽権現堂に通じるとする別の語りが町公式記事に収録される。地下道の存在は確認されていない。探索・立入を推奨しない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「高倉山」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-castle"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "castle"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0021#en",
+   "doc": "HIR-LEG-0021",
+   "lang": "en",
+   "title": "Legendary passage between Takakura Castle and Hinode Pine",
+   "text": "[Recorded tradition] Another version in the municipal account connects the castle well by a passage to Ubatake Gongen Hall near Hinode Pine. No such tunnel is established; this is not an invitation to explore or enter.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Mount Takakura",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-castle"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "castle"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0022#ja",
+   "doc": "HIR-LEG-0022",
+   "lang": "ja",
+   "title": "猪狩氏の姓と家紋の由来",
+   "text": "【伝承】小野家の八郎が富士の巻狩りで大猪を射止め、猪狩の姓を許されたという。家紋には11歳にちなむ「十一の力」と16歳で万人に優れるとされた「十万」の二説がある。系譜上の史実としては未検証。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「高倉山」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-castle"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "castle"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0022#en",
+   "doc": "HIR-LEG-0022",
+   "lang": "en",
+   "title": "Igari clan surname and crest legends",
+   "text": "[Recorded tradition] A tradition says Hachirō of the Ono family shot a great boar at a Mount Fuji hunt and received the Igari name. Two explanations for the crest involve age eleven or superiority to ten thousand at age sixteen. The genealogy is not verified.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Mount Takakura",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-castle"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "castle"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0023#ja",
+   "doc": "HIR-LEG-0023",
+   "lang": "ja",
+   "title": "下北迫地蔵尊・大火と帰還の伝説",
+   "text": "【伝承】地蔵を林蔵寺へ移した後に旧広野で大火があり、人々は移座に原因を求めた。元の場所へ戻す際には台車が軽く動き、地蔵が喜ぶ表情を見せたと語られる。大火の原因を証明する話ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004376.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "広野町公式「下北迫地蔵尊」（広野町史 通史編より）",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-jizo"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "jizo"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0023#en",
+   "doc": "HIR-LEG-0023",
+   "lang": "en",
+   "title": "Shimokitaba Jizō: fire and return legend",
+   "text": "[Recorded tradition] After the Jizō was moved to Rinzōji, a fire struck old Hirono. Villagers attributed it to the move; on returning the statue, its cart reportedly moved easily and the Jizō appeared pleased. The story does not establish the fire's cause.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004376.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "tradition",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Shimokitaba Jizō (town history)",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-jizo"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "documented_tradition",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "jizo"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0024#ja",
+   "doc": "HIR-LEG-0024",
+   "lang": "ja",
+   "title": "下北迫地蔵尊の供養と地蔵講",
+   "text": "町史に基づく町記事は、天明の飢饉犠牲者を供養するため1788年に楢葉郡10村の人々が建立したと記す。雨止み祈願の天道念仏や8月24日の地蔵講も紹介される。現在の実施日は別途確認。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004376.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町公式「下北迫地蔵尊」（広野町史 通史編より）",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-jizo"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "jizo"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0024#en",
+   "doc": "HIR-LEG-0024",
+   "lang": "en",
+   "title": "Shimokitaba Jizō: memorial and devotional gatherings",
+   "text": "The town-history account records erection in 1788 by people of ten villages to commemorate famine victims. It also describes Tendō nenbutsu prayers for rain to cease and Jizō gatherings on 24 August. Confirm current observance separately.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/look/1004376.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Shimokitaba Jizō (town history)",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-jizo"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "jizo"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0025#ja",
+   "doc": "HIR-LEG-0025",
+   "lang": "ja",
+   "title": "浜下り神事・たんたんぺろぺろ",
+   "text": "大滝・鹿島両社の神輿が桜田のお旅所で出会い、浅見川河口で潮垢離を行うと町は説明する。呼称は太鼓と笛の音に由来するとされる。開催日は町の最新告知を確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/play/1004390.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町公式「浜下り神事たんたんぺろぺろ」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "hama"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0025#en",
+   "doc": "HIR-LEG-0025",
+   "lang": "en",
+   "title": "Hamakudari: Tan-tan Pero-pero ritual",
+   "text": "The town describes the two shrines' portable shrines meeting at Sakurada and undergoing sea-water purification at the Asamigawa mouth. The nickname is said to evoke drum and flute sounds. Check current event notices for dates.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/play/1004390.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Tan-tan Pero-pero coastal ritual",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "hama"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0026#ja",
+   "doc": "HIR-LEG-0026",
+   "lang": "ja",
+   "title": "浜下り神事の震災後の再開",
+   "text": "町広報は2018年4月8日に浅見川地区の浜下り神事が8年ぶりに再開したと報告する。2018年の記録であり、今後の開催を保証しない。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001746/1002579.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町広報「まちの話題（平成30年4月）」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2018-04-08",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "hamare"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0026#en",
+   "doc": "HIR-LEG-0026",
+   "lang": "en",
+   "title": "Post-disaster revival of Hamakudari",
+   "text": "Municipal news records the revival of the Asamigawa Hamakudari ritual on 8 April 2018 after eight years. This is a historical record, not a guarantee of future events.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001746/1002579.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town news, April 2018",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2018-04-08",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "hamare"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0027#ja",
+   "doc": "HIR-LEG-0027",
+   "lang": "ja",
+   "title": "亀山神社百矢祭・弓矢と厄払い",
+   "text": "町の案内は五穀豊穣を願い100本の矢を放つ祭礼として百矢祭を紹介する。鬼を追い払うという信仰上の意味を持つ。実施日は最新情報を確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/play/1004389.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町公式「亀山神社百矢祭」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "arrow"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0027#en",
+   "doc": "HIR-LEG-0027",
+   "lang": "en",
+   "title": "Kameyama Shrine Hundred Arrows Festival",
+   "text": "The municipal guide describes a festival of one hundred arrows praying for plentiful harvests, with the religious meaning of driving away demons. Verify current dates.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/play/1004389.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town, Kameyama Shrine Hundred Arrows Festival",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "arrow"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0028#ja",
+   "doc": "HIR-LEG-0028",
+   "lang": "ja",
+   "title": "百矢祭の震災後の復活",
+   "text": "町広報によれば折木亀ヶ崎の亀山神社で2018年1月21日に7年ぶりに復活。太郎方・次郎方に分かれて厄払いと無病息災を祈ったと報告される。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001745/1002558.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町広報「まちの話題（平成30年1月）」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2018-01-21",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "arrowre"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0028#en",
+   "doc": "HIR-LEG-0028",
+   "lang": "en",
+   "title": "Post-disaster revival of the Hundred Arrows Festival",
+   "text": "Municipal news reports the revival at Kameyama Shrine in Oriki Kamegasaki on 21 January 2018 after seven years. Two groups prayed for protection from misfortune and illness.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001745/1002558.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town news, January 2018",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2018-01-21",
+   "entities": [],
+   "concepts": [
+    "folklore-ritual"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "arrowre"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0029#ja",
+   "doc": "HIR-LEG-0029",
+   "lang": "ja",
+   "title": "安寿と厨子王伝説の現代の継承・人形浄瑠璃",
+   "text": "2016年11月5日、町と福島民報社の共催で広野町公民館にて猿八座の人形浄瑠璃「山椒太夫」が上演されたと町広報は報告する。竹女の広野出生伝説を地域の文化継承と復興に結び付けた事例である。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001744/1002548.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町広報「まちの話題（平成28年11月）」",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2016-11-05",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "play"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0029#en",
+   "doc": "HIR-LEG-0029",
+   "lang": "en",
+   "title": "Modern transmission of Anju and Zushiō: puppet theatre",
+   "text": "Municipal news records a performance of Sanshō Dayū by Saruhachiza at Hirono's public hall on 5 November 2016, co-hosted with Fukushima Minpō. It is an example of cultural transmission and reconstruction associated with the local Takejo tradition.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/kouhou/1001657/1001744/1002548.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town news, November 2016",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "2016-11-05",
+   "entities": [],
+   "concepts": [
+    "folklore-pine"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "play"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0030#ja",
+   "doc": "HIR-LEG-0030",
+   "lang": "ja",
+   "title": "広野町史・伝説編の調査範囲と未確認資料",
+   "text": "県立図書館公開目次では1991年刊『広野町史 民俗・自然編』第8章（566頁から）に太古、神仏の縁起、高倉城、地名、大塚氏入部、奥州日之出松、温泉、地蔵、松、開発、戊辰戦争、新しい伝説の12節相当の項目が確認できる。目次のみで本文は未閲覧。大塚氏入部等の具体的説話は推測で追加しない。",
+   "url": "https://opac.library.fcs.ed.jp/assets/pdf/hirono-choshi.pdf",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "福島県立図書館公開『広野町史 民俗・自然編』目次（1991年刊）第8章 pp.566–621",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1991",
+   "entities": [],
+   "concepts": [
+    "folklore-bibliography"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "toc"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LEG-0030#en",
+   "doc": "HIR-LEG-0030",
+   "lang": "en",
+   "title": "Hirono Town History: legend chapter and remaining research",
+   "text": "The prefectural library's contents list for the 1991 folklore volume places twelve topics in chapter 8 (from p.566), including ancient legends, religious origins, Takakura Castle, place names, the Ōtsuka clan, Hinode Pine, hot springs, Jizō, pine trees, land development, the Boshin War and newer legends. Only the contents list was accessible; specific unread stories are not inferred.",
+   "url": "https://opac.library.fcs.ed.jp/assets/pdf/hirono-choshi.pdf",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Fukushima Prefectural Library, table of contents of Hirono Town History, Folklore and Nature (1991), chapter 8, pp.566–621",
+   "reliability": "secondary",
+   "date": "2026-12-11",
+   "asOf": "1991",
+   "entities": [],
+   "concepts": [
+    "folklore-bibliography"
+   ],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "folklore",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "source_record_verified",
+    "source_ids": [
+     "toc"
+    ],
+    "gap": false
+   }
+  }
+ ]
+}

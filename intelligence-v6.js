@@ -26,7 +26,7 @@
   function labels(){
     document.documentElement.lang=lang; document.querySelectorAll('[data-ja]').forEach(x=>x.textContent=x.dataset[lang]);
     $('lang').textContent=tr('EN','日本語');
-    $('hi-question').placeholder=tr('こんにちは。広野について何でも聞いてください…','Say hello or ask about Hirono…');
+    $('hi-question').placeholder=tr('こんにちは。広野について気軽に話しかけてください…','Say hello or ask about Hirono…');
     const examples=tr(['こんにちは','海を見に行きたいな','広野町の伝説を教えて','酉小屋と現代アートの関係は？'],['Hello','I want to see the sea','Tell me about Hirono legends','How does Torigoya relate to contemporary art?']);
     $('hi-suggestions').replaceChildren(...examples.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);return b;}));
     renderKnowledge();ui();
@@ -310,10 +310,10 @@
   }
   $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}memory.reset();conversation?.reset();$('hi-log').replaceChildren();if(loaded)rebuild();labels();if(state==='ready')status(tr('V6.2 利用可能','V6.2 ready'));};
   $('hi-semantic').onclick=semanticStart;
-  $('hi-clear').onclick=()=>{memory.reset();$('hi-log').replaceChildren();};
+  $('hi-clear').onclick=()=>{memory.reset();conversation?.reset();$('hi-log').replaceChildren();};
   $('hi-form').onsubmit=e=>{e.preventDefault();return ask($('hi-question').value);};
   $('hi-retry').onclick=start;
-  window.addEventListener('pagehide',()=>{semanticStop();memory.reset();$('hi-log').replaceChildren();});
+  window.addEventListener('pagehide',()=>{semanticStop();memory.reset();conversation?.reset();$('hi-log').replaceChildren();});
   labels();start();
   window.HironoIntelligenceV6={get index(){return index;},statistics,compose,artistSource,folkloreSource};
 })();

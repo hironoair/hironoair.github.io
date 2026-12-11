@@ -20,7 +20,7 @@ const document={documentElement:{},getElementById(id){if(!elements.has(id))eleme
 const vctx=vm.createContext({document,navigator:{language:'ja',languages:['ja']},localStorage:{getItem(){return null},setItem(){}},addEventListener(){},console,URL,TextDecoder,DecompressionStream,Blob,Response,
  fetch:async p=>['knowledge/kb.json','knowledge/living-industry-v1.json','knowledge/folklore-v1.json'].includes(p)?{ok:true,text:async()=>fs.readFileSync(p,'utf8')}:p==='knowledge/library-units.json.gz'?{ok:true,arrayBuffer:async()=>Uint8Array.from(fs.readFileSync(p)).buffer}:{ok:false,status:404}});
 vctx.window=vctx;
-for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
+for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
 for(let i=0;i<200&&!vctx.HironoIntelligenceV6.index;i++)await new Promise(r=>setTimeout(r,10));
 const v6=vctx.HironoIntelligenceV6;
 assert.ok(v6.index,'V6 initializes without WebGPU');

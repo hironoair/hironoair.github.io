@@ -15,5 +15,6 @@ if(/暮市|暮れ市|kureichi|kure market/i.test(q)&&/音|騒音|sound|noise|ban
 const context=items.length?'\n'+tr('関連して確認できること：','Related documented information:')+'\n'+items.map(x=>x.title+'：'+x.text+' ['+x.n+']').join('\n'):'';
 return {text:intro+context+'\n'+tr('どなたから、あるいはどの資料で聞いた話でしょうか？','Where did you hear that story, or which source mentioned it?'),items,links:rows.map(s=>({title:tr(s.name,s.en),url:'heritage.html#'+s.id}))}
 }
-return {answer};
+function relatedPlaces(raw,lang,sites=[]){const q=String(raw||''),ja=lang==='ja',tr=(j,e)=>ja?j:e;if(!/戊辰戦争|磐城戦争|boshin war/i.test(q)||!/場所|史跡|地図|見たい|行きたい|どこ|where|map|sites?|visit/i.test(q)||hearsay.test(q)||supernatural.test(q)||sensitive.test(q))return null;const rows=sites.filter(s=>/戊辰戦争|Boshin War/i.test((s.description||'')+' '+(s.descriptionEn||''))&&/^https:\/\/www\.town\.hirono\.fukushima\.jp\//.test(s.source||''));if(!rows.length)return null;const items=rows.map((s,i)=>({n:i+1,unitId:s.id+'#'+lang,doc:s.id,title:tr(s.name,s.en),text:tr(s.description,s.descriptionEn),label:tr('町公式史跡資料','Municipal heritage source'),url:s.source}));return {text:tr('登録資料から確認できる戊辰戦争ゆかりの史跡です。見学条件は現地の案内をご確認ください。','These registered heritage sites are linked to the Boshin War. Check local access conditions.')+'\n'+items.map(x=>x.title+'：'+x.text+' ['+x.n+']').join('\n'),items,cards:rows.map(s=>({title:tr(s.name,s.en),detail:tr('史跡MAPで位置と見学条件を確認','View location and access information on the heritage map'),url:'heritage.html#'+s.id}))}}
+return {answer,relatedPlaces};
 });

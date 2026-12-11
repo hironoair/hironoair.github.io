@@ -9,9 +9,15 @@
   let kb=null, web=null, index=null, loaded=false, loadPromise=null, legacy=false, libraryUnits=[], libraryState='pending', state='loading';
   const memory=new M.Memory();
   const status=s=>$('hi-status').textContent=s;
+  let semanticWorker=null,semanticState='off',semanticSeq=0,semanticPending=null,semanticTimer=null;
+  function semanticUI(){const b=$('hi-semantic');b.disabled=state==='asking'||state==='loading'||state==='error';b.textContent=semanticState==='off'?tr('意味検索を有効にする（約5MB）','Enable semantic search (~5 MB)'):semanticState==='loading'?tr('意味モデル取得を中止','Cancel semantic model retrieval'):tr('意味検索を停止','Disable semantic search');}
+  function semanticStop(message=''){clearTimeout(semanticTimer);semanticWorker?.terminate();semanticWorker=null;semanticState='off';if(semanticPending){clearTimeout(semanticPending.timer);semanticPending.resolve([]);semanticPending=null;}$('hi-semantic-status').textContent=message;semanticUI();}
+  function semanticStart(){if(semanticState!=='off'){semanticStop(tr('意味検索を停止しました。','Semantic search disabled.'));return}if(!index)return;if(!confirm(tr('約5MBの意味解析モデルを取得します。質問は端末内で処理されます。続けますか？','Download an approximately 5 MB semantic model? Questions stay on your device. Continue?')))return;semanticState='loading';semanticUI();$('hi-semantic-status').textContent=tr('意味モデルを取得・索引化中…','Retrieving and indexing semantic model…');try{const w=new Worker('intelligence-semantic-worker.js?v=1');semanticWorker=w;const fail=()=>{if(w===semanticWorker)semanticStop(tr('意味モデルを利用できません。通常モードで動作します。','Semantic model unavailable. Standard mode remains available.'));};semanticTimer=setTimeout(fail,45000);w.onerror=fail;w.onmessage=({data:m})=>{if(w!==semanticWorker)return;if(m.type==='ready'){clearTimeout(semanticTimer);semanticState='ready';$('hi-semantic-status').textContent=tr('意味検索：有効','Semantic search: enabled');semanticUI();}else if(m.type==='error'){fail();}else if(m.type==='rank'&&semanticPending?.id===m.id){const p=semanticPending;semanticPending=null;clearTimeout(p.timer);p.resolve(Array.isArray(m.hits)?m.hits:[]);}};w.postMessage({type:'init',rows:index.units.filter(u=>u.lang===lang&&u.type!=='reference'&&u.epistemic!=='unknown'&&u.library?.epistemic_type!=='unknown').slice(0,2500).map(u=>({id:u.id,doc:u.doc,text:(u.title+' '+u.text).slice(0,1800)}))});}catch{semanticStop(tr('意味モデルを利用できません。','Semantic model unavailable.'));}}
+  function semanticRank(q){if(semanticState!=='ready'||!semanticWorker)return Promise.resolve([]);return new Promise(resolve=>{const id=++semanticSeq;const timer=setTimeout(()=>{if(semanticPending?.id===id){semanticPending=null;resolve([]);}},1200);semanticPending={id,timer,resolve};try{semanticWorker.postMessage({type:'rank',id,query:q});}catch{clearTimeout(timer);semanticPending=null;resolve([]);}});}
+
   const device={tier:'symbolic',evidenceChars:3200,maxTokensScale:1};
   function ui(){
-    const ready=state==='ready';
+    const ready=state==='ready';semanticUI();
     $('hi-send').disabled=!ready; $('hi-question').disabled=!ready; $('hi-clear').disabled=!ready;
     $('hi-retry').hidden=state!=='error'; $('lang').disabled=state==='asking';
     document.querySelectorAll('#hi-suggestions button,.hi-clarify button').forEach(b=>b.disabled=!ready);
@@ -222,11 +228,17 @@
       if(primary){add('assistant',primary.text,{route:'direct',items:primary.items});return;}
       const stat=statistics(q);
       if(stat){add('assistant',stat.text,{route:stat.items.length?'aggregate':'abstain',items:stat.items});return;}
-      const turn=M.respond(q.replace(/ロイ[・･\s]?タロウ/g,'Roy Taro'),{index,memory,lang,device});
+      const normalized=q.replace(/ロイ[・･\s]?タロウ/g,'Roy Taro');
+      const frame=M.analyze(normalized,{index,memory,lang});
+      const eligible=['fact','explain','compare','reason'].includes(frame.primary)&&!frame.ambiguous&&!frame.presupposition&&!frame.unknownAttr&&!frame.entities.length&&!frame.time.years.length&&!frame.time.period;
+      const semantic=eligible?await semanticRank(frame.resolvedQuery):[];
+      const scores=new Map(semantic.filter(h=>index.byId.has(h.id)&&Number.isFinite(h.score)).map(h=>[h.id,h.score]));
+      const turn=M.respond(normalized,{index,memory,lang,device:{...device,semanticScores:scores}});
       const items=enrich(turn.evidence.items);
       let a=turn.answer;
-      if(turn.frame.primary==='meta')a={text:tr('V6は大規模言語モデルを使わず、資料検索・知識グラフ・記号処理・統計計算で回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V6 composes answers using retrieval, a knowledge graph, symbolic processing and statistics without a large language model. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
+      if(turn.frame.primary==='meta')a={text:tr('V6.1は生成LLMを使わず、資料検索・知識グラフ・記号処理・統計計算と任意の意味解析モデルで回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V6.1 composes answers using retrieval, a knowledge graph, symbolic processing, statistics and an optional semantic encoder, without a generative LLM. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
       else if(turn.prompt)a={text:compose(turn,items),confidence:'medium'};
+      if(turn.route==='abstain'&&semantic.length&&eligible){const seen=new Set();const related=semantic.filter(h=>h.score>=.58&&index.byId.has(h.id)&&!seen.has(h.doc)&&seen.add(h.doc)).slice(0,3);if(related.length){const hits=related.map(h=>{const u=index.byId.get(h.id);return {doc:u.doc,unit:u,matched:u,score:h.score}});const ev=index.pack(hits,{query:normalized,budget:1000,maxItems:3,maxRelations:0});const refs=enrich(ev.items);if(refs.length){add('assistant',a.text+'\n'+tr('意味が近い可能性のある資料を示します。質問の答えであることは確認できていません。','These sources may be semantically related; they are not verified answers.'),{route:'abstain',items:refs,links:a.links});return;}}}
       add('assistant',a.text,{route:turn.prompt?(turn.route==='creative'?'canned':turn.route):turn.route,items,clarify:turn.clarify,links:a.links,notes:turn.notes});
       memory.update(turn,a);
     }catch(e){console.error(e);add('assistant',tr('回答処理に失敗しました。質問を言い換えて再試行してください。','Answer processing failed. Please rephrase and retry.'),{route:'abstain'});}
@@ -237,11 +249,12 @@
     try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('V6 利用可能 — モデル取得不要','V6 ready — no model download'));}
     catch(e){console.error(e);loadPromise=null;state='error';status(tr('資料の読み込みに失敗しました。再試行してください。','Knowledge loading failed. Please retry.'));}ui();
   }
-  $('lang').onclick=()=>{lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}memory.reset();$('hi-log').replaceChildren();if(loaded)rebuild();labels();if(state==='ready')status(tr('V6 利用可能','V6 ready'));};
+  $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}memory.reset();$('hi-log').replaceChildren();if(loaded)rebuild();labels();if(state==='ready')status(tr('V6 利用可能','V6 ready'));};
+  $('hi-semantic').onclick=semanticStart;
   $('hi-clear').onclick=()=>{memory.reset();$('hi-log').replaceChildren();};
   $('hi-form').onsubmit=e=>{e.preventDefault();ask($('hi-question').value);};
   $('hi-retry').onclick=start;
-  window.addEventListener('pagehide',()=>{memory.reset();$('hi-log').replaceChildren();});
+  window.addEventListener('pagehide',()=>{semanticStop();memory.reset();$('hi-log').replaceChildren();});
   labels();start();
   window.HironoIntelligenceV6={get index(){return index;},statistics,compose,artistSource};
 })();

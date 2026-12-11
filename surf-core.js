@@ -1,18 +1,19 @@
 'use strict';
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HironoSurf=api})(typeof globalThis==='object'?globalThis:this,()=>{
+const SITE=Object.freeze({"name":"岩沢海水浴場","en":"Iwasawa Beach","lat":37.242,"lon":141.014,"offshoreLat":37.242,"offshoreLon":141.05,"normal":90});
 const marineFields=['wave_height','wave_period','wave_direction','swell_wave_height','swell_wave_period','swell_wave_direction','wind_wave_height','wind_wave_period','wind_wave_direction','sea_surface_temperature'];
 const windFields=['wind_speed_10m','wind_direction_10m','wind_gusts_10m'];
 const finite=x=>typeof x==='number'&&Number.isFinite(x),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),R=Math.PI/180;
 const day=(now,offset=0)=>new Date(now+9*3600000+offset*86400000).toISOString().slice(0,10);
 const hour=now=>new Date(now+9*3600000).getUTCHours();
 const stamp=(date,h)=>date+'T'+String(h).padStart(2,'0')+':00';
-function url(kind){const q=new URLSearchParams({latitude:kind==='marine'?'37.21':'37.2077',longitude:kind==='marine'?'141.04':'141.0042',hourly:(kind==='marine'?marineFields:windFields).join(','),timezone:'Asia/Tokyo',forecast_days:'4',cell_selection:kind==='marine'?'sea':'land'});if(kind==='wind')q.set('wind_speed_unit','ms');return (kind==='marine'?'https://marine-api.open-meteo.com/v1/marine?':'https://api.open-meteo.com/v1/forecast?')+q}
+function url(kind){const q=new URLSearchParams({latitude:String(kind==='marine'?SITE.offshoreLat:SITE.lat),longitude:String(kind==='marine'?SITE.offshoreLon:SITE.lon),hourly:(kind==='marine'?marineFields:windFields).join(','),timezone:'Asia/Tokyo',forecast_days:'4',cell_selection:kind==='marine'?'sea':'land'});if(kind==='wind')q.set('wind_speed_unit','ms');return (kind==='marine'?'https://marine-api.open-meteo.com/v1/marine?':'https://api.open-meteo.com/v1/forecast?')+q}
 function sample(raw,date,h,fields){const a=raw?.hourly,i=a?.time?.indexOf(stamp(date,h))??-1;if(i<0)return {};return Object.fromEntries(fields.map(k=>[k,finite(a[k]?.[i])?a[k][i]:null]))}
 function parseTide(raw,date){if(typeof raw!=='string')return null;const key=date.slice(2).replace(/-/g,'')+'ON';const line=raw.split(/\r?\n/).find(s=>s.length>=80&&s.slice(72,80)===key);if(!line)return null;const v=Array.from({length:24},(_,i)=>{const x=line.slice(i*3,i*3+3).trim();return /^-?\d+$/.test(x)&&+x!==999?+x:null});return v.every(finite)?v:null}
 function tideAt(raw,date,h){const a=parseTide(raw,date);if(!a)return null;const before=a[Math.max(0,h-1)],after=a[Math.min(23,h+1)],delta=after-before;return {height:a[h],trend:delta>3?'rising':delta< -3?'falling':'steady',relative:clamp((a[h]-Math.min(...a))/Math.max(1,Math.max(...a)-Math.min(...a)),0,1)}}
 function scenario(marine,wind,tide,date,h){const m=sample(marine,date,h,marineFields),w=sample(wind,date,h,windFields);if(!finite(m.wave_height)||m.wave_height<0||!finite(m.wave_period)||m.wave_period<=0||!finite(m.wave_direction))return null;const dir=x=>((x%360)+360)%360;const waveDir=dir(m.wave_direction),swellDir=finite(m.swell_wave_direction)?dir(m.swell_wave_direction):null,dominant=finite(m.swell_wave_height)&&m.swell_wave_height>=0.1&&finite(m.swell_wave_period)&&m.swell_wave_period>0&&swellDir!==null;const bearing=dominant?swellDir:waveDir,period=dominant?m.swell_wave_period:m.wave_period;
-const exposure=Math.max(0,Math.cos((bearing-90)*R)); // Idealised east-facing coast, not a surveyed beach normal.
-const windKnown=finite(w.wind_speed_10m)&&w.wind_speed_10m>=0&&finite(w.wind_direction_10m),windDir=windKnown?dir(w.wind_direction_10m):null,windNormal=windKnown?w.wind_speed_10m*Math.cos((windDir-90)*R):null;const windClass=!windKnown?'unknown':w.wind_speed_10m<1?'calm':windNormal>=1?'onshore':windNormal<=-1?'offshore':'cross';
+const exposure=Math.max(0,Math.cos((bearing-SITE.normal)*R)); // Approximate east-facing normal at Iwasawa Beach; not surveyed.
+const windKnown=finite(w.wind_speed_10m)&&w.wind_speed_10m>=0&&finite(w.wind_direction_10m),windDir=windKnown?dir(w.wind_direction_10m):null,windNormal=windKnown?w.wind_speed_10m*Math.cos((windDir-SITE.normal)*R):null;const windClass=!windKnown?'unknown':w.wind_speed_10m<1?'calm':windNormal>=1?'onshore':windNormal<=-1?'offshore':'cross';
 const chop=finite(m.wind_wave_height)&&m.wind_wave_height>=0?clamp(m.wind_wave_height/Math.max(.2,m.wave_height),0,1):null;
 const seaState=m.wave_height<.5?'small':m.wave_height<1.5?'moderate':m.wave_height<3?'large':'veryLarge';
 const t=tideAt(tide,date,h);
@@ -23,11 +24,11 @@ c.strokeStyle='#dae7e3';c.lineWidth=1;c.beginPath();c.moveTo(0,hor);c.lineTo(W,h
 const coast=388+(s.tide?((s.tide.relative-.5)*24):0); // Exaggerated illustration only; no beach-distance calculation.
 const sand=c.createLinearGradient(0,coast-30,0,H);sand.addColorStop(0,'#8c9f98');sand.addColorStop(.46,'#c2b9a3');sand.addColorStop(1,'#d7c9aa');c.fillStyle=sand;c.fillRect(0,coast,W,H-coast);
 c.save();c.beginPath();c.rect(0,hor,W,coast-hor);c.clip();
-const spacing=clamp(s.period/9,.55,1.6),phase=((seconds/Math.max(2,s.period)*(Math.cos((s.bearing-90)*R)>=0?1:-1))%1+1)%1,count=Math.round(12/spacing),angle=Math.sin((s.bearing-90)*R),amp=energy*(.22+.78*shore);
+const spacing=clamp(s.period/9,.55,1.6),phase=((seconds/Math.max(2,s.period)*(Math.cos((s.bearing-SITE.normal)*R)>=0?1:-1))%1+1)%1,count=Math.round(12/spacing),angle=Math.sin((s.bearing-SITE.normal)*R),amp=energy*(.22+.78*shore);
 for(let i=0;i<count;i++){const z=(i+phase)/count,dep=z*z,y=hor+(coast-hor)*dep,a=(1.2+dep*13)*amp,crest=[];for(let x=-12;x<=W+12;x+=12){const v=y+angle*(x-W/2)*dep*.16+Math.sin(x*.012+i*1.6)*a*.29+Math.sin(x*.04+i*.83)*a*rough*.18;crest.push([x,v])}if(y>coast+6)continue;const path=()=>{c.beginPath();crest.forEach(([x,v],j)=>j?c.lineTo(x,v):c.moveTo(x,v))};path();for(let j=crest.length-1;j>=0;j--){const [x,v]=crest[j];c.lineTo(x,v-a*(.75+rough*.3))}c.closePath();const g=c.createLinearGradient(0,y-a-8,0,y+a+3);g.addColorStop(0,'rgba(199,235,229,.18)');g.addColorStop(.55,'rgba(45,117,128,.52)');g.addColorStop(1,'rgba(21,67,89,.45)');c.fillStyle=g;c.fill();path();c.strokeStyle='rgba(222,242,239,'+(.12+dep*.37)+')';c.lineWidth=.7+dep*2;c.stroke();
 if(dep>.47&&shore>.17&&h>.25){const foam=clamp(amp*.65+rough*.23,0,1);for(let j=0;j<crest.length;j++){if(rand()>.3+foam*.55)continue;const [x,v]=crest[j];c.strokeStyle='rgba(247,248,238,'+(.27+foam*.54)+')';c.lineWidth=1+foam*2.7;c.beginPath();c.moveTo(x,v);c.quadraticCurveTo(x+8,v-2-rand()*a,x+15,v+rand()*4);c.stroke()}}}
 for(let i=0;i<250;i++){const z=rand(),y=hor+z*(coast-hor),x=rand()*W;const len=(3+rand()*16)*(.3+z)*(1+rough*.3);c.strokeStyle='rgba(221,240,237,'+(.035+rough*.15*rand())+')';c.lineWidth=.6+z*.8;c.beginPath();c.moveTo(x,y);c.lineTo(x+len,y+rough*(rand()-.5)*4);c.stroke()}
 c.restore();c.strokeStyle='rgba(246,246,234,.75)';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=8){const y=coast+Math.sin(x*.023+seconds*.5)*2.8+Math.sin(x*.071)*1.4;x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
 }
-return {marineFields,windFields,day,hour,stamp,url,sample,parseTide,tideAt,scenario,draw};
+return {SITE,marineFields,windFields,day,hour,stamp,url,sample,parseTide,tideAt,scenario,draw};
 });

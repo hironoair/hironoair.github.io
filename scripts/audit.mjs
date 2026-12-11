@@ -11,6 +11,7 @@ try{const out=execFileSync(process.execPath,['scripts/test-intelligence.mjs'],{e
 try{const out=execFileSync(process.execPath,['scripts/test-cognition.mjs'],{encoding:'utf8',timeout:60000});report.cognition=out.trim()}catch(e){err('Cognition regression: '+String(e.stderr||e.stdout||e.message).slice(0,2000))}
 try{const out=execFileSync(process.execPath,['scripts/eval-intelligence.mjs','--check','--quiet'],{encoding:'utf8',timeout:60000});report.evaluation=out.trim()}catch(e){err('Evaluation gates: '+String(e.stderr||e.stdout||e.message).slice(0,2000))}
 try{report.semantic=execFileSync(process.execPath,['scripts/test-semantic.mjs'],{encoding:'utf8',timeout:20000}).trim()}catch(e){err('Semantic regression: '+String(e.stderr||e.message).slice(0,2000))}
+try{report.heritageFolklore=execFileSync(process.execPath,['scripts/test-heritage-folklore.mjs'],{encoding:'utf8',timeout:20000}).trim()}catch(e){err('Heritage folklore regression: '+String(e.stderr||e.message).slice(0,2000))}
 const context=vm.createContext({window:{}});
 for(const p of ['data.js','shops-data.js','heritage-data.js','config.js']){try{vm.runInContext(read(p),context,{filename:p})}catch(e){err(p+': '+e.message)}}
 const w=context.window,works=w.HIRONO_DATA?.works||[],shops=w.HIRONO_SHOPS||[],sites=w.HIRONO_HERITAGE?.sites||[];

@@ -1,0 +1,2613 @@
+{
+ "version": 1,
+ "verifiedOn": "2026-12-11",
+ "domains": {
+  "everyday": [
+   "暮らし",
+   "Everyday life"
+  ],
+  "labor": [
+   "雇用・労働",
+   "Work and labor"
+  ],
+  "industry-economy": [
+   "産業経済",
+   "Industrial economy"
+  ],
+  "migration": [
+   "移住・定住",
+   "Migration and settlement"
+  ],
+  "health-welfare": [
+   "医療・福祉",
+   "Health and welfare"
+  ],
+  "agriculture-forestry-fisheries": [
+   "農林水産業",
+   "Agriculture, forestry and fisheries"
+  ],
+  "community": [
+   "地域共同体",
+   "Community"
+  ],
+  "food-culture": [
+   "食文化",
+   "Food culture"
+  ],
+  "youth": [
+   "若者の暮らし",
+   "Youth and education"
+  ],
+  "living-economy": [
+   "生活経済",
+   "Household economy"
+  ],
+  "life-history": [
+   "生活史",
+   "Life history"
+  ]
+ },
+ "limitations": {
+  "ja": "漁業生産量、通勤流動、職種別雇用、事業所総数、実勢家賃、若者の進学・就職先、家計・物価・生活習慣の町単位統計は今回未確認。制度・計画・過去の調査を現在の実態と混同しない。",
+  "en": "Town-level fishery output, commuting flows, occupational employment, total establishments, market rents, youth destinations, household finances, prices and habits were not verified in this release. Do not conflate programs, plans or historical surveys with current conditions."
+ },
+ "units": [
+  {
+   "id": "HIR-LIFE-0001#ja",
+   "doc": "HIR-LIFE-0001",
+   "lang": "ja",
+   "title": "広野町の日常の買い物・スーパー",
+   "text": "町の移住FAQは、中心部の商業施設ひろのてらすにイオン広野店、飲食店、クリーニング店が入ると案内している。営業状況は各店舗で確認する。住民がどこで買い物をするかの実測割合ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 移住FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0001#en",
+   "doc": "HIR-LIFE-0001",
+   "lang": "en",
+   "title": "Everyday shopping and supermarkets",
+   "text": "The town's relocation FAQ identifies Aeon Hirono, restaurants and a laundry service at the central commercial complex Hirono Terrace. Check each business for operating details. This is not a survey of actual shopping destinations.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town relocation FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0002#ja",
+   "doc": "HIR-LIFE-0002",
+   "lang": "ja",
+   "title": "広野町の金融機関・ATM",
+   "text": "町の移住FAQには、あぶくま信用金庫、郵便局、ひろのてらすのATMが案内されている。営業時間や取扱サービスは個別に確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 移住FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0002#en",
+   "doc": "HIR-LIFE-0002",
+   "lang": "en",
+   "title": "Banking and ATMs",
+   "text": "The town's FAQ lists Abukuma Shinkin Bank, a post office and an ATM at Hirono Terrace. Confirm individual hours and services.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town relocation FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0003#ja",
+   "doc": "HIR-LIFE-0003",
+   "lang": "ja",
+   "title": "家庭ごみ・ごみステーション",
+   "text": "広野町の地区のごみステーションは家庭ごみ用である。事業活動に伴うごみは家庭ごみと区別し、分別・収集日は町の案内を確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/kurashi/gomi/1001751/1004892.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 家庭ごみの出し方",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "waste"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0003#en",
+   "doc": "HIR-LIFE-0003",
+   "lang": "en",
+   "title": "Household waste collection",
+   "text": "Neighborhood waste stations are for household waste. Business waste must be distinguished from household waste; consult municipal sorting and collection guidance.",
+   "url": "https://www.town.hirono.fukushima.jp/kurashi/gomi/1001751/1004892.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town household waste guidance",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "waste"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0004#ja",
+   "doc": "HIR-LIFE-0004",
+   "lang": "ja",
+   "title": "デマンド交通の終了",
+   "text": "2023年7月4日に始まった乗合型デマンド交通の実証運行は2025年3月31日で終了すると町が発表した。現在利用できる交通サービスとは区別する。",
+   "url": "https://www.town.hirono.fukushima.jp/kurashi/koutsu/1004941.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 タクシー利用助成（2025年3月21日）",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-03-21",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023,
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "taxi"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0004#en",
+   "doc": "HIR-LIFE-0004",
+   "lang": "en",
+   "title": "End of demand-responsive transport",
+   "text": "The town announced the end of its shared demand-responsive transport trial, begun on 4 July 2023, on 31 March 2025. Do not treat the trial as a current service.",
+   "url": "https://www.town.hirono.fukushima.jp/kurashi/koutsu/1004941.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town taxi assistance (21 Mar 2025)",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-03-21",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023,
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "taxi"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0005#ja",
+   "doc": "HIR-LIFE-0005",
+   "lang": "ja",
+   "title": "タクシー利用料金助成・高齢者の移動",
+   "text": "2025年3月の案内では、町内に住民票を持つ75歳以上の人、対象障害者手帳所持者、妊娠中・産後1年以内の人、一定の免許自主返納者が対象。助成券は1枚500円、町内区間で利用。申請時期で枚数が異なり、最新要件は町へ確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/kurashi/koutsu/1004941.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 タクシー利用助成（2025年3月21日）",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-03-21",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "taxi"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0005#en",
+   "doc": "HIR-LIFE-0005",
+   "lang": "en",
+   "title": "Taxi fare assistance and older residents' mobility",
+   "text": "The March 2025 notice describes taxi vouchers of JPY 500 for eligible registered residents aged 75 or older, qualifying disability certificate holders, pregnant or recently postpartum residents, and certain voluntary licence surrenderers. Trips are within town; allocation varies by application date. Verify current rules.",
+   "url": "https://www.town.hirono.fukushima.jp/kurashi/koutsu/1004941.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town taxi assistance (21 Mar 2025)",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-03-21",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "everyday",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "taxi"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0006#ja",
+   "doc": "HIR-LIFE-0006",
+   "lang": "ja",
+   "title": "広野町の雇用・求人の主な分野",
+   "text": "町の仕事案内は広野工業団地の企業、火力発電所関連企業、介護施設の求人を紹介している。職種の実際の構成比や現在募集中の求人件数を示す統計ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 しごと・求人",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "labor",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0006#en",
+   "doc": "HIR-LIFE-0006",
+   "lang": "en",
+   "title": "Employment and recruitment sectors",
+   "text": "The municipal employment guide identifies industrial park employers, power-station-related firms and care facilities as recruitment sectors. It does not establish current vacancies or occupational shares.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town work and employment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "labor",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0007#ja",
+   "doc": "HIR-LIFE-0007",
+   "lang": "ja",
+   "title": "広野工業団地の企業・製造業",
+   "text": "町の産業案内には富士フイルムワコーケミカル、メイコー、日本化学産業、東亜合成などが掲載されている。掲載は現在の操業・採用の保証ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 しごと・求人",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "labor",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0007#en",
+   "doc": "HIR-LIFE-0007",
+   "lang": "en",
+   "title": "Industrial park businesses and manufacturing",
+   "text": "The town's industry guide lists firms including Fujifilm Wako Chemicals, Meiko, Nippon Chemical Industrial and Toagosei. Listing does not guarantee current operation or recruitment.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town work and employment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "labor",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0008#ja",
+   "doc": "HIR-LIFE-0008",
+   "lang": "ja",
+   "title": "広野町商工会の経営支援",
+   "text": "広野町商工会は町内事業者の経営改善や地域の産業振興を支援する組織で、小規模企業向けの施策を実施する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 しごと・求人",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "labor",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0008#en",
+   "doc": "HIR-LIFE-0008",
+   "lang": "en",
+   "title": "Chamber of commerce business support",
+   "text": "The Hirono chamber of commerce supports local business improvement and economic development, including programs for small enterprises.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town work and employment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "labor",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0009#ja",
+   "doc": "HIR-LIFE-0009",
+   "lang": "ja",
+   "title": "広野町の町内総生産・GDP 2023年度",
+   "text": "福島県統計課の令和5年度市町村民経済計算によると、名目町内総生産は885億8000万円、2022年度は344億5800万円で、前年度比157.1%増。名目値であり家計所得や実質成長率とは異なる。",
+   "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/736201.pdf#page=6",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "福島県統計課 令和5年度市町村民経済計算の概要 統計表1",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-03-31",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2022
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "industry-economy",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "econ"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0009#en",
+   "doc": "HIR-LIFE-0009",
+   "lang": "en",
+   "title": "Hirono gross municipal product FY2023",
+   "text": "Fukushima's FY2023 municipal accounts report nominal gross municipal product of JPY 88.580 billion, versus JPY 34.458 billion in FY2022, an increase of 157.1%. This is not household income or real growth.",
+   "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/736201.pdf#page=6",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Fukushima Statistics Division FY2023 municipal accounts Table 1",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-03-31",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "industry-economy",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "econ"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0010#ja",
+   "doc": "HIR-LIFE-0010",
+   "lang": "ja",
+   "title": "広野町の産業別総生産 2023年度",
+   "text": "2023年度の名目産業別実数は第1次産業2億200万円、第2次産業108億9800万円、第3次産業770億400万円、輸入品に課される税・関税等4億7500万円。福島県統計課の統計表1による。四捨五入のため合計に差が出る場合がある。",
+   "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/736201.pdf#page=6",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "福島県統計課 令和5年度市町村民経済計算の概要 統計表1",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-03-31",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "industry-economy",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "econ"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0010#en",
+   "doc": "HIR-LIFE-0010",
+   "lang": "en",
+   "title": "Gross municipal product by industry FY2023",
+   "text": "FY2023 nominal sector figures in Fukushima Statistics Division Table 1: primary JPY 202 million; secondary JPY 10.898 billion; tertiary JPY 77.004 billion; import taxes and duties etc. JPY 475 million. Rounded figures may not sum exactly.",
+   "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/736201.pdf#page=6",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Fukushima Statistics Division FY2023 municipal accounts Table 1",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-03-31",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "industry-economy",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "econ"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0011#ja",
+   "doc": "HIR-LIFE-0011",
+   "lang": "ja",
+   "title": "広野町の住宅事情・町営住宅",
+   "text": "町の移住案内では戸建てが多く、家族向けアパートが少ない傾向と説明している。移住定住向けと低所得者向けの町営住宅があり、募集・所得要件は個別に確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 生活環境",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0011#en",
+   "doc": "HIR-LIFE-0011",
+   "lang": "en",
+   "title": "Housing and municipal apartments",
+   "text": "The relocation guide describes a predominance of detached houses and fewer family apartments. Municipal housing includes relocation-oriented and low-income categories; verify vacancies and income eligibility.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town living environment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0012#ja",
+   "doc": "HIR-LIFE-0012",
+   "lang": "ja",
+   "title": "広野駅東ニュータウン・住宅地",
+   "text": "震災後の住宅用地不足に対応するため、町は広野駅東側の宅地開発を進め、子育て世帯・若年夫婦世帯への土地取得支援を案内している。空き区画や条件は最新情報を確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 生活環境",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0012#en",
+   "doc": "HIR-LIFE-0012",
+   "lang": "en",
+   "title": "Hirono Station east new town",
+   "text": "The town describes residential development east of Hirono Station in response to post-disaster land shortages, including purchase assistance for families with children and young couples. Verify current availability and eligibility.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town living environment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0013#ja",
+   "doc": "HIR-LIFE-0013",
+   "lang": "ja",
+   "title": "広野町のお試し住宅・移住体験",
+   "text": "町の生活環境ページでは、移住検討者向けの体験住宅は利用料無料、食費・交通費・消耗品は自己負担、2〜10日間と案内されている。条件付きで旅行宿泊用ではない。予約状況は町に確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 生活環境",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0013#en",
+   "doc": "HIR-LIFE-0013",
+   "lang": "en",
+   "title": "Trial residence for prospective migrants",
+   "text": "The town's living guide describes a trial residence for prospective migrants: no accommodation fee, with food, transport and consumables self-funded, for 2–10 days subject to eligibility. Not tourist lodging; verify reservations with the town.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town living environment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0014#ja",
+   "doc": "HIR-LIFE-0014",
+   "lang": "ja",
+   "title": "2026年度 移住支援金",
+   "text": "令和8年度の福島県12市町村移住支援制度では、条件を満たす県外からの移住者に世帯200万円、単身120万円を案内。対象要件・申請期限・予算は原資料と窓口で確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003594/1004068/1005363.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 令和8年度福島県12市町村移住支援制度",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "move"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0014#en",
+   "doc": "HIR-LIFE-0014",
+   "lang": "en",
+   "title": "FY2026 relocation grant",
+   "text": "The FY2026 Fukushima 12-municipality relocation program lists JPY 2 million per eligible household and JPY 1.2 million for eligible single applicants moving from outside the prefecture. Check eligibility, deadlines and funding.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003594/1004068/1005363.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town FY2026 relocation support",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "move"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0015#ja",
+   "doc": "HIR-LIFE-0015",
+   "lang": "ja",
+   "title": "2026年度 家賃補助・移住者の住まい",
+   "text": "県の12市町村家賃補助制度は、対象となる民間賃貸住宅の月額家賃から基準額3万5000円と住宅手当を差し引き、月額4万円を上限に最大36か月補助する仕組み。町独自制度や平均家賃とは異なり、要件を確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003594/1004068/1005363.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 令和8年度福島県12市町村移住支援制度",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "move"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0015#en",
+   "doc": "HIR-LIFE-0015",
+   "lang": "en",
+   "title": "FY2026 rent assistance",
+   "text": "The prefectural 12-municipality rent scheme deducts a JPY 35,000 benchmark and housing allowance from eligible private rent, up to JPY 40,000 per month for up to 36 months. This is neither a town-only scheme nor average rent; verify eligibility.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003594/1004068/1005363.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town FY2026 relocation support",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "move"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0016#ja",
+   "doc": "HIR-LIFE-0016",
+   "lang": "ja",
+   "title": "2026年度 空き家改修・起業支援",
+   "text": "県の12市町村制度では、対象空き家の改修は上限250万円（自己負担30万円）、片付けのみは上限50万円（自己負担5万円）。対象起業費は4分の3以内、上限400万円。全員に支給されるものではない。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003594/1004068/1005363.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 令和8年度福島県12市町村移住支援制度",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "move"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0016#en",
+   "doc": "HIR-LIFE-0016",
+   "lang": "en",
+   "title": "FY2026 vacant-home renovation and business startup grants",
+   "text": "The prefectural program lists eligible vacant-home repairs up to JPY 2.5 million (JPY 300,000 self-funded), clearing up to JPY 500,000 (JPY 50,000 self-funded), and startup expenses up to 75%, capped at JPY 4 million. All are conditional.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003594/1004068/1005363.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town FY2026 relocation support",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "migration",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "move"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0017#ja",
+   "doc": "HIR-LIFE-0017",
+   "lang": "ja",
+   "title": "広野町の医療機関・病院・薬局",
+   "text": "町の移住FAQは高野病院、馬場医院、新妻歯科医院、広野薬局を案内している。診療科、受付時間、救急対応の可否は各機関に確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 移住FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0017#en",
+   "doc": "HIR-LIFE-0017",
+   "lang": "en",
+   "title": "Medical facilities and pharmacy",
+   "text": "The relocation FAQ lists Takano Hospital, Baba Clinic, Niitsuma Dental Clinic and Hirono Pharmacy. Confirm specialties, hours and emergency availability directly.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town relocation FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0018#ja",
+   "doc": "HIR-LIFE-0018",
+   "lang": "ja",
+   "title": "地域包括支援センター・介護相談",
+   "text": "広野町の地域包括支援センターは社会福祉協議会に運営を委託しており、高齢者の相談、権利擁護、介護予防、支援体制づくりを担う。",
+   "url": "https://www.town.hirono.fukushima.jp/iryoufukushi/kaigo/1001775/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 地域包括支援センター",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "welfare"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0018#en",
+   "doc": "HIR-LIFE-0018",
+   "lang": "en",
+   "title": "Comprehensive community support and care consultation",
+   "text": "The town delegates operation of its comprehensive community support center to the social welfare council. Its roles include older residents' consultation, rights protection, preventive care and support coordination.",
+   "url": "https://www.town.hirono.fukushima.jp/iryoufukushi/kaigo/1001775/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town comprehensive community support center",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "welfare"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0019#ja",
+   "doc": "HIR-LIFE-0019",
+   "lang": "ja",
+   "title": "医療費助成・健康診断・介護保険",
+   "text": "町の医療福祉案内には児童医療費助成、障害者医療費助成、介護保険、がん検診、内部被ばく検査、人間ドック等が掲載されている。適用条件や実施日は各制度で確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/iryoufukushi/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 医療・福祉",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "health"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0019#en",
+   "doc": "HIR-LIFE-0019",
+   "lang": "en",
+   "title": "Medical assistance, screening and long-term care insurance",
+   "text": "The municipal health and welfare index lists child and disability medical assistance, long-term care insurance, cancer screening, internal exposure testing and medical checkups. Consult each program for eligibility and dates.",
+   "url": "https://www.town.hirono.fukushima.jp/iryoufukushi/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town health and welfare",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "health"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0020#ja",
+   "doc": "HIR-LIFE-0020",
+   "lang": "ja",
+   "title": "2026年度 高齢者の生活支援・健康づくり",
+   "text": "2026年3月の施政方針は外出支援、配食、見守り、マゴコロボタン、地区の集いでのフレイル予防を事業方針として示した。施策の計画であり利用実績を示すものではない。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/chouchoushitsu/1001599/1005315.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 2026年3月6日施政方針",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-03-06",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "policy"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0020#en",
+   "doc": "HIR-LIFE-0020",
+   "lang": "en",
+   "title": "FY2026 older residents' support and health promotion",
+   "text": "The March 2026 policy address identifies mobility support, meal delivery, monitoring, Magokoro Button and frailty prevention at neighborhood gatherings as policy activities. This is a plan, not usage statistics.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/chouchoushitsu/1001599/1005315.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town policy address, 6 Mar 2026",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-03-06",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "health-welfare",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "policy"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0021#ja",
+   "doc": "HIR-LIFE-0021",
+   "lang": "ja",
+   "title": "農業経営体数・震災前後の比較",
+   "text": "国のF-REI関連資料では広野町の農業経営体数は2010年232、2022年100。資料は自治体ヒアリング、水田収益力強化ビジョン、2020年農林業センサス等を用いた比較であり、農家世帯数や2026年現在値ではない。",
+   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=4",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "農林水産技術会議掲載 F-REI農林水産業資料 p.3–4",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2022",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2010,
+    2022,
+    2020,
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "fre"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0021#en",
+   "doc": "HIR-LIFE-0021",
+   "lang": "en",
+   "title": "Agricultural management entities before and after the disaster",
+   "text": "National F-REI materials report 232 agricultural management entities in 2010 and 100 in 2022. The comparison uses municipal interviews, the paddy-field profitability vision and the 2020 census; it is not household counts or a current 2026 figure.",
+   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=4",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "MAFF research council F-REI agriculture materials pp.3–4",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2022",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2010,
+    2022,
+    2020,
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "fre"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0022#ja",
+   "doc": "HIR-LIFE-0022",
+   "lang": "ja",
+   "title": "経営耕地面積・震災前後の比較",
+   "text": "同資料の広野町経営耕地面積は2010年269ha、2022年185ha。自治体ヒアリング等による比較であり、町の全農地面積や現在の作付面積ではない。",
+   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=4",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "農林水産技術会議掲載 F-REI農林水産業資料 p.3–4",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2022",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2010,
+    2022
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "fre"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0022#en",
+   "doc": "HIR-LIFE-0022",
+   "lang": "en",
+   "title": "Managed farmland area before and after the disaster",
+   "text": "The same national comparison gives managed farmland of 269 ha in 2010 and 185 ha in 2022. Based on municipal interviews and related sources; not total agricultural land or current planted area.",
+   "url": "https://www.affrc.maff.go.jp/koho/frei/attach/pdf/230414_7-5.pdf#page=4",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "MAFF research council F-REI agriculture materials pp.3–4",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2022",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2010,
+    2022
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "fre"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0023#ja",
+   "doc": "HIR-LIFE-0023",
+   "lang": "ja",
+   "title": "広野町の農業法人と栽培品目",
+   "text": "町の産業案内はフロンティア広野、よこたファーム、新妻有機農園を農業法人として挙げ、米のほかブロッコリー、ブドウ、かぼちゃ、国産バナナの取り組みを紹介している。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 しごと・求人",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0023#en",
+   "doc": "HIR-LIFE-0023",
+   "lang": "en",
+   "title": "Farming corporations and crops",
+   "text": "The municipal industry guide identifies Frontier Hirono, Yokota Farm and Niitsuma Organic Farm and describes rice, broccoli, grapes, pumpkins and domestic banana initiatives.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003979.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town work and employment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "work"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0024#ja",
+   "doc": "HIR-LIFE-0024",
+   "lang": "ja",
+   "title": "農業の担い手不足・耕作放棄地",
+   "text": "町の人・農地プランは高齢化、後継者不足、耕作放棄地の増加を課題とし、町内5地区で計画を策定したと説明している。",
+   "url": "https://www.town.hirono.fukushima.jp/business/nougyoushien/1003716.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 人・農地プラン",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "agold"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0024#en",
+   "doc": "HIR-LIFE-0024",
+   "lang": "en",
+   "title": "Farm succession and abandoned farmland",
+   "text": "The town's people-and-farmland plan identifies ageing, successor shortages and abandoned land as challenges, and reports planning across five districts.",
+   "url": "https://www.town.hirono.fukushima.jp/business/nougyoushien/1003716.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town people and farmland plan",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "agold"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0025#ja",
+   "doc": "HIR-LIFE-0025",
+   "lang": "ja",
+   "title": "地域計画・農地バンク",
+   "text": "町は地域の話し合いで将来の農地利用を明確にする地域計画と、農地バンクを通じた担い手への農地集約を案内している。",
+   "url": "https://www.town.hirono.fukushima.jp/business/nougyoushien/1004333.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 農業地域計画",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "ag"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0025#en",
+   "doc": "HIR-LIFE-0025",
+   "lang": "en",
+   "title": "Regional agricultural plan and farmland bank",
+   "text": "The municipality describes regional plans to determine future farmland use through local discussion, and consolidation through the farmland bank.",
+   "url": "https://www.town.hirono.fukushima.jp/business/nougyoushien/1004333.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town regional agricultural plan",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "ag"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0026#ja",
+   "doc": "HIR-LIFE-0026",
+   "lang": "ja",
+   "title": "林業・水源林整備・林業専用道",
+   "text": "2025年3月の町の施政方針では水源周辺の森林整備と林業専用道「狼山・叶沢線」の整備を掲げ、2026年度完成を目標とした。完成済みとは断定できない。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/chouchoushitsu/1001599/1005210/1004934.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 令和7年施政方針",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-03-07",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025,
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "forest"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0026#en",
+   "doc": "HIR-LIFE-0026",
+   "lang": "en",
+   "title": "Forestry and watershed forest maintenance",
+   "text": "The March 2025 town policy address describes watershed forest management and the Okamiyama–Kanozawa forestry road, targeting FY2026 completion; completion is not established.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/chouchoushitsu/1001599/1005210/1004934.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town FY2025 policy address",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-03-07",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "agriculture-forestry-fisheries",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "forest"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0027#ja",
+   "doc": "HIR-LIFE-0027",
+   "lang": "ja",
+   "title": "自治会・町内会の数",
+   "text": "第一期広野町地域福祉計画によると2023年1月時点で自治会・町内会は29団体。2026年現在の団体数ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/004/185/keikaku.pdf#page=26",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 第一期地域福祉計画 p.20",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2023-01",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023,
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "comm"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0027#en",
+   "doc": "HIR-LIFE-0027",
+   "lang": "en",
+   "title": "Neighborhood associations",
+   "text": "The first Hirono community welfare plan reports 29 neighborhood associations in January 2023; this is not a 2026 count.",
+   "url": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/004/185/keikaku.pdf#page=26",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town first community welfare plan p.20",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2023-01",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023,
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "comm"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0028#ja",
+   "doc": "HIR-LIFE-0028",
+   "lang": "ja",
+   "title": "社会福祉協議会・ボランティア・民生委員",
+   "text": "同計画によると2023年1月末に登録ボランティア団体は2、民生委員・児童委員14人と主任児童委員2人。社会福祉協議会は住民や行政と連携する地域福祉団体である。",
+   "url": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/004/185/keikaku.pdf#page=26",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 第一期地域福祉計画 p.20",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2023-01",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "comm"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0028#en",
+   "doc": "HIR-LIFE-0028",
+   "lang": "en",
+   "title": "Social welfare council, volunteers and welfare commissioners",
+   "text": "The plan records two registered volunteer groups and 14 welfare/child commissioners plus two chief child commissioners at end-January 2023. The social welfare council coordinates community welfare with residents and government.",
+   "url": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/004/185/keikaku.pdf#page=26",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town first community welfare plan p.20",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2023-01",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "comm"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0029#ja",
+   "doc": "HIR-LIFE-0029",
+   "lang": "ja",
+   "title": "多世代交流スペース ぷらっとあっと",
+   "text": "町の生活案内には、ちゃのまプロジェクトが運営する交流施設ぷらっとあっとが掲載され、交流イベントやコワーキング利用が紹介されている。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 生活環境",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0029#en",
+   "doc": "HIR-LIFE-0029",
+   "lang": "en",
+   "title": "Multigenerational community space Plat At",
+   "text": "The living guide lists Plat At, run by the Chanoma Project, as a community space hosting events and offering coworking.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town living environment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0030#ja",
+   "doc": "HIR-LIFE-0030",
+   "lang": "ja",
+   "title": "広野みかんクラブ・地域スポーツ",
+   "text": "町の案内ではNPO法人広野みかんクラブは2010年3月設立の総合型地域スポーツクラブで、住民向けスポーツ活動や体育施設管理を担う。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 生活環境",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2010
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0030#en",
+   "doc": "HIR-LIFE-0030",
+   "lang": "en",
+   "title": "Hirono Mikan Club and community sports",
+   "text": "The town describes Hirono Mikan Club as a community sports NPO founded in March 2010, organizing local sports and managing sports facilities.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town living environment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2010
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0031#ja",
+   "doc": "HIR-LIFE-0031",
+   "lang": "ja",
+   "title": "地域おこし協力隊",
+   "text": "2025年4月17日の町の活動紹介は2025年度時点で協力隊員1人が活動していると記載。活動人数は時点付きであり現在数を保証しない。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/machidukuri/1004911/1004980.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 地域おこし協力隊（2025年4月17日）",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-04-17",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "team"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0031#en",
+   "doc": "HIR-LIFE-0031",
+   "lang": "en",
+   "title": "Community revitalization corps",
+   "text": "The town's 17 April 2025 update records one community revitalization corps member active in FY2025. It does not establish the current headcount.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/machidukuri/1004911/1004980.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town community revitalization corps (17 Apr 2025)",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-04-17",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "community",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "team"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0032#ja",
+   "doc": "HIR-LIFE-0032",
+   "lang": "ja",
+   "title": "広野町の特産品・米・みかん・酒・塩",
+   "text": "町の特産品紹介には特別栽培コシヒカリひろの米、みかん果汁ジュース、広野産米を使う純米酒奥州日の出の松、海水から作る塩智と華がある。特産品は住民の食習慣調査とは区別する。",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004565/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 特産品",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "food-culture",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "food"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0032#en",
+   "doc": "HIR-LIFE-0032",
+   "lang": "en",
+   "title": "Local products: rice, citrus, sake and salt",
+   "text": "The town's product guide lists Hirono Koshihikari rice, citrus juice, Oshu Hinode no Matsu sake made with local rice, and seawater salt Tomo to Hana. Local products are not a survey of residents' diets.",
+   "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004565/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town local products",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "food-culture",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "food"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0033#ja",
+   "doc": "HIR-LIFE-0033",
+   "lang": "ja",
+   "title": "広野町の教育環境・こども園・学校",
+   "text": "町の移住FAQは幼保連携型認定こども園ひろぱーく、町立広野小学校・広野中学校、県立ふたば未来学園中高一貫校を案内している。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 移住FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0033#en",
+   "doc": "HIR-LIFE-0033",
+   "lang": "en",
+   "title": "Education and childcare facilities",
+   "text": "The relocation FAQ identifies Hiropark integrated childcare, municipal Hirono elementary and junior high schools, and prefectural Futaba Future secondary school.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/1003460.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town relocation FAQ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "faq"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0034#ja",
+   "doc": "HIR-LIFE-0034",
+   "lang": "ja",
+   "title": "子育て支援・入学・出産",
+   "text": "町の子育て案内には出産・入学祝金、児童手当、チャイルドシート補助、給食費無償化、乳幼児健診などが掲載される。各制度の条件を原資料で確認する。",
+   "url": "https://www.town.hirono.fukushima.jp/1003069/1003072/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 子育て",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "child"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0034#en",
+   "doc": "HIR-LIFE-0034",
+   "lang": "en",
+   "title": "Child-rearing, school entry and childbirth support",
+   "text": "The town's child-rearing index lists childbirth and school-entry grants, child allowances, child-seat assistance, free meal programs and infant health checks. Check individual program rules.",
+   "url": "https://www.town.hirono.fukushima.jp/1003069/1003072/index.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town child-rearing",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "child"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0035#ja",
+   "doc": "HIR-LIFE-0035",
+   "lang": "ja",
+   "title": "第3期子ども・子育て支援事業計画",
+   "text": "町は2025年4月25日に第3期計画の策定を公表し、教育・保育の提供体制と子育て支援の量・質の確保を目標に掲げている。計画目標と実績は区別する。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/keikaku/1001634/1002295.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 第3期子ども・子育て支援事業計画",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-04-25",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "childplan"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0035#en",
+   "doc": "HIR-LIFE-0035",
+   "lang": "en",
+   "title": "Third child-rearing support plan",
+   "text": "On 25 April 2025 the town announced its third child-rearing plan, aiming to secure the quantity and quality of childcare and education provision. Targets are not outcomes.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/keikaku/1001634/1002295.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town third child-rearing support plan",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2025-04-25",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2025
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "childplan"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0036#ja",
+   "doc": "HIR-LIFE-0036",
+   "lang": "ja",
+   "title": "カフェふぅ・生徒と地域の協働",
+   "text": "ふたば未来学園内のカフェふぅは、生徒主体で地域について知り、伝え、学校と地域の協働を生む場として町の移住案内に掲載されている。",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 生活環境",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0036#en",
+   "doc": "HIR-LIFE-0036",
+   "lang": "en",
+   "title": "Café Fuu and student-community collaboration",
+   "text": "The town's relocation guide describes Café Fuu at Futaba Future School as a student-led place for learning about and communicating the region and fostering school-community collaboration.",
+   "url": "https://www.town.hirono.fukushima.jp/ijyu/003.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town living environment",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "youth",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "life"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0037#ja",
+   "doc": "HIR-LIFE-0037",
+   "lang": "ja",
+   "title": "広野町の市町村民所得・一人当たり所得 2023年度",
+   "text": "福島県統計課による2023年度広野町の市町村民所得は241億8400万円、1人当たり456万6000円。2022年度は155億2000万円、1人当たり290万7000円。市町村民所得には企業所得等も含み、住民の平均給与・可処分所得・家計所得ではない。",
+   "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/736201.pdf#page=7",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "福島県統計課 令和5年度市町村民経済計算の概要 統計表2",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-03-31",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2023,
+    2022,
+    2000
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "living-economy",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "income"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0037#en",
+   "doc": "HIR-LIFE-0037",
+   "lang": "en",
+   "title": "Municipal income and per-capita income FY2023",
+   "text": "Fukushima Statistics Division reports FY2023 municipal income of JPY 24.184 billion and per capita JPY 4.566 million; FY2022 JPY 15.520 billion and JPY 2.907 million per capita. This measure includes corporate income etc.; it is not average salary, disposable or household income.",
+   "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/736201.pdf#page=7",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Fukushima Statistics Division FY2023 municipal accounts Table 2",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-03-31",
+   "entities": [],
+   "concepts": [],
+   "years": [],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "living-economy",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "income"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0038#ja",
+   "doc": "HIR-LIFE-0038",
+   "lang": "ja",
+   "title": "2026年 物価高騰対策・地域振興券",
+   "text": "町は2026年1月1日時点の住民基本台帳記録者に1人1万円分の地域振興券を配布。利用期間は2026年4月1日〜9月30日で終了済み。2026年3月13日時点の取扱店は93店で、全事業所数ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/business/shoukou/1005321.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 物価高騰対応地域振興券（2026年3月19日）",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-03-19",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "living-economy",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "voucher"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0038#en",
+   "doc": "HIR-LIFE-0038",
+   "lang": "en",
+   "title": "2026 inflation relief vouchers",
+   "text": "The town issued JPY 10,000 in vouchers per registered resident as of 1 January 2026. Redemption ran 1 April–30 September 2026 and has ended. The 93 participating businesses as of 13 March are not total establishments.",
+   "url": "https://www.town.hirono.fukushima.jp/business/shoukou/1005321.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town inflation relief vouchers (19 Mar 2026)",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2026-03-19",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2026
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "living-economy",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "voucher"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0039#ja",
+   "doc": "HIR-LIFE-0039",
+   "lang": "ja",
+   "title": "震災後2014年の買い物・交通・空洞化に関する住民意向",
+   "text": "2014年8月21日〜9月3日の町アンケートは住民票のある18歳以上4390人を対象、916回答（回収率20.9%）。複数回答の不満は買い物不便65.4%、駅周辺空洞化52.6%、農地荒廃22.7%、公共交通利便性低下21.2%。回答者の当時の意見であり全住民や現在の割合ではない。",
+   "url": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/002/294/hironomachikokudoriyoukeikaku_dai2ji_setumeisiryou.pdf#page=15",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 第2次国土利用計画説明資料 p.13",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2014-09-03",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2014
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "life-history",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "survey"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0039#en",
+   "doc": "HIR-LIFE-0039",
+   "lang": "en",
+   "title": "Post-disaster 2014 resident survey on shopping and transport",
+   "text": "The 21 Aug–3 Sep 2014 survey targeted 4,390 registered adults, receiving 916 responses (20.9%). Multiple-choice concerns: inconvenient shopping 65.4%, hollowing-out around the station 52.6%, farmland deterioration 22.7%, declining transit convenience 21.2%. These are historical respondents' views, not current or whole-population rates.",
+   "url": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/002/294/hironomachikokudoriyoukeikaku_dai2ji_setumeisiryou.pdf#page=15",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town second land-use plan explanatory material p.13",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2014-09-03",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2014
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "life-history",
+    "layer": 1,
+    "epistemic_type": "statistic",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "survey"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0040#ja",
+   "doc": "HIR-LIFE-0040",
+   "lang": "ja",
+   "title": "震災後の生活環境の再建と帰町",
+   "text": "2024年4月1日の町長メッセージでは、全町避難後のインフラ復旧、商業・医療福祉施設、こども園、ふたば未来学園等の整備を帰町と共生のまちづくりの経過として報告している。町の公式説明であり個別住民の経験を代表するものではない。",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/chouchoushitsu/1001597/1001714/1004602/1004604.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "広野町 2024年4月1日町長メッセージ",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2024
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "life-history",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "return"
+    ],
+    "gap": false
+   }
+  },
+  {
+   "id": "HIR-LIFE-0040#en",
+   "doc": "HIR-LIFE-0040",
+   "lang": "en",
+   "title": "Rebuilding everyday services and returning after the disaster",
+   "text": "The mayor's 1 April 2024 message describes infrastructure recovery, retail, medical and welfare facilities, childcare and Futaba Future School as part of return and rebuilding after town-wide evacuation. This is the municipality's account, not individual residents' experiences.",
+   "url": "https://www.town.hirono.fukushima.jp/chousei/chouchoushitsu/1001597/1001714/1004602/1004604.html",
+   "kind": "editorial",
+   "type": "text",
+   "epistemic": "fact",
+   "source": "library",
+   "sourceLabel": "Hirono Town mayoral message, 1 Apr 2024",
+   "reliability": "primary",
+   "date": "2026-12-11",
+   "asOf": "2024-04-01",
+   "entities": [],
+   "concepts": [],
+   "years": [
+    2024
+   ],
+   "primary": "",
+   "pub": "listed",
+   "library": {
+    "domain": "life-history",
+    "layer": 1,
+    "epistemic_type": "fact",
+    "confidence": "verified_primary",
+    "source_ids": [
+     "return"
+    ],
+    "gap": false
+   }
+  }
+ ]
+}

@@ -8,6 +8,10 @@
   const tr = (a, b) => lang === 'ja' ? a : b;
   let kb=null, web=null, index=null, loaded=false, loadPromise=null, legacy=false, libraryUnits=[], libraryState='pending', livingUnits=[], livingConcepts=[], livingState='pending', folkloreUnits=[], folkloreConcepts=[], folkloreState='pending', state='loading';
   const memory=new M.Memory();
+  const mapMode=document.body?.dataset?.hironoAi==='map', spatial=window.HironoSpatial;
+  let gpsPending=false;
+  function resetAll(){memory.reset();conversation?.reset();spatial?.clearContext();spatial?.setLocation(null);}
+  function clearConversation(){resetAll();$('hi-log').replaceChildren();}
   const conversation=window.HironoConversation?new window.HironoConversation.Session():null;
   const status=s=>$('hi-status').textContent=s;
   let semanticWorker=null,semanticState='off',semanticSeq=0,semanticPending=null,semanticTimer=null;
@@ -18,16 +22,17 @@
 
   const device={tier:'symbolic',evidenceChars:3200,maxTokensScale:1};
   function ui(){
-    const ready=state==='ready';semanticUI();
+    const ready=state==='ready'&&!gpsPending;semanticUI();
+    if($('hi-near'))$('hi-near').disabled=!ready;
     $('hi-send').disabled=!ready; $('hi-question').disabled=!ready; $('hi-clear').disabled=!ready;
-    $('hi-retry').hidden=state!=='error'; $('lang').disabled=state==='asking';
+    $('hi-retry').hidden=state!=='error'; if(!mapMode)$('lang').disabled=state==='asking'||gpsPending;
     document.querySelectorAll('#hi-suggestions button,.hi-clarify button').forEach(b=>b.disabled=!ready);
   }
   function labels(){
     document.documentElement.lang=lang; document.querySelectorAll('[data-ja]').forEach(x=>x.textContent=x.dataset[lang]);
     $('lang').textContent=tr('EN','日本語');
     $('hi-question').placeholder=tr('こんにちは。広野について気軽に話しかけてください…','Say hello or ask about Hirono…');
-    const examples=tr(['こんにちは','海を見に行きたいな','広野町の伝説を教えて','酉小屋と現代アートの関係は？'],['Hello','I want to see the sea','Tell me about Hirono legends','How does Torigoya relate to contemporary art?']);
+    const examples=tr(['こんにちは','広野で中華を食べたい','広野駅周辺で作品を見たい','広野町の伝説を教えて'],['Hello','Chinese food in Hirono','Art near Hirono Station','Tell me about Hirono legends']);
     $('hi-suggestions').replaceChildren(...examples.map(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);return b;}));
     renderKnowledge();ui();
   }
@@ -113,6 +118,7 @@
 
   /* ---------- rendering ---------- */
   const BADGE = {
+    spatial:['地点検索・登録情報','Spatial directory'], contextual:['伝聞・関連資料','Hearsay / related sources'],
     social: ['対話','Conversation'],
     marine: ['最新の海洋モデル予報','Latest marine model forecast'], canned: ['案内', 'Guide'], live: ['リアルタイム情報は対象外', 'No live data'], clarify: ['確認', 'Clarify'], direct: ['資料から直接回答', 'Direct from sources'], aggregate: ['資料を集計', 'Computed from sources'],
     extract: ['資料の抜粋', 'Source excerpt'], abstain: ['資料不足', 'Insufficient sources'], generate: ['資料に基づく構成', 'Source-based composition'], synthesize: ['資料の比較', 'Source comparison'], reason: ['事実＋考察', 'Facts + interpretation'], creative: ['創作', 'Creative']
@@ -139,6 +145,7 @@
       for (const c of o.clarify) { const b = document.createElement('button'); b.type = 'button'; b.textContent = c.label; b.onclick = () => ask(c.query); div.append(b); }
       box.append(div);
     }
+    if(o.cards?.length){const div=document.createElement('div');div.className='v7-results';for(const c of o.cards){if(!c.url||!(/^(?:\.\/|heritage\.html|shops\.html|weather\.html|layers\.html|intelligence\.html)(?:[?#].*)?$/.test(c.url)||/^https:\/\//.test(c.url)))continue;const a=document.createElement('a');a.className='v7-result';a.href=c.url;const work=c.url.match(/(?:\?|&)work=(W-\d{4})/);if(mapMode&&work&&window.hironoShowWork){a.onclick=e=>{if(window.hironoShowWork(work[1]))e.preventDefault()}}if(/^https:\/\//.test(c.url)){a.target='_blank';a.rel='noopener noreferrer'}const title=document.createElement('strong');title.textContent=c.title;a.append(title);if(c.detail){const small=document.createElement('small');small.textContent=c.detail;a.append(small)}div.append(a)}box.append(div);}
     if (o.links?.length) {
       const ul = document.createElement('ul'); ul.className = 'hi-links';
       for (const l of o.links) { const li = document.createElement('li'); const a = document.createElement('a'); a.textContent = l.title; a.href = l.url; if (/^https:/.test(l.url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } li.append(a); ul.append(li); }
@@ -199,7 +206,7 @@
     });
   }
   function compose(turn,items){
-    if(turn.route==='creative')return tr('V6は資料に基づく回答に特化しています。自由な詩や物語の生成は行いません。','V6 specializes in source-based answers, not free-form poems or stories.');
+    if(turn.route==='creative')return tr('V7は資料に基づく回答に特化しています。自由な詩や物語の生成は行いません。','V7 specializes in source-based answers, not free-form poems or stories.');
     if(!items.length)return tr('資料から回答を構成できませんでした。','The sources do not support an answer.');
     const lines=[],facts=items.filter(x=>['fact','statistic','documented_tradition','tradition'].includes(x.epi)),other=items.filter(x=>!facts.includes(x));
     const line=x=> '・'+x.title+' — '+(epi[x.epi]?tr(...epi[x.epi]):tr('登録資料','Registered source'))+'：'+x.text+(x.asOf?' ('+tr('基準日 ','as of ')+x.asOf+')':'')+' ['+x.n+']';
@@ -261,17 +268,20 @@
     const text=intro+'\n'+items.map(x=>'・'+x.title+'：'+x.text+' ['+x.n+']').join('\n')+'\n'+tr('伝承が資料に記録されていることと、物語の出来事が史実であることは異なります。','Documentation of a tradition does not establish its events as historical facts.');
     return {text,items};
   }
-  async function ask(q){
-    q=String(q||'').trim().slice(0,600);if(!q||state!=='ready')return;
+  async function ask(q,near=false){
+    q=String(q||'').trim().slice(0,600);if(!q||state!=='ready'||gpsPending)return;
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
     try{
       const C=window.HironoConversation;
       q=C?.stripGreeting(q)||q;
-      const social=conversation?.reply(q,lang);
+      const social=near?null:conversation?.reply(q,lang);
       if(social?.query){q=social.query;memory.reset();}
-      else if(social){if(social.intent==='topicChange'||social.intent==='urgent')memory.reset();add('assistant',social.text,{route:'social',links:social.links});return;}
+      else if(social){if(social.intent==='topicChange'||social.intent==='urgent'){memory.reset();spatial?.clearContext();}add('assistant',social.text,{route:'social',links:social.links});return;}
       else conversation?.knowledge();
-      const marine=window.HironoMarineData,request=marine?.intent(q);
+      if(spatial)await spatial.load();
+      const contextual=near?null:window.HironoContextual?.answer(q,lang,window.HIRONO_HERITAGE?.sites||[]);
+      if(contextual){memory.reset();spatial?.clearContext();add('assistant',contextual.text,{route:'contextual',items:contextual.items,links:contextual.links});return;}
+      const marine=window.HironoMarineData,request=near?null:marine?.intent(q);
       if(request){
         memory.reset();
         if(request.unsupported){add('assistant',tr('過去や任意の日時の海洋データは確認できません。現在・今日から3日後までの予報を質問してください。','Historical or arbitrary-time marine data are unavailable. Ask for current values or forecasts up to three days ahead.'),{route:'abstain'});return;}
@@ -281,39 +291,46 @@
         const text=marine.answer(values,lang,request);
         add('assistant',text||tr('現在、海洋予報データを取得できません。推測で数値を回答することはしません。','Marine forecast unavailable. I will not guess the values.'),{route:text?'marine':'abstain',links:[{title:'Open-Meteo Marine API',url:'https://open-meteo.com/en/docs/marine-weather-api'}]});return;
       }
-      const primary=artistSource(q);
+      const primary=near?null:artistSource(q);
       if(primary){add('assistant',primary.text,{route:'direct',items:primary.items});return;}
-      const stat=statistics(q);
+      const stat=near?null:statistics(q);
       if(stat){add('assistant',stat.text,{route:stat.items.length?'aggregate':'abstain',items:stat.items});return;}
       const normalized=q.replace(/ロイ[・･\s]?タロウ/g,'Roy Taro');
       const frame=M.analyze(normalized,{index,memory,lang});
-      const folklore=folkloreSource(normalized,frame);
+      const folklore=near?null:folkloreSource(normalized,frame);
       if(folklore){memory.reset();add('assistant',folklore.text,{route:'extract',items:folklore.items});return;}
+      // Directory searches and location lookups are tools of the same V7 router.
+      // Keep knowledge questions (including artwork interpretation) on the evidence engine.
+      const spatialQuery=near||/近く|周辺|現在地|どこ|場所|住所|行き方|電話|営業時間|定休日|メニュー|食べ|飲食店|ランチ|カフェ|ラーメン|中華|コンビニ|見たい|探す|地図|天気|気温|日の出|日の入り|潮位|満潮|干潮|near|where|address|phone|opening hours|menu|restaurant|lunch|food|cafe|weather|sunrise|sunset|tide|map|show|find/i.test(q)||/^(?:広野町?の)?(?:作品|史跡|神社|店舗|飲食店|artworks|heritage)[？?。]*$/i.test(q);
+      if(spatial&&spatialQuery){let result=spatial.answer(q,near);if(result.kind==='weather')result=await spatial.weatherAnswer(result);if(result.kind!=='unknown'||near||/現在地|周辺|近く|nearby|near me|今営業|営業中|open now/i.test(q)){memory.reset();add('assistant',result.text,{route:'spatial',cards:result.cards});return;}}
+      else spatial?.clearContext();
       const eligible=!/余白のアートフェア|yohaku art fair/i.test(normalized)&&['fact','explain','compare','reason'].includes(frame.primary)&&!frame.ambiguous&&!frame.presupposition&&!frame.unknownAttr&&!frame.entities.length&&!frame.time.years.length&&!frame.time.period;
       const semantic=eligible?await semanticRank(frame.resolvedQuery):[];
       const scores=new Map(semantic.filter(h=>index.byId.has(h.id)&&Number.isFinite(h.score)).map(h=>[h.id,h.score]));
       const turn=M.respond(normalized,{index,memory,lang,device:{...device,semanticScores:scores}});
       const items=enrich(turn.evidence.items);
       let a=turn.answer;
-      if(turn.frame.primary==='meta')a={text:tr('V6.2は生成LLMを使わず、対話ルール、資料検索・知識グラフ・記号処理・統計計算と任意の意味解析モデルで回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V6.2 composes answers using conversation rules, retrieval, a knowledge graph, symbolic processing, statistics and an optional semantic encoder, without a generative LLM. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
+      if(turn.frame.primary==='meta')a={text:tr('V7は生成LLMを使わず、対話ルール、資料検索・知識グラフ・記号処理・統計計算と任意の意味解析モデルで回答を構成します。質問と回答を外部に送信・永続保存・学習しません。','V7 composes answers using conversation rules, retrieval, a knowledge graph, symbolic processing, statistics and an optional semantic encoder, without a generative LLM. Chats are not transmitted, persistently stored or used for learning.'),confidence:'high'};
       else if(turn.prompt)a={text:compose(turn,items),confidence:'medium'};
       if(turn.route==='abstain'&&semantic.length&&eligible){const seen=new Set();const related=semantic.filter(h=>h.score>=.58&&index.byId.has(h.id)&&!seen.has(h.doc)&&seen.add(h.doc)).slice(0,3);if(related.length){const hits=related.map(h=>{const u=index.byId.get(h.id);return {doc:u.doc,unit:u,matched:u,score:h.score}});const ev=index.pack(hits,{query:normalized,budget:1000,maxItems:3,maxRelations:0});const refs=enrich(ev.items);if(refs.length){add('assistant',a.text+'\n'+tr('意味が近い可能性のある資料を示します。質問の答えであることは確認できていません。','These sources may be semantically related; they are not verified answers.'),{route:'abstain',items:refs,links:a.links});return;}}}
       add('assistant',a.text,{route:turn.prompt?(turn.route==='creative'?'canned':turn.route):turn.route,items,clarify:turn.clarify,links:a.links,notes:turn.notes});
       memory.update(turn,a);
     }catch(e){console.error(e);add('assistant',tr('回答処理に失敗しました。質問を言い換えて再試行してください。','Answer processing failed. Please rephrase and retry.'),{route:'abstain'});}
-    finally{state='ready';status(tr('V6.2 利用可能','V6.2 ready'));ui();}
+    finally{state='ready';status(tr('V7 利用可能','V7 ready'));ui();}
   }
   async function start(){
     state='loading';ui();status(tr('知識資料を読み込み中…','Loading knowledge sources…'));
-    try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('V6.2 利用可能 — モデル取得不要','V6.2 ready — no model download'));}
+    try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('V7 利用可能 — モデル取得不要','V7 ready — no model download'));}
     catch(e){console.error(e);loadPromise=null;state='error';status(tr('資料の読み込みに失敗しました。再試行してください。','Knowledge loading failed. Please retry.'));}ui();
   }
-  $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}memory.reset();conversation?.reset();$('hi-log').replaceChildren();if(loaded)rebuild();labels();if(state==='ready')status(tr('V6.2 利用可能','V6.2 ready'));};
+  if(mapMode){new MutationObserver(()=>{const next=document.documentElement.lang==='ja'?'ja':'en';if(next===lang)return;semanticStop();lang=next;clearConversation();if(loaded)rebuild();labels();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+  else $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}clearConversation();if(loaded)rebuild();labels();if(state==='ready')status(tr('V7 利用可能','V7 ready'));};
   $('hi-semantic').onclick=semanticStart;
-  $('hi-clear').onclick=()=>{memory.reset();conversation?.reset();$('hi-log').replaceChildren();};
+  $('hi-clear').onclick=()=>{clearConversation();};
+  if($('hi-near'))$('hi-near').onclick=()=>{if(state!=='ready'||gpsPending)return;if(!navigator.geolocation){add('assistant',tr('現在地を取得できません。広野駅周辺など地点名を指定してください。','Location unavailable. Specify a place such as Hirono Station.'),{route:'spatial'});return;}gpsPending=true;ui();status(tr('現在地を取得中…','Requesting location…'));navigator.geolocation.getCurrentPosition(p=>{gpsPending=false;spatial?.setLocation([p.coords.latitude,p.coords.longitude]);ui();ask(tr('現在地周辺を探す','Find places nearby'),true).finally(()=>spatial?.setLocation(null));},()=>{gpsPending=false;ui();status(tr('V7 利用可能','V7 ready'));add('assistant',tr('現在地を取得できませんでした。位置情報の許可を確認するか、地点名を指定してください。','Location unavailable. Check permission or specify a place.'),{route:'spatial'});},{timeout:10000,maximumAge:60000});};
   $('hi-form').onsubmit=e=>{e.preventDefault();return ask($('hi-question').value);};
   $('hi-retry').onclick=start;
-  window.addEventListener('pagehide',()=>{semanticStop();memory.reset();conversation?.reset();$('hi-log').replaceChildren();});
-  labels();start();
-  window.HironoIntelligenceV6={get index(){return index;},statistics,compose,artistSource,folkloreSource};
+  window.addEventListener('pagehide',()=>{semanticStop();clearConversation();});
+  labels();const ready=start();
+  window.HironoIntelligenceV7={get index(){return index;},statistics,compose,artistSource,folkloreSource,ready,ask};window.HironoIntelligenceV6=window.HironoIntelligenceV7;
 })();

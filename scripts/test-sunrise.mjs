@@ -7,7 +7,7 @@ assert.equal(S.points('2026-12-12').length,3);assert.ok(S.points('2026-12-12')[2
 const dates=['2026-12-11','2026-12-12','2026-12-13','2026-12-14'],times=dates.flatMap(d=>Array.from({length:24},(_,h)=>d+'T'+String(h).padStart(2,'0')+':00'));
 const make=(cloud=10,rain=0,vis=20000)=>Array.from({length:3},()=>{const h={time:times};for(const k of S.fields)h[k]=times.map(()=>k.startsWith('cloud')?cloud:k==='precipitation'?rain:k==='visibility'?vis:k==='wind_speed_10m'?4:k==='wind_direction_10m'?270:k==='weather_code'?(rain?61:cloud>=80?3:0):10);return {hourly:h,daily:{time:dates,sunrise:dates.map(d=>d+'T06:42')}}});
 let a=make(),b=make();assert.ok(S.getRows(a,S.fields));assert.equal(S.scenario(a,b,dates[1],0,1).state,'clear');assert.ok(S.scenario(a,b,dates[2],0,2).show);
-assert.equal(S.scenario(make(95),make(95),dates[1],0,1).state,'hidden');
+assert.equal(S.scenario(make(95),make(95),dates[1],0,1).state,'hidden');const far=make();far[2].hourly.cloud_cover_low.fill(100);assert.equal(S.scenario(far,b,dates[1],0,1).state,'hidden');
 assert.equal(S.scenario(make(30,1),make(30,1),dates[1],0,1).state,'wet');
 assert.equal(S.scenario(make(10,0,1000),b,dates[1],0,1).state,'fog');
 assert.equal(S.scenario(a,make(90),dates[2],0,2).show,false);

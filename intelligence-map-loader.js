@@ -1,0 +1,9 @@
+'use strict';
+(()=>{const $=id=>document.getElementById(id),b=$('v7-launch'),box=$('v7-map-chat'),status=$('v7-load-status');if(!b||!box||!status)return;
+const files=['shops-data.js','heritage-data.js','navigator-web.js?v=4','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js?v=1','intelligence-conversation.js?v=1','navigator.js?v=7','intelligence-contextual.js?v=1','intelligence-v6.js?v=7.0.0'];const done=new Set();let busy=false,ready=false;
+const tr=(j,e)=>document.documentElement.lang==='ja'?j:e;
+function labels(){document.querySelectorAll('#hirono-navigator [data-ja]').forEach(el=>el.textContent=el.dataset[document.documentElement.lang==='ja'?'ja':'en']);if(!ready)status.textContent=busy?tr('AIの資料を読み込んでいます…','Loading AI resources…'):''}
+function load(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{done.add(src);resolve()};s.onerror=()=>{s.remove();reject(Error(src))};document.head.append(s)})}
+b.onclick=async()=>{if(busy||ready)return;busy=true;b.disabled=true;labels();try{for(const src of files)if(!done.has(src))await load(src);if(!window.HironoIntelligenceV7)throw Error('Engine missing');box.hidden=false;b.hidden=true;await window.HironoIntelligenceV7.ready;ready=true;status.textContent='';}catch{status.textContent=tr('AIの読み込みに失敗しました。再試行するかAI専用ページをご利用ください。','Unable to load AI. Retry or open the full AI page.');b.disabled=false;const a=document.createElement('a');a.href='intelligence.html';a.textContent=tr(' AI専用ページ',' Full AI page');status.append(a)}finally{busy=false}};
+new MutationObserver(()=>{if(!ready)labels()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});try{localStorage.removeItem('hirono-navigator-v4')}catch{}labels();
+})();

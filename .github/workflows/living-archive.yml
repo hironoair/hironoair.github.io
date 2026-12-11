@@ -8,6 +8,8 @@ on:
       - '**.js'
       - '**.html'
       - 'scripts/audit.mjs'
+      - 'scripts/test-intelligence.mjs'
+      - 'knowledge/living-industry-v1.json'
       - '.github/workflows/living-archive.yml'
 permissions:
   contents: read

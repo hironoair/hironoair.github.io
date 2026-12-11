@@ -234,6 +234,31 @@
     }
     return {text:answer+' [1]',items:[item]};
   }
+  // Folklore-specific retrieval: keep recorded variants together, not unrelated lexical matches.
+  function folkloreSource(q,frame){
+    if(!folkloreUnits.length||!frame||!['fact','explain','compare','reason'].includes(frame.primary)||frame.time?.years?.length||frame.time?.period||frame.presupposition||frame.unknownAttr)return null;
+    if(/営業|開館|現在|今日|明日|アクセス|住所|行き方|料金|予約|安全|治療|効能|実在する|本当ですか|open now|currently|address|directions|price|safe|medical/i.test(q))return null;
+    const fold=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+    const s=fold(q),generic=/伝説|伝承|民話|昔話|怪異|妖怪|言い伝え|由来|異伝|物語|legend|folklore|folktale|oraltradition|origin|variant/i.test(q);
+    const weakAlias=new Set(['タカ','南山','井戸','お松','与吉','潮垢離','水垢離','広野町史','源義家','源頼義','白鷺']);
+    const named=folkloreConcepts.filter(c=>c.id!=='folklore-local'&&c.id!=='folklore-bibliography').map(c=>({id:c.id,m:c.aliases.filter(a=>a.length>=3&&!weakAlias.has(a)&&s.includes(fold(a)))})).filter(x=>x.m.length);
+    const distinctive=/蛇体の松|ハイザク|オオヒト|白狐|狐火|木馬物語|血の出|金の(?:鶏|ニワトリ)|黄金の鶏|折木温泉|Jatai Pine|Haizaku|giant footprint|white fox|wooden horse|golden rooster|Hinode Pine/i.test(q);
+    const overview=/^(?:広野町?の)?(?:伝説|伝承|民話|昔話|怪異|妖怪)(?:には?どんなものがある|について|を教えて(?:ください)?|は何|は|とは|はある|一覧|を知りたい)?[？?。！!]*$|^(?:tell me about |what are )?(?:hirono(?:'s)? )?(?:local )?(?:legends|folklore|folktales)[?.!]*$/i.test(q.trim());
+    if(!overview&&(!named.length||(!generic&&!distinctive)))return null;
+    const base=folkloreUnits.filter(x=>x.lang===lang&&x.library.epistemic_type==='documented_tradition');
+    let rows=[];
+    if(overview){
+      const seen=new Set();rows=base.filter(x=>{const id=x.concepts[0];if(seen.has(id))return false;seen.add(id);return true}).slice(0,8);
+    }else{
+      const ids=new Set(named.map(x=>x.id));
+      rows=base.filter(x=>x.concepts.some(c=>ids.has(c))).slice(0,8);
+    }
+    if(!rows.length)return null;
+    const items=rows.map((x,i)=>({n:i+1,doc:x.doc,unitId:x.id,title:x.title,url:x.url,label:tr('伝承の記録・史実性は未確認','Recorded tradition, not verified historical events')+' / '+x.sourceLabel,text:x.text}));
+    const intro=overview?tr('広野町に記録されている伝承の例です。','Examples of recorded Hirono legends.'):tr('関連する伝承を出典別に示します。','Here are the recorded traditions, separated by source.');
+    const text=intro+'\n'+items.map(x=>'・'+x.title+'：'+x.text+' ['+x.n+']').join('\n')+'\n'+tr('伝承が資料に記録されていることと、物語の出来事が史実であることは異なります。','Documentation of a tradition does not establish its events as historical facts.');
+    return {text,items};
+  }
   async function ask(q){
     q=String(q||'').trim().slice(0,600);if(!q||state!=='ready')return;
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
@@ -244,6 +269,8 @@
       if(stat){add('assistant',stat.text,{route:stat.items.length?'aggregate':'abstain',items:stat.items});return;}
       const normalized=q.replace(/ロイ[・･\s]?タロウ/g,'Roy Taro');
       const frame=M.analyze(normalized,{index,memory,lang});
+      const folklore=folkloreSource(normalized,frame);
+      if(folklore){memory.reset();add('assistant',folklore.text,{route:'extract',items:folklore.items});return;}
       const eligible=!/余白のアートフェア|yohaku art fair/i.test(normalized)&&['fact','explain','compare','reason'].includes(frame.primary)&&!frame.ambiguous&&!frame.presupposition&&!frame.unknownAttr&&!frame.entities.length&&!frame.time.years.length&&!frame.time.period;
       const semantic=eligible?await semanticRank(frame.resolvedQuery):[];
       const scores=new Map(semantic.filter(h=>index.byId.has(h.id)&&Number.isFinite(h.score)).map(h=>[h.id,h.score]));
@@ -270,5 +297,5 @@
   $('hi-retry').onclick=start;
   window.addEventListener('pagehide',()=>{semanticStop();memory.reset();$('hi-log').replaceChildren();});
   labels();start();
-  window.HironoIntelligenceV6={get index(){return index;},statistics,compose,artistSource};
+  window.HironoIntelligenceV6={get index(){return index;},statistics,compose,artistSource,folkloreSource};
 })();

@@ -98,7 +98,7 @@ function answer(input,near=false){const q=fold(String(input||'').replace(/この
  if(any(q,['見たい','見られる','鑑賞','訪れたい','行きたい','visit','see']))rows=rows.filter(r=>r.topic!=='art'||r.raw.map_visibility!=='archive_only');
  if(time){if(rows.some(r=>r.topic!=='shop'))return unknown();const t=time==='lunch'?720:1080,minute=v=>{const [a,b]=v.split(':').map(Number);return a*60+b};rows=rows.filter(r=>r.hours==='24h'||[...(r.hours||'').matchAll(/(\d{1,2}:\d{2})[–〜～-](\d{1,2}:\d{2})/g)].some(m=>minute(m[1])<=t&&t<minute(m[2])))}
  if(gps&&!loc)return unknown('現在地を取得していません。「現在地周辺を探す」を押してください。','Your location is not available. Use Find nearby to grant access.');
- const p=station?[37.21222,140.99917]:gps?loc:null;if(p)rows=rows.filter(r=>r.point||station&&r.referencePoint).map(r=>({...r,km:distance(p,r.point||r.referencePoint)})).filter(r=>r.km<=3).sort((a,b)=>a.km-b.km);
+ const p=station?[37.21222,140.99917]:gps?loc:null;if(p)rows=rows.filter(r=>r.point||r.referencePoint).map(r=>({...r,km:distance(p,r.point||r.referencePoint)})).filter(r=>r.km<=3).sort((a,b)=>a.km-b.km);
  // Only property questions about a named entity or an explicit category may return property values.
  if(requestedFields.filter(k=>!['location','history'].includes(k)).length>1)return unknown('複数の項目を同時に特定できません。項目を一つずつ指定してください。','I cannot identify several requested fields at once. Ask for one field at a time.');
  const propertyField=field&&['phone','hours','closed','menu','artist','year','status','history'].includes(field)?field:'';

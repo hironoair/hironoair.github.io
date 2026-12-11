@@ -1,5 +1,5 @@
 'use strict';
-/* Hirono Intelligence V6: model-free local symbolic answer composition. */
+/* Hirono Intelligence V7: unified local dialogue, knowledge and spatial routing. */
 (() => {
   const $ = id => document.getElementById(id);
   const K = window.HironoIntelligenceKnowledge, R = window.HironoRetrieval, M = window.HironoMind;
@@ -9,8 +9,11 @@
   let kb=null, web=null, index=null, loaded=false, loadPromise=null, legacy=false, libraryUnits=[], libraryState='pending', livingUnits=[], livingConcepts=[], livingState='pending', folkloreUnits=[], folkloreConcepts=[], folkloreState='pending', state='loading';
   const memory=new M.Memory();
   const mapMode=document.body?.dataset?.hironoAi==='map', spatial=window.HironoSpatial;if(mapMode)lang=document.documentElement.lang==='ja'?'ja':'en';
-  let gpsPending=false,epoch=0,spatialTime=0;
-  function resetAll(){epoch++;spatialTime=0;memory.reset();conversation?.reset();spatial?.clearContext();spatial?.setLocation(null);}
+  let gpsPending=false,epoch=0,spatialTime=0,gpsPoint=null,gpsUntil=0,gpsTimer=null;
+  function clearGPS(){if(gpsTimer!==null)clearTimeout(gpsTimer);gpsTimer=null;gpsPoint=null;gpsUntil=0;spatial?.setLocation(null);}
+  function currentGPS(){if(Date.now()>=gpsUntil)clearGPS();return gpsPoint;}
+  function retainGPS(p){clearGPS();gpsPoint=p;gpsUntil=Date.now()+15*60000;spatial?.setLocation(p);gpsTimer=setTimeout(clearGPS,15*60000);}
+  function resetAll(){epoch++;spatialTime=0;memory.reset();conversation?.reset();spatial?.clearContext();clearGPS();}
   function clearConversation(){resetAll();$('hi-log').replaceChildren();}
   const conversation=window.HironoConversation?new window.HironoConversation.Session():null;
   const status=s=>$('hi-status').textContent=s;
@@ -272,16 +275,22 @@
     q=String(q||'').trim().slice(0,600);if(!q||state!=='ready'||gpsPending)return;
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
     try{
-      const C=window.HironoConversation;
+      const C=window.HironoConversation;currentGPS();
       if(spatialTime&&Date.now()-spatialTime>15*60000){spatial?.clearContext();spatialTime=0;}
       q=C?.stripGreeting(q)||q;
       const social=near?null:conversation?.reply(q,lang);
       if(social?.query){q=social.query;memory.reset();}
-      else if(social){if(social.intent==='topicChange'||social.intent==='urgent'){memory.reset();spatial?.clearContext();}add('assistant',social.text,{route:'social',links:social.links});return;}
+      else if(social){if(social.intent==='topicChange'||social.intent==='urgent'){memory.reset();spatial?.clearContext();spatialTime=0;}add('assistant',social.text,{route:'social',links:social.links});return;}
       else conversation?.knowledge();
       if(spatial)await spatial.load();
       const contextual=near?null:window.HironoContextual?.answer(q,lang,window.HIRONO_HERITAGE?.sites||[]);
       if(contextual){memory.reset();spatial?.clearContext();add('assistant',contextual.text,{route:'contextual',items:contextual.items,links:contextual.links});return;}
+      if(!near&&/伝承|伝説|民話|legend|folklore|folktale/i.test(q)&&/近く|周辺|この辺|現在地|near|around here|nearby/i.test(q)){
+        const point=/広野駅|Hirono Station/i.test(q)?[37.21222,140.99917]:currentGPS();
+        const F=window.HironoHeritageFolklore,C=window.HironoContextual;
+        if(F&&C&&folkloreUnits.length){const sites=F.create({version:1,units:folkloreUnits},window.HIRONO_HERITAGE?.sites||[]);const f=C.nearbyFolklore(point,lang,sites);memory.reset();spatial?.clearContext();spatialTime=0;add('assistant',f.text,{route:'spatial',items:f.items,cards:f.cards});return;}
+        add('assistant',tr('位置と伝承を結ぶ資料を読み込めませんでした。','Location-linked folklore data could not be loaded.'),{route:'abstain'});return;
+      }
       const historicalPlaces=near?null:window.HironoContextual?.relatedPlaces(q,lang,window.HIRONO_HERITAGE?.sites||[]);
       if(historicalPlaces){memory.reset();spatial?.clearContext();add('assistant',historicalPlaces.text,{route:'direct',items:historicalPlaces.items,cards:historicalPlaces.cards});return;}
       const marine=window.HironoMarineData,request=near?null:marine?.intent(q);
@@ -331,7 +340,7 @@
   else $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}clearConversation();if(loaded)rebuild();labels();if(state==='ready')status(tr('V7 利用可能','V7 ready'));};
   $('hi-semantic').onclick=semanticStart;
   $('hi-clear').onclick=()=>{clearConversation();};
-  if($('hi-near'))$('hi-near').onclick=()=>{if(state!=='ready'||gpsPending)return;if(!navigator.geolocation){add('assistant',tr('現在地を取得できません。広野駅周辺など地点名を指定してください。','Location unavailable. Specify a place such as Hirono Station.'),{route:'spatial'});return;}const gpsEpoch=epoch;gpsPending=true;ui();status(tr('現在地を取得中…','Requesting location…'));navigator.geolocation.getCurrentPosition(p=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}spatial?.setLocation([p.coords.latitude,p.coords.longitude]);ui();ask(tr('現在地周辺を探す','Find places nearby'),true).finally(()=>spatial?.setLocation(null));},()=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}ui();status(tr('V7 利用可能','V7 ready'));add('assistant',tr('現在地を取得できませんでした。位置情報の許可を確認するか、地点名を指定してください。','Location unavailable. Check permission or specify a place.'),{route:'spatial'});},{timeout:10000,maximumAge:60000});};
+  if($('hi-near'))$('hi-near').onclick=()=>{if(state!=='ready'||gpsPending)return;if(!navigator.geolocation){add('assistant',tr('現在地を取得できません。広野駅周辺など地点名を指定してください。','Location unavailable. Specify a place such as Hirono Station.'),{route:'spatial'});return;}const gpsEpoch=epoch;gpsPending=true;ui();status(tr('現在地を取得中…','Requesting location…'));navigator.geolocation.getCurrentPosition(p=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}retainGPS([p.coords.latitude,p.coords.longitude]);ui();ask(tr('現在地周辺を探す','Find places nearby'),true);},()=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}clearGPS();ui();status(tr('V7 利用可能','V7 ready'));add('assistant',tr('現在地を取得できませんでした。位置情報の許可を確認するか、地点名を指定してください。','Location unavailable. Check permission or specify a place.'),{route:'spatial'});},{timeout:10000,maximumAge:60000});};
   $('hi-form').onsubmit=e=>{e.preventDefault();return ask($('hi-question').value);};
   $('hi-retry').onclick=start;
   window.addEventListener('pagehide',()=>{semanticStop();clearConversation();});

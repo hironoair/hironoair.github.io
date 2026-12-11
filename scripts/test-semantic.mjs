@@ -1,0 +1,6 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createRequire} from 'node:module';const require=createRequire(import.meta.url);const S=require('../intelligence-semantic.js');
+const tok=S.tokenizer({model:{type:'WordPiece',vocab:{'[UNK]':0,hello:1,world:2,'!':3,'広野':4,'##町':5},unk_token:'[UNK]',continuing_subword_prefix:'##'},normalizer:{type:'Lowercase'},pre_tokenizer:{type:'BertPreTokenizer'}});
+assert.deepEqual(tok('Hello world!'),[1,2,3]);assert.deepEqual(tok('広野町'),[4,5]);assert.throws(()=>S.decode(new ArrayBuffer(4)));
+const a=new Float32Array(128),b=new Float32Array(128);a[0]=1;b[1]=1;assert.equal(S.cosine(a,a),1);assert.equal(S.cosine(a,b),0);
+if(process.argv.includes('--model')){const raw=fs.readFileSync('knowledge/semantic-v1.bin');const m=S.decode(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength));const a=m.embed('広野町の歴史について教えてください');const b=m.embed('広野町の歴史について教えてください');assert.ok(a&&b&&S.cosine(a,b)>.999);const rows=[{id:'a',doc:'a',text:'広野町の歴史について教えてください'},{id:'b',doc:'b',text:'chocolate cake recipe'}];assert.equal(S.rank(m,S.makeIndex(m,rows),rows[0].text)[0].id,'a');console.log('Model, tokenizer parity and ranking smoke test passed')}
+console.log('Semantic core tests passed');

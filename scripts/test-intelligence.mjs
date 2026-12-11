@@ -10,7 +10,7 @@ assert.equal(K.retrieve(rows,'宇宙の年齢').length,0);assert.equal(K.retriev
 const h=[rows.find(r=>r.id==='H001')];assert.ok(K.verify('1788年に建立された。[1]',h));assert.ok(!K.verify('9999年に建立された。[1]',h));assert.ok(!K.verify('1788年に建立された。[2]',h));assert.ok(!K.verify('1788年に建立された。',h));
 const html=fs.readFileSync('intelligence.html','utf8'),ui=fs.readFileSync('intelligence-v6.js','utf8');new vm.Script(ui);
 assert.ok(html.includes('intelligence-v6.js'));assert.ok(!/hi-consent|hi-enable|Qwen3|WebLLM|intelligence-worker\.js/.test(html));
-assert.ok(!/new Worker|navigator\.gpu|CreateMLCEngine/.test(ui));
+assert.ok(!/navigator\.gpu|CreateMLCEngine/.test(ui));assert.ok(ui.includes("$('hi-semantic').onclick=semanticStart"));assert.ok(ui.includes('if(!confirm('));assert.ok(html.includes('id="hi-semantic"'));
 const {gunzipSync}=await import('node:zlib');
 const library=gunzipSync(fs.readFileSync('knowledge/library-units.json.gz')).toString('utf8');
 assert.equal(JSON.parse(library).length,782);

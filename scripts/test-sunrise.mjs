@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';import fs from 'node:fs';import vm from 'node:vm';const require=createRequire(import.meta.url),S=require('../sunrise-core.js');
+assert.equal(S.day(Date.parse('2026-12-11T15:05:00Z'),1),'2026-12-13');
+assert.ok(S.solar('2026-12-12').az>110&&S.solar('2026-12-12').az<125);
+assert.ok(S.solar('2026-06-21').az>55&&S.solar('2026-06-21').az<65);
+assert.ok(S.solar('2026-12-12',30).alt>S.solar('2026-12-12').alt);
+assert.equal(S.points('2026-12-12').length,3);assert.ok(S.points('2026-12-12')[2][1]>S.LON);
+const dates=['2026-12-11','2026-12-12','2026-12-13','2026-12-14'],times=dates.flatMap(d=>Array.from({length:24},(_,h)=>d+'T'+String(h).padStart(2,'0')+':00'));
+const make=(cloud=10,rain=0,vis=20000)=>Array.from({length:3},()=>{const h={time:times};for(const k of S.fields)h[k]=times.map(()=>k.startsWith('cloud')?cloud:k==='precipitation'?rain:k==='visibility'?vis:k==='wind_speed_10m'?4:k==='wind_direction_10m'?270:k==='weather_code'?(rain?61:cloud>=80?3:0):10);return {hourly:h,daily:{time:dates,sunrise:dates.map(d=>d+'T06:42')}}});
+let a=make(),b=make();assert.ok(S.getRows(a,S.fields));assert.equal(S.scenario(a,b,dates[1],0,1).state,'clear');assert.ok(S.scenario(a,b,dates[2],0,2).show);
+assert.equal(S.scenario(make(95),make(95),dates[1],0,1).state,'hidden');
+assert.equal(S.scenario(make(30,1),make(30,1),dates[1],0,1).state,'wet');
+assert.equal(S.scenario(make(10,0,1000),b,dates[1],0,1).state,'fog');
+assert.equal(S.scenario(a,make(90),dates[2],0,2).show,false);
+assert.equal(S.scenario(a,null,dates[3],0,3).show,false);assert.equal(S.scenario(a,null,dates[1],0,1).show,true);
+a[0].hourly.visibility.fill(null);assert.equal(S.scenario(a,b,dates[1]),null);
+assert.equal(S.getRows({},S.fields),null);
+const html=fs.readFileSync('weather.html','utf8');assert.ok(html.indexOf('id="sun-sim"')<html.indexOf('id="sun-heading"'));new vm.Script(fs.readFileSync('sunrise.js','utf8'));console.log('Sunrise simulator: date, seasonal solar position, missing data, wet/fog/cloud, agreement and day 2/3 gating passed');

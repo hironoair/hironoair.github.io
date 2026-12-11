@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: living-archive
+  group: hirono-site-audit
   cancel-in-progress: false
 jobs:
   audit:
@@ -38,10 +38,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
   tide-cache:
+    if: github.event_name != 'push'
+    concurrency:
+      group: hirono-archive-writers
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,10 +57,14 @@ jobs:
       - name: Refresh verified annual JMA tide tables
         run: node scripts/cache-tide.mjs
       - name: Commit only changed tide tables
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add archive/tide-*.txt
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "hironoair-living-archive[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh official Onahama tide table cache"
+          git pull --rebase origin main
           git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

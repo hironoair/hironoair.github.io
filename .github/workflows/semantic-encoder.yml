@@ -9,6 +9,7 @@ on:
       - '.github/workflows/semantic-encoder.yml'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: semantic-encoder
   cancel-in-progress: false
@@ -28,6 +29,8 @@ jobs:
       - run: python scripts/build-semantic.py
       - run: node scripts/test-semantic.mjs --model
       - name: Publish validated model
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -36,3 +39,4 @@ jobs:
           git commit -m 'Build validated compact semantic encoder'
           git pull --rebase origin main
           git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

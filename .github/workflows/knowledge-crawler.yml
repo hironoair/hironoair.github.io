@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: living-archive
+  group: hirono-knowledge-crawler
   cancel-in-progress: false
 jobs:
   collect:
@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 12
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +40,8 @@ jobs:
       - name: Crawl allowed public websites
         run: python scripts/crawl-knowledge.py
       - name: Validate index and commit data only
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           node -e 'const fs=require("fs"), e=require("./navigator-web.js"); if(!e.validateIndex(JSON.parse(fs.readFileSync("archive/web-index.json","utf8")))) process.exit(1)'
           git add archive/web-index.json
@@ -46,7 +49,9 @@ jobs:
           git config user.name "hironoair-living-archive[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh official web knowledge index"
+          git pull --rebase origin main
           git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

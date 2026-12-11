@@ -24,7 +24,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: living-archive
+  group: hirono-knowledge-build
   cancel-in-progress: false
 jobs:
   build:
@@ -32,6 +32,7 @@ jobs:
     timeout-minutes: 8
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,13 +48,23 @@ jobs:
           node scripts/test-cognition.mjs --strict
           node scripts/eval-intelligence.mjs --check
       - name: Commit compiled knowledge only
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add knowledge/kb.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "hironoair-living-archive[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Rebuild Hirono knowledge base"
+          # A concurrent content update must not publish a stale generated index.
+          git fetch origin main
+          if ! git diff --quiet HEAD^ origin/main -- config.js data.js shops-data.js heritage-data.js knowledge/editorial.json knowledge/concepts.json intelligence-text.js scripts/build-knowledge.mjs; then
+            echo "::error::Knowledge sources changed during compilation; the newer source push will trigger a fresh build."
+            exit 1
+          fi
+          git rebase origin/main
           git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

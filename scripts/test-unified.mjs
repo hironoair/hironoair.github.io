@@ -1,0 +1,10 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {createRequire} from 'node:module';const require=createRequire(import.meta.url),C=require('../intelligence-contextual.js');const w={};vm.runInNewContext(fs.readFileSync('heritage-data.js','utf8'),{window:w});const sites=w.HIRONO_HERITAGE.sites;
+for(const [q,re] of [['運営に雨男がいるらしいんだが',/誰を指すのかも確認できません/],['暮市の最中に凄い音がするらしいんだが',/音の正体を確認できません/],['二ツ沼総合公園に戊辰戦争の落ち武者の幽霊が住んでいるらしいんだが',/1868年/]])assert.match(C.answer(q,'ja',sites).text,re);
+const a=C.answer('I heard Futatsunuma Park is haunted','en',sites);assert.match(a.text,/1868/);assert.match(a.text,/cannot confirm/i);assert.equal(a.items[0].doc,'H018');assert.ok(a.links.some(l=>l.url==='heritage.html#H018'));
+assert.equal(C.answer('広野町の人口は？','ja',sites),null);assert.equal(C.answer('水前稲荷の白狐の伝説を教えて','ja',sites),null);assert.equal(C.answer('運営の誰かが横領したという噂','ja',sites).items.length,0);
+const h=C.relatedPlaces('戊辰戦争に関連する場所を見たい','ja',sites);assert.ok(h.cards.some(c=>c.url==='heritage.html#H018'));
+const read=p=>fs.readFileSync(p,'utf8'),map=read('index.html'),full=read('intelligence.html'),loader=read('intelligence-map-loader.js'),ui=read('intelligence-v6.js'),nav=read('navigator.js'),app=read('app.js');
+assert.match(map,/data-hirono-ai="map"/);assert.match(map,/id="v7-launch"/);assert.match(map,/id="hi-form"/);assert.match(map,/intelligence-map-loader\.js/);assert.doesNotMatch(map,/<script src="navigator\.js/);assert.match(full,/V7 — Unified Intelligence/);
+const version=full.match(/intelligence-v6\.js\?v=([\d.]+)/)[0];assert.ok(loader.includes(version));assert.match(nav,/window\.HironoSpatial=api/);assert.doesNotMatch(nav,/localStorage\.setItem/);assert.match(loader,/removeItem\('hirono-navigator-v4'\)/);assert.match(ui,/spatial\.answer\(q,near\)/);assert.match(ui,/hironoShowWork\(work\[1\]\)/);assert.match(app,/window\.hironoShowWork=/);assert.match(ui,/spatial\?\.setLocation\(null\)/);
+for(const p of [ui,loader,nav,app])new vm.Script(p);
+console.log('V7: contextual examples, verified related facts, map links, shared engine, lazy activation and privacy checks passed');

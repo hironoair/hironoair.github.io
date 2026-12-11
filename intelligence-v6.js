@@ -230,7 +230,7 @@
       if(stat){add('assistant',stat.text,{route:stat.items.length?'aggregate':'abstain',items:stat.items});return;}
       const normalized=q.replace(/ロイ[・･\s]?タロウ/g,'Roy Taro');
       const frame=M.analyze(normalized,{index,memory,lang});
-      const eligible=['fact','explain','compare','reason'].includes(frame.primary)&&!frame.ambiguous&&!frame.presupposition&&!frame.unknownAttr&&!frame.entities.length&&!frame.time.years.length&&!frame.time.period;
+      const eligible=!/余白のアートフェア|yohaku art fair/i.test(normalized)&&['fact','explain','compare','reason'].includes(frame.primary)&&!frame.ambiguous&&!frame.presupposition&&!frame.unknownAttr&&!frame.entities.length&&!frame.time.years.length&&!frame.time.period;
       const semantic=eligible?await semanticRank(frame.resolvedQuery):[];
       const scores=new Map(semantic.filter(h=>index.byId.has(h.id)&&Number.isFinite(h.score)).map(h=>[h.id,h.score]));
       const turn=M.respond(normalized,{index,memory,lang,device:{...device,semanticScores:scores}});

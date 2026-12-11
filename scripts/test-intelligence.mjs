@@ -52,6 +52,7 @@ assert.match(await chat('広野で中華を食べたい'),/登録情報に一致
 assert.match(await chat('広野駅周辺で作品を見たい'),/直線3km/);
 assert.ok(vctx.HironoIntelligenceV7===v6);
 assert.match(await chat('この辺りに伝説はある？'),/位置情報を許可/);
+assert.match(await chat('この辺りに作品はある？'),/現在地を取得していません/);
 assert.match(await chat('広野駅周辺の伝説'),/直線3km以内/);
 
 elements.get('hi-question').value='酉小屋と現代アートの関係は？';await elements.get('hi-form').onsubmit({preventDefault(){}});

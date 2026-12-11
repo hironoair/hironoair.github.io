@@ -18,13 +18,16 @@ const elements=new Map();
 const el=()=>({textContent:'',value:'',dataset:{},children:[],append(...xs){this.children.push(...xs)},replaceChildren(...xs){this.children=xs},scrollHeight:0,scrollTop:0});
 const document={documentElement:{},getElementById(id){if(!elements.has(id))elements.set(id,el());return elements.get(id)},querySelectorAll(){return []},createElement:el,createTextNode:x=>x};
 const vctx=vm.createContext({document,navigator:{language:'ja',languages:['ja']},localStorage:{getItem(){return null},setItem(){}},addEventListener(){},console,URL,TextDecoder,DecompressionStream,Blob,Response,
- fetch:async p=>p==='knowledge/kb.json'?{ok:true,text:async()=>fs.readFileSync(p,'utf8')}:p==='knowledge/library-units.json.gz'?{ok:true,arrayBuffer:async()=>Uint8Array.from(fs.readFileSync(p)).buffer}:{ok:false,status:404}});
+ fetch:async p=>['knowledge/kb.json','knowledge/living-industry-v1.json'].includes(p)?{ok:true,text:async()=>fs.readFileSync(p,'utf8')}:p==='knowledge/library-units.json.gz'?{ok:true,arrayBuffer:async()=>Uint8Array.from(fs.readFileSync(p)).buffer}:{ok:false,status:404}});
 vctx.window=vctx;
 for(const p of ['data.js','shops-data.js','heritage-data.js','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','intelligence-v6.js'])vm.runInContext(fs.readFileSync(p,'utf8'),vctx,{filename:p});
 for(let i=0;i<200&&!vctx.HironoIntelligenceV6.index;i++)await new Promise(r=>setTimeout(r,10));
 const v6=vctx.HironoIntelligenceV6;
 assert.ok(v6.index,'V6 initializes without WebGPU');
-assert.equal(v6.index.units.filter(u=>u.library&&u.lang==='ja').length,391);
+assert.equal(v6.index.units.filter(u=>u.library&&u.lang==='ja').length,431);
+const supplement=JSON.parse(fs.readFileSync('knowledge/living-industry-v1.json','utf8'));
+assert.equal(supplement.units.length,80);assert.equal(new Set(supplement.units.map(u=>u.library.domain)).size,11);
+for(const q of ['広野町の町内総生産','広野町の家賃補助','広野町の農業経営体数','広野町の自治会','広野町の物価高騰対策'])assert.ok(v6.index.search(q,{k:6}).hits.some(h=>h.unit.id.startsWith('HIR-LIFE-')),q);
 assert.match(v6.statistics('2015年と2020年の人口を比較して').text,/25\.31%/);
 assert.match(v6.statistics('2015年と2020年の人口を比較して').text,/資料間の相違/);
 elements.get('hi-question').value='酉小屋と現代アートの関係は？';await elements.get('hi-form').onsubmit({preventDefault(){}});

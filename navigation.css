@@ -111,3 +111,7 @@
 .ham-root #switches button:nth-child(2){flex:1.55;white-space:nowrap}
 
 .ham-root .mapbox[hidden]+.grid-hint{display:none}
+
+.visit-hours{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px;line-height:1.65;margin:10px 0 4px}
+.visit-hours dt{color:var(--sea);font-weight:600}
+.visit-hours dd{margin:0;font-variant-numeric:tabular-nums}

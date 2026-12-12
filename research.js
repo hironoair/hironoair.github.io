@@ -24,9 +24,9 @@ const venues=[
  ['広野町','Hirono','広野町公民館','Hirono Community Centre','地域の文化活動や生涯学習についての相談先です。聞き取り調査などで会議室を使う場合は、事前に利用申請が必要です。','Ask about local cultural activities and lifelong learning. Apply in advance to use a meeting room for interviews.','0240-27-3244','https://www.town.hirono.fukushima.jp/shisetsu/1003370/1003885.html','中央台1丁目1','1-1 Chuo-dai'],
  ['広野町','Hirono','ぷらっとあっと','Puratto Atto','広野駅から徒歩3分の交流スペース。Wi-Fiがあり、調査記録の整理や打ち合わせに使えます。展示会やワークショップの利用も相談できます。','A shared workspace with Wi-Fi, three minutes on foot from Hirono Station. Organise field notes, meet collaborators or ask about exhibitions and workshops.','0240-23-6882','https://www.town.hirono.fukushima.jp/promotion/know/1004392.html','下北迫字折返35-4','35-4 Orikaeshi, Shimokitaba'],
  ['広野町','Hirono','広野町役場（代表）','Hirono Town Hall','町の統計や計画、復興の取り組みについて、資料の入手先や担当課が分からないときの総合窓口です。','Contact the main desk to find the department responsible for town statistics, planning or reconstruction records.','0240-27-2111','https://www.town.hirono.fukushima.jp/chousei/soshiki/1003522.html','下北迫字苗代替35','35 Naeshirogawari, Shimokitaba'],
- ['楢葉町','Naraha','楢葉町歴史資料館｜生涯まなび課','Naraha History Museum · Lifelong Learning Office','古文書・地図・写真。所蔵資料の閲覧や訪問は生涯まなび課に事前相談。','Contact the town office before visiting or consulting historical collections.','0240-25-2492','https://www.town.naraha.lg.jp/Files/2025/%E5%8F%A4%E6%96%87%E6%9B%B8%E3%83%81%E3%83%A9%E3%82%B7%E8%A3%8F%E3%81%82%E3%82%8A.pdf'],
+ ['楢葉町','Naraha','楢葉町歴史資料館「大地とまちのタイムライン」','Naraha History Museum · Timeline of the Land and Town','古文書・地図・写真。所蔵資料の閲覧や訪問は生涯まなび課に事前相談。','Contact the town office before visiting or consulting historical collections.','0240-25-2492','https://www.town.naraha.lg.jp/Files/2025/%E5%8F%A4%E6%96%87%E6%9B%B8%E3%83%81%E3%83%A9%E3%82%B7%E8%A3%8F%E3%81%82%E3%82%8A.pdf'],
  ['富岡町','Tomioka','とみおかアーカイブ・ミュージアム','Tomioka Archive Museum','地域の暮らし、震災前後の町の記録。','Everyday life and the town before and after the disaster.','0240-25-8644','https://www.manamori.jp/museum/'],
- ['大熊町','Okuma','中間貯蔵事業情報センター','Interim Storage Information Center','環境再生と土地利用。施設区域のバス見学は事前申込制。','Environmental restoration and land use. Bus visits require advance booking.','0240-25-8377','https://cms.town.okuma.fukushima.jp/soshiki/kankyoutaisaku/10074.html'],
+ ['大熊町','Okuma','中間貯蔵事業情報センター','Interim Storage Information Center','環境再生と土地利用。施設区域のバス見学は事前申込制。','Environmental restoration and land use. Bus visits require advance booking.','0240-25-8377','https://infocenter.jesconet.co.jp/information.html'],
  ['双葉町','Futaba','東日本大震災・原子力災害伝承館','The Great East Japan Earthquake and Nuclear Disaster Memorial Museum','複合災害の記録と証言。取材は公式窓口から申請。','Disaster records and testimony. Apply through the official contact for media coverage.','0240-23-4402','https://www.fipo.or.jp/lore/contact'],
  ['浪江町','Namie','震災遺構 浪江町立請戸小学校','Ukedo Elementary School · Disaster remains','津波の痕跡を残す校舎。見学範囲と撮影条件は施設へ確認。','School building affected by the tsunami. Confirm access and photography rules.','0240-23-7041','https://namie-ukedo.com/information/']
 ];
@@ -43,7 +43,7 @@ function header(){
  document.title=tr(...labels[idx])+' | 広野AIR';
  document.querySelector('h1').textContent=tr(...labels[idx]);
  if(chron)document.querySelector('.lead').textContent=tr('地質、災害、産業、祭事と制作の記録を、古い順に辿ります。','Geology, disaster, industry, ritual and art in chronological order.');
- if(visit)document.querySelector('.lead').textContent=tr('広野町と周辺地域の歴史や文化、暮らしを調べるための文化施設・交流施設・行政窓口の一覧です。資料の閲覧や取材、撮影については、訪問前に各施設へご相談ください。','A directory of cultural institutions, community spaces and public offices for researching the history, culture and daily life of Hirono and nearby towns. Ask ahead about access to materials, interviews and photography.');
+ if(visit)document.querySelector('.lead').textContent=tr('広野町と周辺地域の歴史や文化、暮らしを調べるための文化施設・交流施設・行政窓口の一覧です。時間は通常の利用時間です。臨時休館や資料の閲覧・取材・撮影の条件は、訪問前に各施設へご確認ください。','A directory of cultural institutions, community spaces and public offices for researching the history, culture and daily life of Hirono and nearby towns. Check for special closures and ask ahead about access to materials, interviews and photography.');
  $('lang').textContent=tr('EN','日本語');
  $('book').textContent=tr('資料集をダウンロード（PDF・2.2MB）','Download collection (Japanese PDF)');
  $('print').textContent=tr('表示中の資料を印刷・PDF保存','Print / Save selection as PDF');
@@ -55,12 +55,57 @@ function connectivity(){
  $('book').hidden=!navigator.onLine;
 }
 addEventListener('offline',connectivity);addEventListener('online',connectivity);connectivity();
+// Public visiting hours, keyed by the contact number rather than display order.
+const tue=['火曜（祝日は翌平日）、12/29〜1/3','Tue (next weekday if a holiday), Dec 29–Jan 3'];
+const museum=['9:00〜17:00（最終入館 16:30）','09:00–17:00 (last entry 16:30)'];
+const schedules={
+ '0240-27-3211':{
+  open:['9:00〜17:00（目安）','09:00–17:00 (approx.)'],
+  closed:['原則火曜、12/29〜1/3。祝日の振替は町の広報でご確認ください。','Usually Tue, Dec 29–Jan 3. Check the town bulletin for holiday changes.'],
+  source:'https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/638/663-all.pdf#page=16',
+  link:['休室カレンダー（2026年11・12月 PDF）','Closures (Nov–Dec 2026 PDF)']},
+ '0240-27-2277':{
+  open:['平日 9:00〜18:00／土日祝 9:00〜17:00','Weekdays 09:00–18:00, weekends and holidays 09:00–17:00'],
+  closed:['月曜（祝日は翌日）、12/29〜1/3','Mon (next day if a holiday), Dec 29–Jan 3'],
+  source:'https://www.town.hirono.fukushima.jp/shisetsu/1003370/1003908.html'},
+ '0240-27-3244':{
+  open:['9:00〜21:00（貸室・要予約）','09:00–21:00 (room hire by reservation)'],
+  closed:['12/29〜1/3','Dec 29–Jan 3'],
+  source:'https://www.f-manabi.com/facility_detail.html?no=236'},
+ '0240-23-6882':{
+  open:['12:00〜18:00','12:00–18:00'],
+  closed:['月曜・金曜、夏季、年末年始ほか','Mon, Fri, summer and New Year breaks; other closures possible']},
+ '0240-27-2111':{
+  open:['平日 8:30〜17:15（通常窓口の目安）','Weekdays 08:30–17:15 (general enquiries, indicative)'],
+  closed:['土日祝、年末年始','Weekends, public holidays and New Year break']},
+ '0240-25-2492':{
+  open:['展示 9:00〜16:30（最終入館 16:00）','Exhibition 09:00–16:30 (last entry 16:00)'],
+  closed:['月曜・祝日、12/28〜1/4','Mon, public holidays, Dec 28–Jan 4'],
+  source:'https://www.town.naraha.lg.jp/admin/cat338/008492.html'},
+ '0240-25-8644':{
+  open:museum,closed:['月曜（祝日は翌平日）、12/29〜1/3','Mon (next weekday if a holiday), Dec 29–Jan 3'],
+  winter:['2026/12/28〜2027/1/4は休館です。','Closed Dec 28, 2026–Jan 4, 2027.']},
+ '0240-25-8377':{open:museum,closed:tue},
+ '0240-23-4402':{open:museum,closed:tue},
+ '0240-23-7041':{
+  open:['9:30〜16:30（最終受付 16:00）','09:30–16:30 (last admission 16:00)'],
+  closed:['火曜（祝日は翌日）、12/28〜1/4','Tue (next day if a holiday), Dec 28–Jan 4']}
+};
 function contacts(){
  const localCount=venues.filter(v=>v[0]==='広野町').length;
  $('result').textContent=tr('広野町 '+localCount+'件　周辺地域 '+(venues.length-localCount)+'件　2026年12月12日確認','Hirono: '+localCount+' · Nearby: '+(venues.length-localCount)+' · Checked 12 December 2026');
  for(const [town,t,name,n,desc,d,phone,href,address,addressEn] of venues){
   const a=add($('read'),'article','');add(a,'small',address?tr(town+address,addressEn+', '+t):tr(town,t));add(a,'h2',tr(name,n));add(a,'p',tr(desc,d));
+  const hours=schedules[phone];
+  if(hours){
+   const dl=add(a,'dl','','visit-hours');
+   for(const [label,value] of [[tr('利用時間','Hours'),hours.open],[tr('休み','Closed'),hours.closed]]){
+    add(dl,'dt',label);add(dl,'dd',tr(...value));
+   }
+   if(hours.winter&&Date.now()<Date.parse('2027-01-05T00:00:00+09:00'))add(a,'p',tr(...hours.winter));
+  }
   anchor(a,phone,'tel:'+phone);anchor(a,tr('公式案内 ↗','Official information ↗'),href);
+  if(hours?.source)anchor(a,tr(...(hours.link||['利用時間・休館日','Hours and closures']))+' ↗',hours.source);
  }
 }
 let records=[],events=[];

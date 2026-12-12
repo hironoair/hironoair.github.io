@@ -99,6 +99,15 @@
 }
 
 #store-options:not([hidden]){display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
-#store-type{padding:8px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+#store-type{display:grid;width:100%;grid-template-columns:repeat(5,1fr);gap:5px}
+#store-type button{min-height:46px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:white;font:inherit;font-size:14px;line-height:1.25;cursor:pointer;padding:4px 1px}
+#store-type button[aria-pressed=true]{background:#934325;color:white;border-color:#934325}
+#store-type small{display:block;font-size:11px;margin-top:2px}
+#shop-jump{padding:6px 0;font-size:14px;text-underline-offset:4px}
+#store-date{margin-left:auto}
+#store-options[hidden],.ham-root .mapbox[hidden]{display:none}
+@media(max-width:760px){#store-type{grid-template-columns:repeat(3,1fr)}#store-type button{font-size:clamp(11px,3.3vw,14px)}#store-options:not([hidden]){gap:5px}#store-date{font-size:11px}}
 #store-info{font-size:13px;color:var(--muted)}
 .ham-root #switches button:nth-child(2){flex:1.55;white-space:nowrap}
+
+.ham-root .mapbox[hidden]+.grid-hint{display:none}

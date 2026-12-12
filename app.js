@@ -27,12 +27,37 @@ const kinds={art:['作品','Art','#365c83'],food:['飲食・商店','Shops','#aa
 const selected=new Set((urlParams.get('work')?'art':urlParams.get('layers')||'art').split(',').filter(k=>Object.hasOwn(kinds,k)));
 if(!selected.size)selected.add('art');
 const storeTypes=[
- ['','すべての業種','All businesses'],['meal pub cafe takeout','飲食・弁当','Dining & takeout'],
- ['grocery convenience','食料品・コンビニ','Groceries & convenience'],
- ['retail','小売・薬局','Retail & pharmacy'],['fuel service','給油・サービス','Fuel & services']
+ ['all','すべて','All'],['meals','飲食・弁当','Dining'],['grocery','食料品・コンビニ','Groceries'],
+ ['paper','文具','Stationery'],['materials','工具・素材','Tools & materials'],['home','ホームセンター','DIY store'],
+ ['sweets','和菓子','Wagashi'],['retail','小売・薬局','Retail & pharmacy'],['service','給油・サービス','Fuel & services']
 ];
-const storeType=$('store-type');
-storeType.onchange=()=>render(true);
+function storeSection(s){
+ return s.section||({meal:'meals',pub:'meals',cafe:'meals',takeout:'meals',convenience:'grocery',fuel:'service'})[s.category]||s.category;
+}
+let section=storeTypes.find(t=>t[0]===urlParams.get('shop'))?.[0]||'all';
+const tabs=$('store-type');
+function storeTabs(){
+ tabs.setAttribute('aria-label',tr('飲食・商店の業種','Shop categories'));
+ for(const [key,j,e] of storeTypes){
+   let b=tabs.querySelector('[data-section="'+key+'"]');
+   if(!b){
+     b=document.createElement('button');b.type='button';b.dataset.section=key;
+     b.onclick=()=>{
+       section=key;
+       $('query').value='';
+       const params=new URLSearchParams({layers:[...selected].join(',')});
+       if(section!=='all')params.set('shop',section);
+       history.replaceState(null,'',location.pathname+'?'+params);
+       render(true);
+     };
+     tabs.append(b);
+   }
+   b.textContent=tr(j,e);b.setAttribute('aria-pressed',String(key===section));
+   if(key==='home'||key==='sweets'){
+     const town=document.createElement('small');town.textContent=tr('楢葉町','Naraha');b.append(town);
+   }
+ }
+}
 const foodGroups=new Map();
 function storeDescription(s){
  const rows=[s.address];
@@ -40,6 +65,7 @@ function storeDescription(s){
  if(s.closed)rows.push(tr('休み '+s.closed,'Closed '+s.closedEn));
  if(s.noteJa)rows.push(tr(s.noteJa,s.noteEn));
  else if(!s.hours)rows.push(tr('営業時間は店舗にご確認ください','Contact the business for hours.'));
+ if(s.section&&!coords(s))rows.push(tr('地図ピンなし','No exact pin'));
  if(s.precision==='facility')rows.push(tr('ピンは施設の位置です','Pin indicates the venue.'));
  return rows.filter(Boolean).join('　');
 }
@@ -54,6 +80,7 @@ function switches(){
     button.onclick=()=>{
       if(selected.has(key))selected.delete(key);else selected.add(key);
       const params=new URLSearchParams();
+      if(selected.has('food')&&section!=='all')params.set('shop',section);
       if(selected.size)params.set('layers',[...selected].join(','));
       history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
       switches();render(true);$('switches').children[Object.keys(kinds).indexOf(key)].focus({preventScroll:true});
@@ -63,10 +90,7 @@ function switches(){
   $('art-only').hidden=!selected.has('art');
   $('switches').setAttribute('aria-label',tr('地図の表示','Map layers'));
   $('eatlinks').hidden=$('store-options').hidden=!selected.has('food');
-  const choice=storeType.value;
-  storeType.replaceChildren(...storeTypes.map(([v,j,e])=>new Option(tr(j,e),v)));
-  storeType.value=choice;
-  storeType.setAttribute('aria-label',tr('業種','Business category'));
+  if(selected.has('food'))storeTabs();
   $('query').placeholder=selected.has('food')?tr('店名・場所・キーワードを検索','Search shops, places or keywords'):tr('作品・作家・場所を検索','Search art, artists or places');
   $('query').setAttribute('aria-label',$('query').placeholder);
   $('store-date').textContent=tr('公開情報を照合　2026年12月12日','Sources checked 12 Dec 2026');
@@ -77,7 +101,7 @@ function switches(){
 function otherRows(){
   const rows=[];
   if(selected.has('food'))for(const s of window.HIRONO_SHOPS)
-    if(!storeType.value||storeType.value.split(' ').includes(s.category))rows.push({...s,kind:'food',label:tr(s.name,s.en),note:storeDescription(s)});
+    if(section==='all'||section===storeSection(s))rows.push({...s,kind:'food',label:(s.town==='楢葉町'?tr('楢葉町 ｜ ','Naraha · '):'')+tr(s.name,s.en),note:storeDescription(s)});
   if(selected.has('history'))for(const s of window.HIRONO_HERITAGE.sites)
     rows.push({...s,kind:'history',label:tr(s.name,s.en),note:tr(s.description,s.descriptionEn)+' '+(s.access==='restricted'?tr('資料のみ・立入不可または公開未確認','Reference only · restricted or unconfirmed'):tr('見学条件は要確認','Check visiting conditions.'))});
   if(selected.has('facility'))for(const f of data.facilities)
@@ -90,9 +114,11 @@ function addOther(s){
   const canPin=map&&coords(s)&&s.access!=='restricted';
   const link=s.source&&safeUrl(s.source);
   const tel=/^0[0-9-]{9,13}$/.test(s.phone||'')?'<a href="tel:'+s.phone+'">'+s.phone+'</a>　':'';
-  const sourceName=s.sourceType==='register'?tr('町の登録一覧（2026年3月・PDF）↗','Town listing (Mar 2026 PDF) ↗'):tr('公式情報 ↗','Official source ↗');
+  const sourceName=s.sourceType==='guide'?tr('店舗情報 ↗','Shop details ↗'):s.sourceType==='registry'?tr('県の登録一覧 ↗','Prefectural register ↗'):s.sourceType==='register'?tr('町の登録一覧（2026年3月・PDF）↗','Town listing (Mar 2026 PDF) ↗'):tr('公式情報 ↗','Official source ↗');
+  const mapLink=s.kind==='food'&&s.section&&!canPin?
+    '<a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent('福島県双葉郡'+(s.town?'':'広野町')+s.address+' '+s.name)+(s.placeID?'&amp;query_place_id='+s.placeID:'')+'">'+tr('地図で検索 ↗','Search map ↗')+'</a>　':'';
   const body='<h3>'+esc(s.label)+'</h3><p>'+esc(s.note)+'</p>'+
-    tel+(link?'<a href="'+esc(link)+'">'+sourceName+'</a>　':'')+
+    tel+mapLink+(link?'<a href="'+esc(link)+'">'+sourceName+'</a>　':'')+
     (s.kind==='history'?'<a href="layers.html?id='+s.id+'">'+tr('資料を読む','Read record')+'</a>':'');
   const li=document.createElement('li');
   li.id=s.id;li.className='card';
@@ -121,7 +147,22 @@ function filtered(){const q=norm($('query').value).trim().split(/\s+/).filter(Bo
 function info(w,popup=false){const sourced=approved(w)||w.content_source_verified==='yes';const location=local(w,'location_name')||local(w,'location_note'),period=local(w,'viewing_period'),notes=approved(w)?local(w,'access_notes'):'',desc=sourced?local(w,'description'):'',img=sourced?safeUrl(w.image_url):'',url=sourced?safeUrl(local(w,'detail_url')||w.existing_detail_url||w.detail_url):'',route=approved(w)&&isMapped(w)&&!approx(w)&&w.map_visibility==='public'?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(w.lat+','+w.lng)+'&travelmode=walking':'';
 return '<h3>'+esc(title(w))+'</h3><p class="by">'+esc(by(w))+'</p><p class="meta">'+esc([w.residency_fy?tr(w.residency_fy+'年度','FY '+w.residency_fy):tr('年度未確認','Year unconfirmed'),local(w,'area'),location,period].filter(Boolean).join(' · '))+'</p>'+(w.map_visibility==='archive_only'?'<p class="archive-label">'+esc(local(w,'archive_note')||tr('アーカイブ・現在の所在は要確認','Archive · current location unconfirmed'))+'</p>':approx(w)?'<p class="warn">'+esc(caution(w))+'</p>':'')+(img?'<img class="art" loading="lazy" alt="'+esc(title(w))+'" src="'+esc(img)+'">':'')+(desc?'<p>'+esc(desc)+'</p>':'')+(notes?'<p class="caution">'+esc(notes)+'</p>':'')+'<div class="acts">'+(!popup&&isMapped(w)&&map?'<button class="link" data-show="'+esc(w.work_id)+'">'+tr('地図で見る','Show on map')+'</button>':'')+(url?'<a href="'+esc(url)+'" rel="noopener">'+tr('作品の詳細を見る →','View artwork details →')+'</a>':'')+(route?'<a class="go" href="'+esc(route)+'" rel="noopener">'+tr('Googleマップで道案内','Directions in Google Maps')+'</a>':'')+'<a href="?work='+encodeURIComponent(w.work_id)+'#'+encodeURIComponent(w.work_id)+'">'+tr('作品個別リンク','Artwork permalink')+'</a></div>'}
 function initMap(){if(!window.L){$('ham-map').innerHTML='<p class="maperror">地図を読み込めません / Map unavailable. 作品一覧は利用できます / Artwork list is available.</p>';$('locate').hidden=true;return}map=L.map('ham-map',{scrollWheelZoom:false}).setView([37.2225,140.9985],14);window.hironoBase(map);map.on('click',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>map.scrollWheelZoom.disable());layer=L.layerGroup().addTo(map)}
-function render(fit=false){switches();const rows=selected.has('art')?filtered():[],other=otherRows(),count=rows.length+other.length;$('clear').hidden=!$('query').value;$('count').textContent=tr(count+'件',count+' entries');$('list').replaceChildren();if(!count){const li=document.createElement('li');li.className='empty';li.textContent=selected.size?tr('条件に合う項目がありません。','No matches.'):tr('地図に表示する項目を選んでください。','Select a layer.');$('list').append(li)}if(layer)layer.clearLayers();markers.clear();foodGroups.clear();for(const w of rows){const li=document.createElement('li');li.className='card';li.id=w.work_id;li.innerHTML='<div class="num" style="background:'+color(w)+'">'+esc(w.map_number||'—')+'</div><div>'+info(w)+'</div>';$('list').append(li);if(map&&isMapped(w)){const icon=L.divIcon({className:'pinicon',html:'<div class="pin '+(approx(w)?'approx':'')+'" style="background:'+color(w)+'"><span>'+esc(w.map_number||'•')+'</span></div>',iconSize:[30,30],iconAnchor:[15,29],popupAnchor:[0,-25]});const marker=L.marker([+w.lat,+w.lng],{icon,title:title(w),alt:title(w)}).bindPopup('<div class="pop">'+info(w,true)+'</div>',{maxWidth:260}).addTo(layer);markers.set(w.work_id,marker)}}other.forEach(addOther);if(fit&&map){const points=[...markers.values()].map(m=>m.getLatLng());if(points.length===1)map.setView(points[0],17);else if(points.length)map.fitBounds(points,{padding:[36,36],maxZoom:17});else map.setView([37.2225,140.9985],14)}status(tr('地図掲載 '+markers.size+'件',markers.size+' mapped entries'))}
+function render(fit=false){switches();const rows=selected.has('art')?filtered():[],other=otherRows(),count=rows.length+other.length;$('clear').hidden=!$('query').value;$('count').textContent=tr(count+'件',count+' entries');$('list').replaceChildren();if(!count){const li=document.createElement('li');li.className='empty';li.textContent=selected.size?tr('条件に合う項目がありません。','No matches.'):tr('地図に表示する項目を選んでください。','Select a layer.');$('list').append(li)}if(layer)layer.clearLayers();markers.clear();foodGroups.clear();for(const w of rows){const li=document.createElement('li');li.className='card';li.id=w.work_id;li.innerHTML='<div class="num" style="background:'+color(w)+'">'+esc(w.map_number||'—')+'</div><div>'+info(w)+'</div>';$('list').append(li);if(map&&isMapped(w)){const icon=L.divIcon({className:'pinicon',html:'<div class="pin '+(approx(w)?'approx':'')+'" style="background:'+color(w)+'"><span>'+esc(w.map_number||'•')+'</span></div>',iconSize:[30,30],iconAnchor:[15,29],popupAnchor:[0,-25]});const marker=L.marker([+w.lat,+w.lng],{icon,title:title(w),alt:title(w)}).bindPopup('<div class="pop">'+info(w,true)+'</div>',{maxWidth:260}).addTo(layer);markers.set(w.work_id,marker)}}other.forEach(addOther);
+const n=other.filter(s=>s.kind==='food').length;
+$('shop-jump').textContent=tr('店舗一覧 '+n+'件 ↓',n+' listings ↓');
+const box=$('ham-map').parentElement;
+const specialty=selected.has('food')&&section!=='all';
+if(specialty&&rows.length){
+  const list=$('list');for(const s of other.filter(s=>s.kind==='food').reverse())list.prepend($(s.id));
+}
+const hideMap=selected.size===1&&selected.has('food')&&markers.size===0&&watch===null;
+if(hideMap)$('status').after($('works'));
+else if($('works').previousElementSibling!==$('eatlinks'))$('eatlinks').after($('works'));
+if(box.hidden!==hideMap){
+ box.hidden=hideMap;
+ if(!hideMap&&map)map.invalidateSize({pan:false});
+}
+if(fit&&map&&!hideMap){const focused=specialty?other.filter(s=>s.kind==='food'&&markers.has(s.id)).map(s=>markers.get(s.id)):[];const points=(focused.length?focused:[...markers.values()]).map(m=>m.getLatLng());if(points.length===1)map.setView(points[0],17);else if(points.length)map.fitBounds(points,{padding:[36,36],maxZoom:17});else map.setView([37.2225,140.9985],14)}status(hideMap&&n?tr('位置が確定していないため、一覧からご覧ください。','See listings below. Map locations are unconfirmed.'):tr('地図掲載 '+markers.size+'件',markers.size+' mapped entries'))}
 function showWork(id,scroll=true){const m=markers.get(id);if(m){map.setView(m.getLatLng(),17);m.openPopup();if(scroll)$('ham-map').scrollIntoView({behavior:'smooth',block:'center'})}else if($(id))$(id).scrollIntoView({behavior:'smooth',block:'center'})}
 window.hironoShowWork=id=>{if(!/^W-\d{4}$/.test(id)||!data.works.some(w=>w.work_id===id&&visible(w)))return false;area='';$('query').value='';$('year').value='';$('mode').value='all';labels();render(false);showWork(id);return true;};
 function stopLocation(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;located=false;if(me){me.remove();me=null}if(accuracy){accuracy.remove();accuracy=null}$('locate').classList.remove('on');labels()}

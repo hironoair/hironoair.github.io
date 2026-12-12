@@ -312,6 +312,20 @@
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
     try{
       const C=window.HironoConversation;currentGPS();
+      const supply=[
+        ['sweets',/和菓子|まんじゅう|饅頭|wagashi/i,'和菓子','Wagashi'],
+        ['home',/ホームセンター|コメリ|home improvement|DIY store/i,'ホームセンター','Home improvement'],
+        ['paper',/文房具|文具|事務用品|stationery/i,'文具','Stationery'],
+        ['materials',/工具|金物|木材|材木|石材|製材|建築資材|素材屋|hardware store|timber|stone supplier/i,'工具・素材','Tools & materials']
+      ].find(([,pattern])=>pattern.test(q));
+      if(supply&&!/営業時間|定休日|営業中|今開いて|open now|opening hours/i.test(q)){
+        const [key,,ja,en]=supply;
+        const products=(window.HIRONO_SHOPS||[]).filter(s=>s.section===key);
+        const items=products.filter(s=>![['木材|材木|製材|timber','木材'],['石材|stone','石材'],['工具|金物|hardware','金物']].some(([p,t])=>key==='materials'&&new RegExp(p,'i').test(q)&&!s.tags_ja.includes(t)));
+        const matches=items.length?items:products;
+        add('assistant',tr(ja,en)+' · '+tr(key==='home'||key==='sweets'?'近隣の楢葉町からご案内します。':'広野町内の相談先です。品揃えや小口販売は事前にご確認ください。',key==='home'||key==='sweets'?'Nearby Naraha.':'Hirono. Confirm stock and small orders in advance.'),{cards:matches.map(s=>({title:tr(s.name,s.en),detail:[s.address,s.phone,tr(s.noteJa,s.noteEn)].join(' · '),url:'./?layers=food&shop='+key+'#'+s.id}))});
+        return;
+      }
       if(/営業時間|定休日|営業中|今開いて|open now|opening hours/i.test(q)){
         const norm=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[\s・]/g,'');
         const matches=(window.HIRONO_SHOPS||[]).filter(s=>[s.name,s.en,...(s.aliases||[]),s.name.replace(/^(お昼ごはん|呑み喰い処|食と味の店|居酒屋|そば処|寿し膳|ちょい呑み|フルーツパーラー|カフェ・レストラン|お食事処|和風料理|惣菜・弁当)/,'')].some(n=>norm(n).length>=2&&norm(q).includes(norm(n))));

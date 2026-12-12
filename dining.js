@@ -703,15 +703,25 @@ window.HIRONO_SHOPS = [
     "aliases": [],
     "tags_ja": [
       "文具",
-      "薬局"
+      "薬局",
+      "文房具",
+      "事務用品",
+      "まるや"
     ],
     "tags_en": [
       "Stationery",
-      "Pharmacy"
+      "Pharmacy",
+      "stationery",
+      "office",
+      "supplies"
     ],
     "phone": "0240-27-2307",
-    "source": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf",
-    "sourceType": "register"
+    "source": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/002/673/hirono_shokokai_jigyo_map2025.pdf#page=2",
+    "sourceType": "town",
+    "section": "paper",
+    "noteJa": "文具とくすりの店。画材の取り扱いは事前にお問い合わせください。",
+    "noteEn": "Stationery and medicines. Call ahead for art supplies.",
+    "placeID": "ChIJ1-d7ikMfIWARMRULDgj_f5c"
   },
   {
     "id": "S025",
@@ -746,22 +756,37 @@ window.HIRONO_SHOPS = [
     "en": "Watanabe Hardware",
     "category": "retail",
     "address": "下浅見川広長93-4",
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.21047667,
+    "lng": 140.99716846,
+    "precision": "published",
     "tags": [
       "hardware"
     ],
     "aliases": [],
     "tags_ja": [
-      "金物"
+      "金物",
+      "工具",
+      "建築資材",
+      "ドライバー",
+      "釘",
+      "ねじ",
+      "ネジ",
+      "素材"
     ],
     "tags_en": [
-      "Hardware"
+      "Hardware",
+      "tools",
+      "hardware",
+      "nails",
+      "screws"
     ],
     "phone": "0240-27-2301",
-    "source": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf",
-    "sourceType": "register"
+    "source": "https://abc-futaba.com/co/watanabe-kanamono",
+    "sourceType": "guide",
+    "section": "materials",
+    "noteJa": "建築資材・大工道具。ドライバー、釘、ねじなど。",
+    "noteEn": "Building supplies, screwdrivers, nails and screws.",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02031/07541/20730168820/"
   },
   {
     "id": "S027",
@@ -769,22 +794,30 @@ window.HIRONO_SHOPS = [
     "en": "Shimamura Hardware",
     "category": "retail",
     "address": "下浅見川築地16",
-    "lat": null,
-    "lng": null,
-    "precision": "none",
+    "lat": 37.21173205,
+    "lng": 140.99795174,
+    "precision": "published",
     "tags": [
       "hardware"
     ],
     "aliases": [],
     "tags_ja": [
-      "金物"
+      "金物",
+      "家庭金物",
+      "素材"
     ],
     "tags_en": [
-      "Hardware"
+      "Hardware",
+      "hardware",
+      "household"
     ],
     "phone": "0240-27-2241",
-    "source": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf",
-    "sourceType": "register"
+    "source": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/002/673/hirono_shokokai_jigyo_map2025.pdf#page=2",
+    "sourceType": "town",
+    "section": "materials",
+    "noteJa": "家庭金物の店。必要な品の在庫はお電話でご確認ください。",
+    "noteEn": "Household hardware. Call to check stock.",
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02031/07541/20730168846/"
   },
   {
     "id": "S028",
@@ -1246,5 +1279,199 @@ window.HIRONO_SHOPS = [
     "sourceType": "town",
     "noteJa": "日曜・祝日の開館時間は要確認",
     "noteEn": "Check Sunday and holiday hours"
+  },
+  {
+    "id": "S053",
+    "name": "鈴木石材店",
+    "en": "Suzuki Stone",
+    "category": "retail",
+    "address": "広野町折木正木内110",
+    "phone": "0240-27-3776",
+    "lat": null,
+    "lng": null,
+    "precision": "none",
+    "aliases": [],
+    "tags": [],
+    "town": "広野町",
+    "section": "materials",
+    "source": "https://itp.ne.jp/zenkoku/fukushima/hironomachi/oazaoriki/075702826000000899",
+    "sourceType": "guide",
+    "noteJa": "石材の製造・販売。制作向けの小口販売や加工は事前にご相談ください。",
+    "noteEn": "Stone production and sales. Ask about small orders and custom work.",
+    "tags_ja": [
+      "石",
+      "石材",
+      "素材",
+      "加工"
+    ],
+    "tags_en": [
+      "stone",
+      "materials"
+    ]
+  },
+  {
+    "id": "S054",
+    "name": "北郷木材",
+    "en": "Kitago Timber",
+    "category": "retail",
+    "address": "広野町折木舘134",
+    "phone": "0240-27-2750",
+    "lat": null,
+    "lng": null,
+    "precision": "none",
+    "aliases": [],
+    "tags": [],
+    "town": "広野町",
+    "section": "materials",
+    "source": "https://www.pref.fukushima.lg.jp/uploaded/life/757280_2161353_misc.pdf#page=18",
+    "sourceType": "registry",
+    "noteJa": "製材業者。個人への販売や希望寸法への対応は訪問前にご相談ください。",
+    "noteEn": "Sawmill. Contact first about retail orders and sizes.",
+    "tags_ja": [
+      "木材",
+      "製材",
+      "素材",
+      "材木"
+    ],
+    "tags_en": [
+      "wood",
+      "timber",
+      "sawmill",
+      "materials"
+    ]
+  },
+  {
+    "id": "S055",
+    "name": "黒田材木店",
+    "en": "Kuroda Timber",
+    "category": "retail",
+    "address": "広野町折木北沢176-44",
+    "phone": "0240-27-2280",
+    "lat": null,
+    "lng": null,
+    "precision": "none",
+    "aliases": [],
+    "tags": [],
+    "town": "広野町",
+    "section": "materials",
+    "source": "https://itp.ne.jp/zenkoku/fukushima/hironomachi/oazaoriki/072850826000000899",
+    "sourceType": "guide",
+    "noteJa": "製材業者。個人への販売や端材の入手については訪問前にご相談ください。",
+    "noteEn": "Sawmill. Ask about retail orders and offcuts before visiting.",
+    "tags_ja": [
+      "木材",
+      "製材",
+      "素材",
+      "材木"
+    ],
+    "tags_en": [
+      "wood",
+      "timber",
+      "sawmill",
+      "materials"
+    ]
+  },
+  {
+    "id": "S056",
+    "name": "コメリ ハード＆グリーン楢葉店",
+    "en": "Komeri Hard & Green Naraha",
+    "category": "retail",
+    "address": "楢葉町北田中満256",
+    "phone": "0240-26-1010",
+    "lat": 37.27872444,
+    "lng": 140.99540055,
+    "precision": "published",
+    "aliases": [
+      "コメリ",
+      "Komeri"
+    ],
+    "tags": [],
+    "town": "楢葉町",
+    "section": "home",
+    "source": "https://www.komeri.com/shop/storeSearch/storeDetail.aspx?cmdStoreSearch=0&id=1856",
+    "sourceType": "operator",
+    "noteJa": "ホームセンター。祝日の営業時間や資材の在庫は店舗へご確認ください。",
+    "noteEn": "Home improvement store. Confirm holiday hours and stock.",
+    "tags_ja": [
+      "ホームセンター",
+      "DIY",
+      "工具",
+      "資材",
+      "コメリ"
+    ],
+    "tags_en": [
+      "DIY",
+      "home",
+      "improvement",
+      "hardware",
+      "tools"
+    ],
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02003/07542/ILSP0063312780_ipclm/",
+    "hours": "09:00–19:00",
+    "hoursEn": "09:00–19:00"
+  },
+  {
+    "id": "S057",
+    "name": "玉屋菓子店",
+    "en": "Tamaya Confectionery",
+    "category": "retail",
+    "address": "楢葉町井出八石2-2",
+    "phone": "0240-25-2022",
+    "lat": 37.2843766,
+    "lng": 141.0011329,
+    "precision": "published",
+    "aliases": [],
+    "tags": [],
+    "town": "楢葉町",
+    "section": "sweets",
+    "source": "https://sou-sou-fukushima.jp/goods/1994",
+    "sourceType": "guide",
+    "noteJa": "竜田駅近くの和菓子店。茶まんじゅうなどは売り切れ次第終了。不定休。",
+    "noteEn": "Japanese sweets near Tatsuta Station. Manju may sell out. Irregular holidays.",
+    "tags_ja": [
+      "和菓子",
+      "饅頭",
+      "まんじゅう",
+      "茶まんじゅう",
+      "手土産"
+    ],
+    "tags_en": [
+      "wagashi",
+      "sweets",
+      "manju"
+    ],
+    "coordSource": "https://maps.app.goo.gl/9zUCc2ZJrociT6Fz8"
+  },
+  {
+    "id": "S058",
+    "name": "菓子処 かんの家",
+    "en": "Kannoya Confectionery",
+    "category": "retail",
+    "address": "楢葉町北田細内89-2",
+    "phone": "0240-25-2028",
+    "lat": 37.27559704,
+    "lng": 141.00070694,
+    "precision": "published",
+    "aliases": [],
+    "tags": [],
+    "town": "楢葉町",
+    "section": "sweets",
+    "source": "https://www.gurutto-soso.com/detail/73/index.html",
+    "sourceType": "guide",
+    "noteJa": "和菓子・洋菓子・焼き菓子を扱います。営業日はお電話でご確認ください。",
+    "noteEn": "Japanese and Western sweets and baked goods. Call to confirm opening days.",
+    "tags_ja": [
+      "和菓子",
+      "洋菓子",
+      "焼き菓子",
+      "手土産",
+      "かんの家"
+    ],
+    "tags_en": [
+      "wagashi",
+      "sweets",
+      "cakes"
+    ],
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02047/07542/20730250752/"
   }
 ];

@@ -101,6 +101,15 @@ function show(){
 function card(r){
  const u=lang==='en'&&r.en?r.en:r.ja;
  const a=add($('read'),'article','',chron?'moment':'record');
+ if(r.residency){
+  add(a,'strong',tr(r.year+'年度','FY '+r.year));
+  add(a,'small',tr('広野アーティスト・イン・レジデンス','Hirono Artist in Residence'));
+  add(a,'h2',u.title);
+  const links=add(a,'div','','refs');
+  if(r.related)anchor(links,tr(r.related.ja.title,r.related.en?.title||'Torigoya and contemporary art (2024)'),url(r.related.id));
+  anchor(links,tr('この年度の参加作家・作品を見る →','View artists and works →'),'archive.html?year='+r.year+'#themes');
+  return;
+ }
  if(chron)add(a,'strong',r.year<0?tr('約8900万年前','c. 89 million years ago'):r.year===1475?tr('15世紀後半','Late 15th century'):(r.approx?tr('約','c. '):'')+r.year+tr('年',''));
  const type=r.epistemic||u.epistemic;
  const tag=type==='tradition'?tr('伝承','Tradition'):type==='interpretation'?tr('考察','Interpretation'):tr('記録','Record');
@@ -143,10 +152,24 @@ try{
  for(const t of kb.timeline){
   const u=units.get(t.unit);if(!u)continue;
   const r=byId.get(u.doc)||record({...u,url:u.url.startsWith('https://')?u.url:'archive.html?artist='+t.entity},6);
+  // Retain individual records and permalinks in the library only.
+  if(['artist','artwork'].includes(u.type)||/^[AW]-\d+$/.test(t.entity)||u.entities?.some(id=>/^W-\d+$/.test(id)))continue;
   events.push({...r,year:t.year,approx:t.approx,eras:[era(t.year)],event:t.text,epistemic:t.epistemic});
  }
- for(const [year,id,group] of [[-89000000,'GEOL-0002',3],[1980,'HIST-0037',5],[1989,'IND-0003',5],[2004,'IND-0004',5],[2011,'DIS-0001',4],[2011,'DIS-0002',4],[2011,'IND-0005',5],[2017,'FOLK-0004',1],[2020,'GEOL-0003',3],[2021,'IND-0008',5],[2024,'FOLK-0005',1],[2025,'GEOL-0004',3]]){
+ for(const [year,id,group] of [[-89000000,'GEOL-0002',3],[1980,'HIST-0037',5],[1989,'IND-0003',5],[2004,'IND-0004',5],[2011,'DIS-0001',4],[2011,'DIS-0002',4],[2011,'IND-0005',5],[2017,'FOLK-0004',1],[2020,'GEOL-0003',3],[2021,'IND-0008',5],[2025,'GEOL-0004',3]]){
   const r=byId.get('HIR-'+id);if(r)events.push({...r,group,year,eras:[era(year)]});
+ }
+ if(chron){
+  const seen=new Set();
+  for(const w of window.HIRONO_DATA?.works||[]){
+   const year=Number(w.residency_fy),title=w.residency_theme_ja;
+   if(!year||!title||seen.has(year))continue;
+   seen.add(year);
+   const en=w.residency_theme_en||title;
+   const ps=places.flatMap(([name],i)=>title.includes(name)?[i]:[]);
+   events.push({residency:true,related:year===2023?byId.get('HIR-FOLK-0005'):null,year,group:6,ja:{title},en:{title:en},eras:[era(year)],
+    places:ps.length?ps:[places.length],search:[year,'年度 広野AIR 広野アーティスト・イン・レジデンス 滞在制作 Hirono AIR Residency',title,en,title==='酉小屋'?'鳥小屋':''].join(' ')});
+  }
  }
  records.sort((a,b)=>a.group-b.group);events.sort((a,b)=>a.year-b.year);
  show();

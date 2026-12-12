@@ -2,3 +2,55 @@
 @media(max-width:600px){.section-nav{gap:0;justify-content:space-between;margin-top:16px;scrollbar-width:none}.section-nav::-webkit-scrollbar{display:none}.section-nav a{display:flex;align-items:center;justify-content:center;padding:10px 4px 9px;font-size:clamp(11px,3.2vw,14px);line-height:1.4;min-height:44px}.section-nav a:focus-visible{outline-offset:-2px}}
 
 @media(max-width:600px){.section-nav a{padding-inline:3px;font-size:clamp(10px,2.85vw,13px)}.section-nav{justify-content:space-between}}
+
+/* Common navigation and field guide */
+.ham-root .section-nav{display:grid;grid-template-columns:1fr .9fr 1.65fr .9fr .7fr;gap:0;max-width:660px;overflow:visible}
+.ham-root .section-nav a{display:grid;place-items:center;min-height:46px;padding:8px 0;font-size:clamp(13px,3.7vw,16px);letter-spacing:0}
+.section-nav [aria-current]{background:#1f5f6b0a}
+.explore-nav,.crosslinks,.pick{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
+.explore-nav a,.crosslinks a,.archive article a{font-size:14px;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;margin-right:10px}
+.explore-nav a{text-decoration:none;padding:0 12px;border-radius:22px;margin:0}
+.explore-nav [aria-current]{background:var(--sea);color:white}
+.ham-root .options,.field{margin:12px 0;font-size:14px;color:var(--muted)}
+.options summary,.field summary{cursor:pointer;color:var(--sea);padding:9px 0}
+.field{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}
+.field summary{min-height:44px}
+.field p{margin:0 0 14px;max-width:44em}
+.offline-note,.grid-hint{background:#f4ebd7;color:#63430d;font-size:13px;padding:9px 12px;border-radius:8px;margin:10px 0}
+.ham-root .grid-map{background-color:#e8eeeb;background-image:linear-gradient(#476d6d14 1px,transparent 1px),linear-gradient(90deg,#476d6d14 1px,transparent 1px);background-size:32px 32px}
+.grid-map .station{opacity:.85;color:#263e41}
+.archive{padding-bottom:26px}
+.archive .pick label{flex:1;display:grid;gap:4px;min-width:0;font-size:14px}
+.archive .pick label:first-child{flex:1.6}
+.pick select{width:100%;min-width:0;background:white;color:var(--ink);font-size:16px;border:1px solid var(--line);padding:8px;border-radius:8px;min-height:46px}
+.archive h2{font:600 clamp(20px,4vw,28px)/1.5 "Hiragino Mincho ProN",serif;margin:26px 0 15px}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.archive article{padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:14px}
+.stories article{background:#fffdf9;border-radius:12px;padding:18px;border:1px solid #e1ddd4}
+.archive h3{margin:4px 0;font-size:19px;line-height:1.5}
+.stories h3{color:#924321}
+.archive article p{margin:8px 0 0;max-width:48em;font-size:15px;line-height:1.9}
+.archive small,#legend{display:block;color:var(--muted);font-size:13px}
+.archive .chip{font-size:14px;min-height:44px}
+.archive .mapbox{margin-top:16px}
+#scene{height:clamp(330px,50vh,480px)}
+#records article:target{background:#e6eeea;padding-inline:12px}
+@media(max-width:600px){
+ .stories{grid-template-columns:1fr}
+ .ham-root header.site{padding:16px 0 10px}
+ .ham-root .eyebrow{font-size:10px;letter-spacing:.08em;padding-right:65px}
+ .ham-root .lead{font-size:14px;margin-top:8px}
+ .ham-root .section-nav{margin-top:10px}
+ .ham-root .explore-nav{gap:2px;margin-top:8px}
+ .ham-root .explore-nav a{font-size:14px}
+ .ham-root .crosslinks{gap:6px}
+ .ham-root .crosslinks a{font-size:13px}
+ .ham-root .search{margin-top:12px}
+ .ham-root .section-nav a{outline-offset:-3px}
+}
+
+.archive-jump{display:flex;gap:1em;flex-wrap:wrap;margin:12px 0;font-size:14px}
+.archive-jump a{padding:10px 0;text-underline-offset:4px}
+#themes .chip{margin-top:10px}
+#themes article a{display:inline-block;padding-block:10px}
+#themes article{padding:12px 0}

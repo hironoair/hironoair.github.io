@@ -18,6 +18,17 @@
       '広野を歩いて生まれた詩は、朗読と箏、ピアノが響く作品になりました。',
       'A poem written on walks in Hirono became a performance for voice, koto and piano.']
   ];
+  // Editorial landscape notes. Links point to public reports, not artwork locations.
+  const notes={
+    'A-001':['雪の田と海','A snowy field and the sea','下浅見川の田で火に包まれた紙の雪。青木は後日、同じ朝を空から眺めるように、煙が海を覆う風景を布と綿で作った。','From paper snow in a burning field to a soft sculpture seen from above, Aoki returned to the same morning at two different scales.',1556],
+    'A-002':['海から常磐線まで','From the coast to the railway','流木や竹を拾い集めた範囲は、震災の津波が届いた一帯とおおむね重なる。海岸を歩く時間が、一つの彫刻を巡る時間に移された。','Her collecting route roughly followed the area reached by the tsunami. Walking around the sculpture recalled the time spent walking the coast.',1601],
+    'A-003':['語りの重なり','Layers of storytelling','駅前でのワークショップから、ひろの未来館での展示へ。四枚の層を通して見える線は、立つ場所を変えるたびに重なり方を変える。','From a workshop near the station to an installation at Mirai-kan, four suspended layers give the viewer a different drawing at each position.',1863],
+    'A-004':['竹女と縫い手たち','Lady Take and the stitchers','伝説の竹女を、子どもに教える力を持った人として語る町の声が出発点になった。広野での公開制作には、町の人や同じ年度の作家も針を手に加わった。','A local account of Lady Take as a teacher prompted Kinto to look again at the legend. Residents and fellow artists helped sew the work.',1902],
+    'A-005':['松を一冊の本にする','A pine in the form of a book','伝説の場所を訪ね、写真と言葉と絵をページに収めた。大きなしめ縄と、広野産のバナナの葉を使った紙が、土地の手触りを伝える。','Suzuki gathered photographs, writing and drawings into a book. A thick straw rope and paper made with local banana leaves bring the textures of Hirono to its pages.',1902],
+    'A-006':['山頂からの海と町の桜','Sea from the summit, cherries in town','高倉山の展望台でスケッチした石倉は、大作を描き終えると、住民が記憶する桜を広野の地図に書き込んでいく調査を始めた。','After sketching from the lookout and finishing her painting, Ishikura began mapping cherry trees remembered by residents.',2564],
+    'A-007':['日の出を聞く','Listening to sunrise','町役場の協力を得て、広野の人々に日の出の話を聞いた。展示室に入った人の動きが空気を揺らすと、その記憶が別の言葉の組み合わせで現れる。','With help from the town office, Kim gathered accounts of sunrise. In the gallery, air stirred by each visitor rearranged the language of those memories.',2381],
+    'A-008':['城から浅見川を下る','From the castle down the river','高倉山の地形図を手に山を歩き、姥嶽蛇王神社から夜明け前の海を撮影した。山から海へ水が流れる道筋を、城主の妻の行方に重ねた。','Suzuki studied a contour map, climbed Takakura and filmed the sea before dawn from the shrine. The course of the water suggested possible journeys for the castle lord’s wife.',2395]
+  };
   const artist=get('artist'), year=get('fy'), params=new URLSearchParams(location.search);
   let lang=/^ja/i.test(navigator.language)?'ja':'en', map, pins;
   try {lang=localStorage.getItem('hirono-lang')==='ja'?'ja':localStorage.getItem('hirono-lang')==='en'?'en':lang} catch {}
@@ -45,7 +56,7 @@
     const years=new Map(works.map(w=>w.residency_fy).filter(Boolean).sort().reverse().map(y=>[y,y+tr('年度','')]));
     options(artist,artists,tr('すべての作家','All artists'),params.get('artist'));
     options(year,years,tr('すべての年度','All years'),params.get('year'));
-    const rows=works.filter(w=>(!artist.value||artist.value===w.artist_ids)&&(!year.value||year.value===w.residency_fy));
+    const rows=works.filter(w=>(!artist.value||artist.value===w.artist_ids)&&(!year.value||year.value===w.residency_fy)).sort((a,b)=>Number(b.residency_fy)-Number(a.residency_fy)||a.artist_ids.localeCompare(b.artist_ids));
     const story=get('story'), records=get('records'), points=[];
     story.replaceChildren(); records.replaceChildren();
     const landmarks=new Map();
@@ -74,9 +85,29 @@
       add(jump,'a',tr('作品の記録へ','View records')+'　'+rows.length+tr('件 ↓',' ↓')).href='#records';
       if(!artist.value&&rows.some(w=>w.residency_theme_ja)) add(jump,'a',tr('年度テーマを辿る ↓','Annual themes ↓')).href='#themes';
     }
-    if(entries.length){
-      add(story,'h2',tr('Roy Taro　山から海へ','Roy Taro · From mountain to sea'));
-      const grid=add(story,'div','','stories');
+    if(!artist.value&&!year.value){
+      const guide=add(story,'p','','source-guide');
+      add(guide,'a',tr('広野AIR公式・過去の取り組み ↗','Hirono AIR · Past projects ↗')).href='https://hironoart.net/projects';
+    }
+    const profiles=[...new Set(rows.map(w=>w.artist_ids))].filter(id=>notes[id]||id==='A-009');
+    if(profiles.length){
+      const group=add(story,'details','','field-stories');
+      group.open=!!artist.value;
+      add(group,'summary',artist.value?artists.get(artist.value):tr('作家が見た風景','Artists’ field notes')+' · '+profiles.length);
+      const grid=add(group,'div','','stories');
+      for(const id of profiles){
+        const note=notes[id];
+        if(!note)continue;
+        const card=add(grid,'article','');
+        add(card,'small',artists.get(id));
+        add(card,'h3',tr(note[0],note[1]));
+        add(card,'p',tr(note[2],note[3]));
+        for(const w of rows.filter(w=>w.artist_ids===id))add(card,'a','《'+title(w)+'》').href='#'+w.work_id;
+        add(card,'a',tr('公式記録 ↗','Project record ↗')).href='https://hironoart.net/archives/'+note[4];
+      }
+      if(entries.length){
+      add(group,'h2',tr('Roy Taro　山から海へ','Roy Taro · From mountain to sea'));
+      const grid=add(group,'div','','stories');
       for(const {pin,site,related,name,description} of entries){
         const card=add(grid,'article','');
         add(card,'h3',name);
@@ -89,6 +120,7 @@
           add(card,'small',tr('目印　','Landmark · ')+tr(site.name,site.en));
         }
       }
+    }
     }
     const themes=add(story,'section','');
     themes.id='themes';
@@ -109,7 +141,19 @@
         }
       }else if(group[0].location_name_ja)add(line,'small',local(group[0],'location_name'));
       const names=add(line,'div','');
-      for(const w of group)add(names,'a',local(w,'artist_name')+'《'+title(w)+'》').href='#'+w.work_id;
+      for(const id of new Set(group.map(w=>w.artist_ids))){
+        const link=add(names,'a',artists.get(id));
+        link.href='archive.html?artist='+id;
+      }
+      const presentation={'2023':1390,'2024':1955,'2025':2530}[fy];
+      if(presentation)add(line,'a',tr('発表当日の記録 ↗','Presentation ↗')).href='https://hironoart.net/archives/'+presentation;
+    }
+    if(!year.value&&!artist.value){
+      const current=add(story,'details','','field-stories');
+      add(current,'summary',tr('2026年度　滞在中の活動記録','FY 2026 · Residency in progress'));
+      for(const [ja,en,path] of [['長期滞在作家','Long-term artists','fy2026ltprofiles'],['短期滞在の招待作家','Short-term invitees','shortterm_invitedartists2026'],['秋季集中滞在','Autumn fieldwork','archives/3131']]){
+        add(current,'a',tr(ja,en)+' ↗').href='https://hironoart.net/'+path;
+      }
     }
     const groups=new Map();
     for(const w of rows){
@@ -138,21 +182,32 @@
       const line=[w.residency_fy?w.residency_fy+tr('年度',''):tr('年度未確認','Year unknown'),local(w,'artist_name')];
       if(w.residency_theme_ja)line.push(tr('年度テーマ「','Year theme “')+local(w,'residency_theme')+tr('」','”'));
       add(r,'small',line.join('　·　'));
-      add(r,'h3',title(w));r.append(fieldBook.button(w.work_id));
+      add(r,'h3',title(w));
+      if(lang==='ja'&&w.title_en&&!title(w).includes(w.title_en))add(r,'small',w.title_en);
+      const actions=add(r,'div','','work-links');
+      actions.append(fieldBook.button(w.work_id));
+      add(actions,'a',tr('作品リンク','Permalink')).href='archive.html?artist='+w.artist_ids+'#'+w.work_id;
       if(w.content_source_verified==='yes'){
         add(r,'p',local(w,'description'));
+        r.append(actions);
         const url=local(w,'detail_url');
-        if(/^https:\/\//.test(url))add(r,'a',tr('作家の制作記録 ↗','Artist’s documentation ↗')).href=url;
+        if(/^https:\/\//.test(url))add(actions,'a',url.startsWith('https://hironoart.net/')?tr('広野AIR公式記録 ↗','Hirono AIR record ↗'):tr('作家の制作記録 ↗','Artist’s documentation ↗')).href=url;
+        for(const [href,ja,en] of w.related_sources||[]){
+          if(/^https:\/\/hironoart\.net\//.test(href))add(actions,'a',tr(ja,en)+' ↗').href=href;
+        }
       }
       if(w.map_visibility==='archive_only'&&w.location_name_ja)add(r,'small',local(w,'location_name'));
       if(w.map_visibility==='archive_only')add(r,'p',local(w,'archive_note')||tr('記録のみ・現在の展示場所は未確認','Archive only · current venue unconfirmed'));
       else add(r,'a',local(w,'location_name')+tr('（概略位置） →',' (approximate) →')).href='./?work='+encodeURIComponent(w.work_id);
     }
   }
-  artist.onchange=year.onchange=()=>{
+  artist.onchange=year.onchange=e=>{
+    if(e.target===artist&&artist.value&&year.value&&!works.some(w=>w.artist_ids===artist.value&&w.residency_fy===year.value))year.value='';
+    if(e.target===year&&artist.value&&year.value&&!works.some(w=>w.artist_ids===artist.value&&w.residency_fy===year.value))artist.value='';
     params.set('artist',artist.value);params.set('year',year.value);
     history.replaceState(null,'','?'+params);render();
   };
   get('lang').onclick=()=>{lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang)}catch{}render()};
   render();
+  if(/^#W-\d{4}$/.test(location.hash))get(location.hash.slice(1))?.scrollIntoView();
 })();

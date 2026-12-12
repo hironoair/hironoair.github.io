@@ -115,3 +115,13 @@
 .visit-hours{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px;line-height:1.65;margin:10px 0 4px}
 .visit-hours dt{color:var(--sea);font-weight:600}
 .visit-hours dd{margin:0;font-variant-numeric:tabular-nums}
+
+.archive .field-stories{margin:16px 0;border-block:1px solid var(--line);padding:5px 0}
+.field-stories summary{cursor:pointer;padding:11px 0;color:var(--sea);font-weight:600}
+.field-stories .stories{margin:10px 0 16px}
+.archive .work-links,.archive #themes article>div{display:flex;align-items:center;gap:2px 15px;flex-wrap:wrap}
+.archive .work-links{margin:10px 0 4px}
+.archive .work-links a,.archive .field-stories a,.archive #themes a,.archive .source-guide{font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.archive .field-stories a{display:inline-block;margin:6px 12px 6px 0}
+.archive #records h3,.archive .stories article{overflow-wrap:anywhere}
+.archive .work-links a,.archive #themes article>div a{padding:8px 0;margin:0}

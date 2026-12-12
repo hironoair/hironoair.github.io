@@ -22,7 +22,31 @@ window.HIRONO_DATA = {
       "area_en": "Around Hirono Mirai-kan",
       "indoor_outdoor": "indoor",
       "map_visibility": "public",
-      "publication_verified": "no"
+      "publication_verified": "no",
+      "creation_year": "2026",
+      "medium_ja": "アクリル、キャンバス",
+      "medium_en": "Acrylic on canvas",
+      "dimensions": "5,212 × 1,620 mm",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/2564",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2395",
+          "高倉山での調査",
+          "Fieldwork on Mount Takakura"
+        ],
+        [
+          "https://hironoart.net/archives/2530",
+          "成果発表展",
+          "Exhibition"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/2564",
+      "detail_url_ja": "https://hironoart.net/archives/2564",
+      "description_ja": "2026年制作。アクリル、キャンバス · 5,212 × 1,620 mm。右に大きな桜が立ち、青い線が画面を左へ走る。高倉山から見下ろした海と岩沢の浜で見たサーファーの記憶が、ピンクの画面に一本の海岸線を引いている。",
+      "content_source_url_en": "https://hironoart.net/archives/2564",
+      "detail_url_en": "https://hironoart.net/archives/2564",
+      "description_en": "2026. Acrylic on canvas · 5,212 × 1,620 mm. A cherry tree stands on the right. A blue line runs left across the pink field, tracing a coastline remembered from Mount Takakura and from watching surfers at Iwasawa Beach."
     },
     {
       "work_id": "W-0002",
@@ -31,7 +55,7 @@ window.HIRONO_DATA = {
       "residency_theme_en": "Mount Takakura",
       "map_number": "2",
       "title_ja": "井戸、海へ。",
-      "title_en": "Well, to the Sea.",
+      "title_en": "Well to the Sea",
       "artist_ids": "A-009",
       "artist_name_ja": "Roy Taro",
       "artist_name_en": "Roy Taro",
@@ -46,7 +70,26 @@ window.HIRONO_DATA = {
       "area_en": "Around Hirono Mirai-kan",
       "indoor_outdoor": "indoor",
       "map_visibility": "public",
-      "publication_verified": "no"
+      "publication_verified": "no",
+      "creation_year": "2026",
+      "medium_ja": "クレヨン、グラファイト、トタン、鉄、綿ロープ、筆",
+      "medium_en": "Crayon, graphite, galvanized sheet iron, iron, cotton rope and brush",
+      "dimensions": "50 × 50 × H40 cm",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/2557",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2530",
+          "成果発表展",
+          "Exhibition"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/2557",
+      "detail_url_ja": "https://hironoart.net/archives/2557",
+      "description_ja": "2026年制作。クレヨン、グラファイト、トタン、鉄、綿ロープ、筆 · 50 × 50 × H40 cm。高倉山城の井戸をバケツに、猪狩氏と相馬氏の境をロープに置き換えた。井戸の内側と広野の海を結ぶ小さな空間に、滞在中に書いた詩「夜明けの星」の一節が置かれている。",
+      "content_source_url_en": "https://hironoart.net/archives/2557",
+      "detail_url_en": "https://hironoart.net/archives/2557",
+      "description_en": "2026. Crayon, graphite, galvanized sheet iron, iron, cotton rope and brush · 50 × 50 × H40 cm. A bucket stands for the castle well and a rope marks the boundary between the Igari and Sōma clans. A fragment of the poem Morning Star rests inside, linking the well to the sea."
     },
     {
       "work_id": "W-0003",
@@ -83,7 +126,14 @@ window.HIRONO_DATA = {
       "detail_url_en": "https://www.roytaro.com/works/perspectives-of-mountain/",
       "content_source_url_ja": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
       "content_source_url_en": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
-      "content_source_verified": "yes"
+      "content_source_verified": "yes",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2557",
+          "広野AIR作品紹介",
+          "Hirono AIR record"
+        ]
+      ]
     },
     {
       "work_id": "W-0004",
@@ -120,7 +170,14 @@ window.HIRONO_DATA = {
       "detail_url_en": "https://www.roytaro.com/works/mythical-sea/",
       "content_source_url_ja": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
       "content_source_url_en": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
-      "content_source_verified": "yes"
+      "content_source_verified": "yes",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2275",
+          "美術部との制作",
+          "Art club collaboration"
+        ]
+      ]
     },
     {
       "work_id": "W-0005",
@@ -144,7 +201,36 @@ window.HIRONO_DATA = {
       "area_en": "Around Hirono Mirai-kan",
       "indoor_outdoor": "indoor",
       "map_visibility": "public",
-      "publication_verified": "no"
+      "publication_verified": "no",
+      "creation_year": "2025",
+      "medium_ja": "フェルト、古布、写真立て",
+      "medium_en": "Felt, fabric scraps and photo frames",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/kintominami",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/1853",
+          "構想ドローイング",
+          "Preparatory drawings"
+        ],
+        [
+          "https://hironoart.net/archives/1902",
+          "会場設営",
+          "Installation views"
+        ],
+        [
+          "https://hironoart.net/archives/2018",
+          "作家インタビュー",
+          "Artist interviews"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/kintominami",
+      "detail_url_ja": "https://hironoart.net/kintominami",
+      "description_ja": "2025年制作。フェルト、古布、写真立て。伝説の中で子どもたちの教育を託された竹女に、金藤は何世代もの乳母や奉公人の姿を重ねた。広野で多くの人が針を運び、作品の裏には縫い手の署名が残る。",
+      "content_source_url_en": "https://hironoart.net/kintominami",
+      "detail_url_en": "https://hironoart.net/kintominami",
+      "description_en": "2025. Felt, fabric scraps and photo frames. Lady Take, entrusted with the children’s education in the legend, led Kinto to consider generations of unnamed carers and servants. People in Hirono stitched together and signed the back of the work."
     },
     {
       "work_id": "W-0006",
@@ -153,7 +239,7 @@ window.HIRONO_DATA = {
       "residency_theme_en": "The Pinetree of the Sunrise in Mutsu",
       "map_number": "6",
       "title_ja": "残照の古民",
-      "title_en": "Remnant Light on an Old Folk House",
+      "title_en": "Ancient People in the Afterglow",
       "artist_ids": "A-005",
       "artist_name_ja": "鈴木萌子",
       "artist_name_en": "Moeko Suzuki",
@@ -168,7 +254,36 @@ window.HIRONO_DATA = {
       "area_en": "Around Hirono Mirai-kan",
       "indoor_outdoor": "indoor",
       "map_visibility": "public",
-      "publication_verified": "no"
+      "publication_verified": "no",
+      "creation_year": "2025",
+      "medium_ja": "稲わら、石膏、バナナの葉、杉、合板、紙、印画紙",
+      "medium_en": "Rice straw, gypsum, banana leaves, cedar, plywood, paper and photographic paper",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/suzukimoeko",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/1902",
+          "会場設営",
+          "Installation views"
+        ],
+        [
+          "https://hironoart.net/archives/1955",
+          "成果発表展",
+          "Exhibition"
+        ],
+        [
+          "https://hironoart.net/archives/2018",
+          "作家インタビュー",
+          "Artist interviews"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/suzukimoeko",
+      "detail_url_ja": "https://hironoart.net/suzukimoeko",
+      "description_ja": "2025年制作。稲わら、石膏、バナナの葉、杉、合板、紙、印画紙。伝説の舞台を訪ねた記録を、松に見立てた一冊の本にまとめた。見返しには広野で育ったバナナの葉から作った紙を使い、地元の人々と綯ったしめ縄を本に組み合わせた。",
+      "content_source_url_en": "https://hironoart.net/suzukimoeko",
+      "detail_url_en": "https://hironoart.net/suzukimoeko",
+      "description_en": "2025. Rice straw, gypsum, banana leaves, cedar, plywood, paper and photographic paper. Suzuki made a book in the image of a pine from her visits to sites in the legend. Its endpapers use banana leaves grown in Hirono. A sacred straw rope made with local collaborators accompanies the book."
     },
     {
       "work_id": "W-0007",
@@ -225,13 +340,13 @@ window.HIRONO_DATA = {
       "residency_theme_en": "Torigoya",
       "map_number": "",
       "title_ja": "もし、雪の降らない広野町に…",
-      "title_en": "If, in Hirono Where No Snow Falls…",
+      "title_en": "It doesn’t snow in Hirono Town. But if…",
       "artist_ids": "A-001",
       "artist_name_ja": "青木みのり",
       "artist_name_en": "Minori Aoki",
       "facility_id": "",
-      "location_name_ja": "町内の田んぼ（酉小屋の会場。場所の詳細未確認）",
-      "location_name_en": "A rice field in Hirono (torigoya site; details unconfirmed)",
+      "location_name_ja": "下浅見川字久保（祭事当時）",
+      "location_name_en": "Kubo, Shimoasamigawa (during the festival)",
       "lat": "",
       "lng": "",
       "coord_type": "none",
@@ -242,7 +357,36 @@ window.HIRONO_DATA = {
       "map_visibility": "archive_only",
       "publication_verified": "no",
       "archive_note_ja": "祭事: 酉小屋にて、町の酉小屋とともに火で燃やされ、現存していません。",
-      "archive_note_en": "During the Torigoya festival, the artwork was burned together with the town’s ritual hut and no longer exists."
+      "archive_note_en": "During the Torigoya festival, the artwork was burned together with the town’s ritual hut and no longer exists.",
+      "creation_year": "2024",
+      "medium_ja": "紙、木、雪、火",
+      "medium_en": "Paper, wood, snow and fire",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/1418",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/1390",
+          "祭事の記録",
+          "Festival photographs"
+        ],
+        [
+          "https://hironoart.net/archives/1228",
+          "米袋を集める",
+          "Collecting rice sacks"
+        ],
+        [
+          "https://hironoart.net/archives/1556",
+          "滞在後のインタビュー",
+          "After the residency"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/1418",
+      "detail_url_ja": "https://hironoart.net/archives/1418",
+      "description_ja": "2024年制作。紙、木、雪、火。下浅見川の田に、紙で雪景色をつくった。酉小屋に火が入る朝、本物の雪が降った。白く積もった雪の中で、紙の雪が炎に包まれた。",
+      "content_source_url_en": "https://hironoart.net/archives/1418",
+      "detail_url_en": "https://hironoart.net/archives/1418",
+      "description_en": "2024. Paper, wood, snow and fire. Aoki built a paper snowscape in a rice field in Shimoasamigawa. Snow fell on the morning of the fire ritual. The paper snow burned against a field of real snow."
     },
     {
       "work_id": "W-0010",
@@ -250,14 +394,14 @@ window.HIRONO_DATA = {
       "residency_theme_ja": "酉小屋",
       "residency_theme_en": "Torigoya",
       "map_number": "",
-      "title_ja": "",
+      "title_ja": "儚い顕現（Ephemeral Emergence）",
       "title_en": "Ephemeral Emergence",
       "artist_ids": "A-002",
       "artist_name_ja": "ナディン・バルドウ",
       "artist_name_en": "Nadine Baldow",
       "facility_id": "",
-      "location_name_ja": "町内の田んぼ（酉小屋の会場。場所の詳細未確認）",
-      "location_name_en": "A rice field in Hirono (torigoya site; details unconfirmed)",
+      "location_name_ja": "下浅見川字久保（祭事当時）",
+      "location_name_en": "Kubo, Shimoasamigawa (during the festival)",
       "lat": "",
       "lng": "",
       "coord_type": "none",
@@ -268,7 +412,36 @@ window.HIRONO_DATA = {
       "map_visibility": "archive_only",
       "publication_verified": "no",
       "archive_note_ja": "祭事: 酉小屋にて、町の酉小屋とともに火で燃やされ、現存していません。",
-      "archive_note_en": "During the Torigoya festival, the artwork was burned together with the town’s ritual hut and no longer exists."
+      "archive_note_en": "During the Torigoya festival, the artwork was burned together with the town’s ritual hut and no longer exists.",
+      "creation_year": "2024",
+      "medium_ja": "流木、竹、葉、貝、石、火",
+      "medium_en": "Driftwood, bamboo, leaves, shells, stones and fire",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/1446",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/1390",
+          "祭事の記録",
+          "Festival photographs"
+        ],
+        [
+          "https://hironoart.net/archives/1601",
+          "作家の写真エッセイ",
+          "Artist’s photo essay"
+        ],
+        [
+          "https://hironoart.net/archives/1563",
+          "作家による解説映像",
+          "Artist talk"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/1446",
+      "detail_url_ja": "https://hironoart.net/archives/1446",
+      "description_ja": "2024年制作。流木、竹、葉、貝、石、火。海岸と常磐線の間を歩き、流れ着いた木や竹、貝などを集めた。下浅見川に組み上げた彫刻の周囲を巡ると、海から線路までの道のりに出会った物が次々に現れる。",
+      "content_source_url_en": "https://hironoart.net/archives/1446",
+      "detail_url_en": "https://hironoart.net/archives/1446",
+      "description_en": "2024. Driftwood, bamboo, leaves, shells, stones and fire. Baldow gathered material between the shore and the Jōban railway. Walking around the sculpture in Shimoasamigawa brought successive traces of that coastal strip into view."
     },
     {
       "work_id": "W-0011",
@@ -276,8 +449,8 @@ window.HIRONO_DATA = {
       "residency_theme_ja": "日の出の松",
       "residency_theme_en": "The Pinetree of the Sunrise in Mutsu",
       "map_number": "",
-      "title_ja": "ここ に いる",
-      "title_en": "",
+      "title_ja": "ここ　に　いる",
+      "title_en": "We Live Here",
       "artist_ids": "A-003",
       "artist_name_ja": "dolly（ドーリー）",
       "artist_name_en": "dolly",
@@ -292,7 +465,38 @@ window.HIRONO_DATA = {
       "area_en": "",
       "indoor_outdoor": "",
       "map_visibility": "archive_only",
-      "publication_verified": "no"
+      "publication_verified": "no",
+      "creation_year": "2025",
+      "medium_ja": "PVC、アクリル絵具、ポリエステル",
+      "medium_en": "PVC, acrylic paint and polyester",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/dolly",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/1902",
+          "会場設営",
+          "Installation views"
+        ],
+        [
+          "https://hironoart.net/archives/1863",
+          "広野駅前のワークショップ",
+          "Workshop near Hirono Station"
+        ],
+        [
+          "https://hironoart.net/archives/2018",
+          "作家インタビュー",
+          "Artist interviews"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/dolly",
+      "detail_url_ja": "https://hironoart.net/dolly",
+      "description_ja": "2025年制作。PVC、アクリル絵具、ポリエステル。天井から吊った四層の画面を、白蛇を思わせる線が横切る。町で出会った人の数だけ語り方がある「日の出の松」の伝説。その違いを、透けて重なる線に託した。",
+      "content_source_url_en": "https://hironoart.net/dolly",
+      "detail_url_en": "https://hironoart.net/dolly",
+      "description_en": "2025. PVC, acrylic paint and polyester. Lines evoking a white snake cross four suspended layers. Their shifting superimpositions recall how the legend of the pine changes with each person who tells it.",
+      "archive_note_ja": "広野町所蔵。現在の公開状況は未確認です。",
+      "archive_note_en": "Hirono Town collection. Display status unconfirmed."
     },
     {
       "work_id": "W-0012",
@@ -331,7 +535,14 @@ window.HIRONO_DATA = {
       "detail_url_en": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
       "content_source_url_ja": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
       "content_source_url_en": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
-      "content_source_verified": "yes"
+      "content_source_verified": "yes",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2445",
+          "児童館での共同制作",
+          "Children’s workshop"
+        ]
+      ]
     },
     {
       "work_id": "W-0013",
@@ -410,6 +621,201 @@ window.HIRONO_DATA = {
       "content_source_url_ja": "https://www.roytaro.com/ja/exhibitions/hirono-air-2025-26/",
       "content_source_url_en": "https://www.roytaro.com/exhibitions/hirono-air-2025-26/",
       "content_source_verified": "yes"
+    },
+    {
+      "work_id": "W-0015",
+      "residency_fy": "2025",
+      "residency_theme_ja": "高倉山",
+      "residency_theme_en": "Mount Takakura",
+      "map_number": "",
+      "title_ja": "散乱する蜃気楼",
+      "title_en": "Scattering Mirage",
+      "artist_ids": "A-007",
+      "artist_name_ja": "キム・ソンベク",
+      "artist_name_en": "Sungbaek Kim",
+      "facility_id": "",
+      "location_name_ja": "",
+      "location_name_en": "",
+      "lat": "",
+      "lng": "",
+      "coord_type": "",
+      "coord_verified": "no",
+      "area_ja": "",
+      "area_en": "",
+      "indoor_outdoor": "",
+      "map_visibility": "archive_only",
+      "publication_verified": "no",
+      "creation_year": "2026",
+      "medium_ja": "アルミニウム、アクリル、水、LED、PLA、マイクロコントローラー、言語モデル（サイズ可変）",
+      "medium_en": "Aluminium, acrylic, water, LEDs, PLA, microcontroller and language model (variable dimensions)",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/2619",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2381",
+          "日の出の聞き取り調査",
+          "Sunrise interviews"
+        ],
+        [
+          "https://hironoart.net/archives/2492",
+          "会場設営",
+          "Installation views"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/2619",
+      "detail_url_ja": "https://hironoart.net/archives/2619",
+      "description_ja": "2026年制作。アルミニウム、アクリル、水、LED、PLA、マイクロコントローラー、言語モデル（サイズ可変）。小さな日の出を光の散乱で再現した。町の人々が語った日の出の記憶から言語モデルが詩を紡ぎ、観客の動きが起こすわずかな気流に応じて、現れる言葉が変わる。",
+      "content_source_url_en": "https://hironoart.net/archives/2619",
+      "detail_url_en": "https://hironoart.net/archives/2619",
+      "description_en": "2026. Aluminium, acrylic, water, LEDs, PLA, microcontroller and language model (variable dimensions). Scattered light produces a miniature sunrise. A language model recomposes residents’ memories into poetry. Air currents stirred by visitors change the words as they appear.",
+      "archive_note_ja": "展示当時の記録です。現在の所在・公開状況は未確認です。",
+      "archive_note_en": "Exhibition record. Current location and access are unconfirmed."
+    },
+    {
+      "work_id": "W-0016",
+      "residency_fy": "2025",
+      "residency_theme_ja": "高倉山",
+      "residency_theme_en": "Mount Takakura",
+      "map_number": "",
+      "title_ja": "奥様の選択肢",
+      "title_en": "Wife’s Options",
+      "artist_ids": "A-008",
+      "artist_name_ja": "鈴木紅璃",
+      "artist_name_en": "Akari Suzuki",
+      "facility_id": "",
+      "location_name_ja": "",
+      "location_name_en": "",
+      "lat": "",
+      "lng": "",
+      "coord_type": "",
+      "coord_verified": "no",
+      "area_ja": "",
+      "area_en": "",
+      "indoor_outdoor": "",
+      "map_visibility": "archive_only",
+      "publication_verified": "no",
+      "creation_year": "2026",
+      "medium_ja": "3画面映像、音響",
+      "medium_en": "Three-channel video with sound",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/2551",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2395",
+          "高倉山での調査",
+          "Fieldwork on Mount Takakura"
+        ],
+        [
+          "https://hironoart.net/archives/2492",
+          "会場設営",
+          "Installation views"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/2551",
+      "detail_url_ja": "https://hironoart.net/archives/2551",
+      "description_ja": "2026年制作。3画面映像、音響。高倉山城が落ちたあと、城主の妻はどこへ行ったのか。町の人との対話から生まれた三つの結末を、山から浅見川を経て海へ向かう粘土の球で描く。ひろの未来館の前庭で録音したピアノの音が重なる。",
+      "content_source_url_en": "https://hironoart.net/archives/2551",
+      "detail_url_en": "https://hironoart.net/archives/2551",
+      "description_en": "2026. Three-channel video with sound. What became of the lord’s wife after the castle fell? Three possible endings emerged in conversations with residents. Clay spheres travel from the mountain down the Asami River towards the sea, accompanied by piano sounds recorded outside Mirai-kan.",
+      "archive_note_ja": "展示当時の記録です。現在の所在・公開状況は未確認です。",
+      "archive_note_en": "Exhibition record. Current location and access are unconfirmed."
+    },
+    {
+      "work_id": "W-0017",
+      "residency_fy": "2023",
+      "residency_theme_ja": "酉小屋",
+      "residency_theme_en": "Torigoya",
+      "map_number": "",
+      "title_ja": "Smoke Like Snow",
+      "title_en": "Smoke Like Snow",
+      "artist_ids": "A-001",
+      "artist_name_ja": "青木みのり",
+      "artist_name_en": "Minori Aoki",
+      "facility_id": "",
+      "location_name_ja": "",
+      "location_name_en": "",
+      "lat": "",
+      "lng": "",
+      "coord_type": "",
+      "coord_verified": "no",
+      "area_ja": "",
+      "area_en": "",
+      "indoor_outdoor": "",
+      "map_visibility": "archive_only",
+      "publication_verified": "no",
+      "creation_year": "2024",
+      "medium_ja": "紙、アクリル絵具、ポリエステル綿、綿布",
+      "medium_en": "Paper, acrylic paint, polyester wadding and cotton",
+      "dimensions": "1,530 × 2,040 × 250 mm",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/1580",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/1569",
+          "制作の途中",
+          "Work in progress"
+        ],
+        [
+          "https://hironoart.net/archives/1390",
+          "祭事の記録",
+          "Festival photographs"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/1580",
+      "detail_url_ja": "https://hironoart.net/archives/1580",
+      "description_ja": "2024年制作。紙、アクリル絵具、ポリエステル綿、綿布 · 1,530 × 2,040 × 250 mm。祭りの朝を上空から見渡すように捉え直したソフトスカルプチャー。酉小屋から立ちのぼる煙と雪雲が混じり、海の上へ広がる。",
+      "content_source_url_en": "https://hironoart.net/archives/1580",
+      "detail_url_en": "https://hironoart.net/archives/1580",
+      "description_en": "2024. Paper, acrylic paint, polyester wadding and cotton · 1,530 × 2,040 × 250 mm. This soft sculpture takes an imagined aerial view of the festival. Smoke from the burning hut merges with snow clouds and spreads out over the sea.",
+      "archive_note_ja": "広野町所蔵。現在の公開状況は未確認です。",
+      "archive_note_en": "Hirono Town collection. Display status unconfirmed."
+    },
+    {
+      "work_id": "W-0018",
+      "residency_fy": "2025",
+      "residency_theme_ja": "高倉山",
+      "residency_theme_en": "Mount Takakura",
+      "map_number": "",
+      "title_ja": "クチャ",
+      "title_en": "クチャ (Kucha)",
+      "artist_ids": "A-008",
+      "artist_name_ja": "鈴木紅璃",
+      "artist_name_en": "Akari Suzuki",
+      "facility_id": "",
+      "location_name_ja": "",
+      "location_name_en": "",
+      "lat": "",
+      "lng": "",
+      "coord_type": "",
+      "coord_verified": "no",
+      "area_ja": "",
+      "area_en": "",
+      "indoor_outdoor": "",
+      "map_visibility": "archive_only",
+      "publication_verified": "no",
+      "creation_year": "2025",
+      "medium_ja": "大型インスタレーション",
+      "medium_en": "Large-scale installation",
+      "dimensions": "",
+      "content_source_verified": "yes",
+      "detail_url": "https://hironoart.net/archives/2275",
+      "related_sources": [
+        [
+          "https://hironoart.net/archives/2265",
+          "アートフェアへの参加",
+          "Art fair participation"
+        ]
+      ],
+      "content_source_url_ja": "https://hironoart.net/archives/2275",
+      "detail_url_ja": "https://hironoart.net/archives/2275",
+      "description_ja": "2025年制作。大型インスタレーション。滞在中の関連活動。「余白のアートフェア福島広野2」で制作し、12月の暮市に合わせて広野町の保健センター敷地内へ移設した。",
+      "content_source_url_en": "https://hironoart.net/archives/2275",
+      "detail_url_en": "https://hironoart.net/archives/2275",
+      "description_en": "2025. Large-scale installation. Related project made during the residency for the second Yohaku art fair in Hirono. In December it was moved to the grounds of the town health centre for the year-end market.",
+      "archive_note_ja": "展示当時の記録です。現在の所在・公開状況は未確認です。",
+      "archive_note_en": "Exhibition record. Current location and access are unconfirmed."
     }
   ],
   "artists": [
@@ -419,7 +825,7 @@ window.HIRONO_DATA = {
       "name_en": "Minori Aoki",
       "name_kana": "",
       "residency_fys": "2023",
-      "related_work_ids": "W-0009"
+      "related_work_ids": "W-0009;W-0017"
     },
     {
       "artist_id": "A-002",
@@ -467,7 +873,7 @@ window.HIRONO_DATA = {
       "name_en": "Sungbaek Kim",
       "name_kana": "",
       "residency_fys": "2025",
-      "related_work_ids": ""
+      "related_work_ids": "W-0015"
     },
     {
       "artist_id": "A-008",
@@ -475,7 +881,7 @@ window.HIRONO_DATA = {
       "name_en": "Akari Suzuki",
       "name_kana": "",
       "residency_fys": "2025",
-      "related_work_ids": ""
+      "related_work_ids": "W-0016;W-0018"
     },
     {
       "artist_id": "A-009",

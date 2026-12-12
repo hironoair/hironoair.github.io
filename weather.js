@@ -40,10 +40,19 @@ function savedForecast(){
   const card=document.createElement('div');
   try{
     const {when,days}=JSON.parse(localStorage.getItem('hirono-last-forecast'));
-    if(!Array.isArray(days))return;
+    if(!Array.isArray(days)||!days.length||days.length>7)return;
+    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const dates=days.map(row=>Array.isArray(row)?row[0]:null);
+    if(!dates.every(date=>{
+      if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+      const t=Date.parse(date+'T00:00:00Z');
+      return finite(t)&&new Date(t).toISOString().slice(0,10)===date;
+    }))return;
+    const available=days.filter((_,i)=>dates[i]>=today);
+    if(!available.length)return;
     card.className='offline-note';
     card.textContent=tr('保存した予報（最新の情報ではありません）　取得 ','Saved forecast (not current) · Retrieved ')+when;
-    renderWeek(days);
+    renderWeek(available);
     $('forecast').prepend(card);
   }catch{}
 }

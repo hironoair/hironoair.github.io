@@ -19,7 +19,11 @@ const places=[['桜沢','Sakurazawa'],['折木','Oriki'],['下北迫','Shimokita
 const ranges=[['地質時代','Geological time'],['〜1599年','Through 1599'],['1600〜1867年','1600–1867'],['1868〜1945年','1868–1945'],['1946〜2010年','1946–2010'],['2011〜2019年','2011–2019'],['2020年〜','2020 onward'],['年代の記載なし','Undated']];
 const era=y=>y<0?0:y<1600?1:y<1868?2:y<1946?3:y<2011?4:y<2020?5:6;
 const venues=[
- ['広野町','Hirono','ひろの未来館','Hirono Mirai-kan','地域史と化石。郷土資料の閲覧や展示について。','Local history and fossils.','0240-27-2277','https://www.town.hirono.fukushima.jp/shisetsu/1003370/1003908.html'],
+ ['広野町','Hirono','広野町図書室（役場1階）','Hirono Library · Town Hall, 1F','広野にゆかりのある本を探すなら、まず図書室へ。児童図書室もあります。資料の所蔵や滞在中の貸出については図書室にご相談ください。','Start here for books about Hirono. There is also a children’s reading room. Ask about specific titles and borrowing during your stay.','0240-27-3211','https://www.town.hirono.fukushima.jp/chousei/soshiki/1003555/1005339.html','下北迫字苗代替35','35 Naeshirogawari, Shimokitaba'],
+ ['広野町','Hirono','ひろの未来館','Hirono Mirai-kan','町内で見つかった化石や出土品、童謡「とんぼのめがね」の関連資料、広野ゆかりの作家・洋画家、富澤有為男の作品を展示しています。','Explore local fossils and archaeological finds, materials on the children’s song Tonbo no Megane and works by writer and painter Tomizawa Uio.','0240-27-2277','https://www.town.hirono.fukushima.jp/kankousports/bunka/1003725/1003727.html','下浅見川字築地73-1','73-1 Tsuiji, Shimoasamigawa'],
+ ['広野町','Hirono','広野町公民館','Hirono Community Centre','地域の文化活動や生涯学習についての相談先です。聞き取り調査などで会議室を使う場合は、事前に利用申請が必要です。','Ask about local cultural activities and lifelong learning. Apply in advance to use a meeting room for interviews.','0240-27-3244','https://www.town.hirono.fukushima.jp/shisetsu/1003370/1003885.html','中央台1丁目1','1-1 Chuo-dai'],
+ ['広野町','Hirono','ぷらっとあっと','Puratto Atto','広野駅から徒歩3分の交流スペース。Wi-Fiがあり、調査記録の整理や打ち合わせに使えます。展示会やワークショップの利用も相談できます。','A shared workspace with Wi-Fi, three minutes on foot from Hirono Station. Organise field notes, meet collaborators or ask about exhibitions and workshops.','0240-23-6882','https://www.town.hirono.fukushima.jp/promotion/know/1004392.html','下北迫字折返35-4','35-4 Orikaeshi, Shimokitaba'],
+ ['広野町','Hirono','広野町役場（代表）','Hirono Town Hall','町の統計や計画、復興の取り組みについて、資料の入手先や担当課が分からないときの総合窓口です。','Contact the main desk to find the department responsible for town statistics, planning or reconstruction records.','0240-27-2111','https://www.town.hirono.fukushima.jp/chousei/soshiki/1003522.html','下北迫字苗代替35','35 Naeshirogawari, Shimokitaba'],
  ['楢葉町','Naraha','楢葉町歴史資料館｜生涯まなび課','Naraha History Museum · Lifelong Learning Office','古文書・地図・写真。所蔵資料の閲覧や訪問は生涯まなび課に事前相談。','Contact the town office before visiting or consulting historical collections.','0240-25-2492','https://www.town.naraha.lg.jp/Files/2025/%E5%8F%A4%E6%96%87%E6%9B%B8%E3%83%81%E3%83%A9%E3%82%B7%E8%A3%8F%E3%81%82%E3%82%8A.pdf'],
  ['富岡町','Tomioka','とみおかアーカイブ・ミュージアム','Tomioka Archive Museum','地域の暮らし、震災前後の町の記録。','Everyday life and the town before and after the disaster.','0240-25-8644','https://www.manamori.jp/museum/'],
  ['大熊町','Okuma','中間貯蔵事業情報センター','Interim Storage Information Center','環境再生と土地利用。施設区域のバス見学は事前申込制。','Environmental restoration and land use. Bus visits require advance booking.','0240-25-8377','https://cms.town.okuma.fukushima.jp/soshiki/kankyoutaisaku/10074.html'],
@@ -39,7 +43,7 @@ function header(){
  document.title=tr(...labels[idx])+' | 広野AIR';
  document.querySelector('h1').textContent=tr(...labels[idx]);
  if(chron)document.querySelector('.lead').textContent=tr('地質、災害、産業、祭事と制作の記録を、古い順に辿ります。','Geology, disaster, industry, ritual and art in chronological order.');
- if(visit)document.querySelector('.lead').textContent=tr('資料の閲覧、取材、撮影は訪問前に各窓口へご相談ください。','Contact each institution before research visits, interviews or photography.');
+ if(visit)document.querySelector('.lead').textContent=tr('広野町と周辺地域の歴史や文化、暮らしを調べるための文化施設・交流施設・行政窓口の一覧です。資料の閲覧や取材、撮影については、訪問前に各施設へご相談ください。','A directory of cultural institutions, community spaces and public offices for researching the history, culture and daily life of Hirono and nearby towns. Ask ahead about access to materials, interviews and photography.');
  $('lang').textContent=tr('EN','日本語');
  $('book').textContent=tr('資料集をダウンロード（PDF・2.2MB）','Download collection (Japanese PDF)');
  $('print').textContent=tr('表示中の資料を印刷・PDF保存','Print / Save selection as PDF');
@@ -52,9 +56,10 @@ function connectivity(){
 }
 addEventListener('offline',connectivity);addEventListener('online',connectivity);connectivity();
 function contacts(){
- $('result').textContent=tr('公開窓口 6件　2026年12月12日確認','6 public contacts · Checked 12 December 2026');
- for(const [town,t,name,n,desc,d,phone,href] of venues){
-  const a=add($('read'),'article','');add(a,'small',tr(town,t));add(a,'h2',tr(name,n));add(a,'p',tr(desc,d));
+ const localCount=venues.filter(v=>v[0]==='広野町').length;
+ $('result').textContent=tr('広野町 '+localCount+'件　周辺地域 '+(venues.length-localCount)+'件　2026年12月12日確認','Hirono: '+localCount+' · Nearby: '+(venues.length-localCount)+' · Checked 12 December 2026');
+ for(const [town,t,name,n,desc,d,phone,href,address,addressEn] of venues){
+  const a=add($('read'),'article','');add(a,'small',address?tr(town+address,addressEn+', '+t):tr(town,t));add(a,'h2',tr(name,n));add(a,'p',tr(desc,d));
   anchor(a,phone,'tel:'+phone);anchor(a,tr('公式案内 ↗','Official information ↗'),href);
  }
 }

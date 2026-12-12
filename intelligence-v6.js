@@ -18,7 +18,7 @@
   const conversation=window.HironoConversation?new window.HironoConversation.Session():null;
   const status=s=>$('hi-status').textContent=s;
   let semanticWorker=null,semanticState='off',semanticSeq=0,semanticPending=null,semanticTimer=null,semanticLevel='core';
-  // Never download models automatically. Network hints are advisory, especially on Safari.
+  // Start with local search. Only eligible devices can upgrade after a question.
   function chooseSemantic(c,online=true,preference='auto'){
     if(preference==='core'||online===false||c?.saveData||/^(slow-2g|2g)$/.test(c?.effectiveType||'')||(Number.isFinite(c?.downlink)&&c.downlink<.5))return 'core';
     if(preference==='light')return 'light';
@@ -27,22 +27,27 @@
     return good&&preference==='auto'?'deep':'light';
   }
   const network=()=>navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-  function semanticUI(){const b=$('hi-semantic'),p=$('hi-semantic-preference');b.disabled=state==='asking'||state==='loading'||state==='error';if(p)p.disabled=semanticState!=='off'||b.disabled;b.textContent=semanticState==='off'?tr('意味検索を強化','Enhance semantic search'):semanticState==='loading'?tr('取得を中止（Coreで対話可能）','Cancel download (Core chat available)'):tr('追加モデルを停止','Disable extra model');}
-  function semanticStop(message=''){clearTimeout(semanticTimer);semanticWorker?.terminate();semanticWorker=null;semanticState='off';semanticLevel='core';if(semanticPending){clearTimeout(semanticPending.timer);semanticPending.resolve([]);semanticPending=null;}$('hi-semantic-status').textContent=message||tr('Core：追加モデルなし','Core: no extra model');semanticUI();}
+  function semanticStop(message=''){clearTimeout(semanticTimer);semanticWorker?.terminate();semanticWorker=null;semanticState='off';semanticLevel='core';if(semanticPending){clearTimeout(semanticPending.timer);semanticPending.resolve([]);semanticPending=null;}$('hi-semantic-status').textContent=message||tr('Core：追加モデルなし','Core: no extra model');}
   function semanticLoad(level,allowFallback){
-    clearTimeout(semanticTimer);semanticWorker?.terminate();semanticWorker=null;semanticLevel='core';semanticState='loading';semanticUI();
+    clearTimeout(semanticTimer);semanticWorker?.terminate();semanticWorker=null;semanticLevel='core';semanticState='loading';
     $('hi-semantic-status').textContent=tr((level==='deep'?'Deep（約13MB）':'Light（約5MB）')+' を取得中。Coreで対話できます。','Loading '+(level==='deep'?'Deep (~13 MB)':'Light (~5 MB)')+'. Core chat remains available.');
     let w;const fail=()=>{if(w!==semanticWorker)return;if(level==='deep'&&allowFallback&&chooseSemantic(network(),navigator.onLine,'light')==='light'){semanticLoad('light',false);return;}semanticStop(tr('取得できないためCoreで対話を継続します。','Model unavailable; continuing in Core mode.'));};
     try{w=new Worker('intelligence-semantic-worker.js?v=8');semanticWorker=w;semanticTimer=setTimeout(fail,level==='deep'?30000:18000);w.onerror=fail;w.onmessage=({data:m})=>{if(w!==semanticWorker)return;
-      if(m.type==='ready'){clearTimeout(semanticTimer);semanticState='ready';semanticLevel=level;$('hi-semantic-status').textContent=tr(level==='deep'?'Deep：高次元意味検索':'Light：軽量意味検索',level==='deep'?'Deep: higher-dimensional semantic search':'Light: compact semantic search');semanticUI();}
+      if(m.type==='ready'){clearTimeout(semanticTimer);semanticState='ready';semanticLevel=level;$('hi-semantic-status').textContent=tr(level==='deep'?'Deep：高次元意味検索':'Light：軽量意味検索',level==='deep'?'Deep: higher-dimensional semantic search':'Light: compact semantic search');}
       else if(m.type==='error'){if(semanticState==='loading')fail();else semanticStop(tr('追加モデルの処理に失敗しました。Coreで続けます。','Model processing failed; continuing in Core.'));}
       else if(m.type==='rank'&&semanticPending?.id===m.id){const p=semanticPending;semanticPending=null;clearTimeout(p.timer);p.resolve(Array.isArray(m.hits)?m.hits:[]);}
     };w.postMessage({type:'init',level,rows:index.units.filter(u=>u.lang===lang&&u.type!=='reference'&&u.epistemic!=='unknown'&&u.library?.epistemic_type!=='unknown').slice(0,2500).map(u=>({id:u.id,doc:u.doc,text:(u.title+' '+u.text).slice(0,1800),title:u.title,body:u.text}))});
     }catch{if(w===semanticWorker||!semanticWorker){if(level==='deep'&&allowFallback&&chooseSemantic(network(),navigator.onLine,'light')==='light')semanticLoad('light',false);else semanticStop(tr('Coreで対話を継続します。','Continuing in Core mode.'));}}
   }
-  function semanticStart(){if(semanticState!=='off'){semanticStop();return;}if(!index)return;const preference=$('hi-semantic-preference')?.value||'auto';const level=chooseSemantic(network(),navigator.onLine,preference);
-    if(level==='core'){semanticStop(tr('通信条件または選択により追加モデルを取得しません。','No model download due to network conditions or your choice.'));return;}
-    if(!confirm(level==='deep'?tr('Deepモデル約13MBを取得します。失敗時はLight約5MBを試すため、最大約18MBの通信が発生します。質問は端末内で処理されます。続けますか？','Download Deep (~13 MB)? If it fails, Light (~5 MB) may be tried, for up to ~18 MB total. Questions stay on-device. Continue?'):tr('Lightモデル約5MBを取得します。質問は端末内で処理されます。続けますか？','Download Light (~5 MB)? Questions stay on-device. Continue?')))return;
+  let attempted=false;
+  function semanticStart(){
+    if(attempted||!index||semanticState!=='off'||!navigator.onLine)return;
+    const c=network(),ram=navigator.deviceMemory;
+    if(!c||!ram||ram<4||/iPhone|iPad|iPod/.test(navigator.userAgent)||!window.Worker)return;
+    let level=chooseSemantic(c,true,'auto');
+    if(level==='core')return;
+    if(ram<8)level='light';
+    attempted=true;
     semanticLoad(level,level==='deep');
   }
   function semanticNetworkChanged(){if(semanticState==='loading'&&chooseSemantic(network(),navigator.onLine,'light')==='core')semanticStop(tr('通信状況が悪化したため取得を中止しました。Coreで続けます。','Download stopped due to network conditions. Continuing in Core.'));}
@@ -51,7 +56,7 @@
 
   const device={tier:'symbolic',evidenceChars:3200,maxTokensScale:1};
   function ui(){
-    const ready=state==='ready'&&!gpsPending;semanticUI();
+    const ready=state==='ready'&&!gpsPending;
     if($('hi-near'))$('hi-near').disabled=!ready;
     $('hi-send').disabled=!ready; $('hi-question').disabled=!ready; $('hi-clear').disabled=!ready;
     $('hi-retry').hidden=state!=='error'; $('lang').disabled=state==='asking'||gpsPending;
@@ -116,6 +121,10 @@
       const [k, w, units, living, folklore] = await Promise.all([getJSON('knowledge/kb.json'), (async () => { try { return await window.HironoWebKnowledge?.load(); } catch { return null; } })(), getLibrary(), getLiving(), getFolklore()]);
       libraryUnits = units;livingUnits=living.units;livingConcepts=living.concepts;folkloreUnits=folklore.units;folkloreConcepts=folklore.concepts;
       kb = k && k.version === 2 && Array.isArray(k.units) ? k : null;
+      if(kb){
+        kb.units=kb.units.filter(u=>u.type!=='shop');
+        kb.entities=kb.entities.filter(e=>e.type!=='shop');
+      }
       web = w;
       if (!kb) { // fallback: V5 runtime corpus (keeps the AI usable if the compiled index is missing)
         legacy = true;
@@ -299,9 +308,14 @@
   }
   async function ask(q,near=false){
     q=String(q||'').trim().slice(0,600);if(!q||state!=='ready'||gpsPending)return;
+    if(!near)semanticStart();
     $('hi-question').value='';add('user',q);state='asking';ui();status(tr('資料を照合しています…','Checking sources…'));
     try{
       const C=window.HironoConversation;currentGPS();
+      if(/営業時間|定休日|営業中|今開いて|open now|opening hours/i.test(q)){
+        add('assistant',tr('営業状況はお店に直接ご確認ください。','Check current hours directly with the business.'));
+        const a=document.createElement('a');a.href='https://www.town.hirono.fukushima.jp/promotion/eat/index.html';a.textContent=tr('広野町公式「食べる」↗','Town dining guide ↗');$('hi-log').append(a);return;
+      }
       if(spatialTime&&Date.now()-spatialTime>15*60000){spatial?.clearContext();spatialTime=0;}
       q=C?.stripGreeting(q)||q;
       const social=near?null:conversation?.reply(q,lang);
@@ -355,18 +369,18 @@
       add('assistant',a.text,{route:turn.prompt?(turn.route==='creative'?'canned':turn.route):turn.route,items,clarify:turn.clarify,links:a.links,notes:turn.notes});
       memory.update(turn,a);
     }catch(e){console.error(e);add('assistant',tr('回答処理に失敗しました。質問を言い換えて再試行してください。','Answer processing failed. Please rephrase and retry.'),{route:'abstain'});}
-    finally{state='ready';status(tr('V8 利用可能','V8 ready'));ui();}
+    finally{state='ready';status(tr('質問を入力してください','V8 ready'));ui();}
   }
   async function start(){
     state='loading';ui();status(tr('知識資料を読み込み中…','Loading knowledge sources…'));
-    try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('V8 利用可能 — モデル取得不要','V8 ready — no model download'));}
+    try{await knowledge();if(!index)throw Error('No index');state='ready';status(tr('質問を入力してください','V8 ready — no model download'));}
     catch(e){console.error(e);loadPromise=null;state='error';status(tr('資料の読み込みに失敗しました。再試行してください。','Knowledge loading failed. Please retry.'));}ui();
   }
   if(mapMode){new MutationObserver(()=>{const next=document.documentElement.lang==='ja'?'ja':'en';if(next===lang)return;if(state==='asking'||gpsPending){document.documentElement.lang=lang;return;}semanticStop();lang=next;clearConversation();if(loaded)rebuild();labels();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
-  else $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}clearConversation();if(loaded)rebuild();labels();if(state==='ready')status(tr('V8 利用可能','V8 ready'));};
-  $('hi-semantic').onclick=semanticStart;
+  else $('lang').onclick=()=>{semanticStop();lang=tr('en','ja');try{localStorage.setItem('hirono-lang',lang);}catch{}clearConversation();if(loaded)rebuild();labels();if(state==='ready')status(tr('質問を入力してください','V8 ready'));};
+
   $('hi-clear').onclick=()=>{clearConversation();};
-  if($('hi-near'))$('hi-near').onclick=()=>{if(state!=='ready'||gpsPending)return;if(!navigator.geolocation){add('assistant',tr('現在地を取得できません。広野駅周辺など地点名を指定してください。','Location unavailable. Specify a place such as Hirono Station.'),{route:'spatial'});return;}const gpsEpoch=epoch;gpsPending=true;ui();status(tr('現在地を取得中…','Requesting location…'));navigator.geolocation.getCurrentPosition(p=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}retainGPS([p.coords.latitude,p.coords.longitude]);ui();ask(tr('現在地周辺を探す','Find places nearby'),true);},()=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}clearGPS();ui();status(tr('V8 利用可能','V8 ready'));add('assistant',tr('現在地を取得できませんでした。位置情報の許可を確認するか、地点名を指定してください。','Location unavailable. Check permission or specify a place.'),{route:'spatial'});},{timeout:10000,maximumAge:60000});};
+  if($('hi-near'))$('hi-near').onclick=()=>{if(state!=='ready'||gpsPending)return;if(!navigator.geolocation){add('assistant',tr('現在地を取得できません。広野駅周辺など地点名を指定してください。','Location unavailable. Specify a place such as Hirono Station.'),{route:'spatial'});return;}const gpsEpoch=epoch;gpsPending=true;ui();status(tr('現在地を取得中…','Requesting location…'));navigator.geolocation.getCurrentPosition(p=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}retainGPS([p.coords.latitude,p.coords.longitude]);ui();ask(tr('現在地周辺を探す','Find places nearby'),true);},()=>{gpsPending=false;if(gpsEpoch!==epoch){ui();return;}clearGPS();ui();status(tr('質問を入力してください','V8 ready'));add('assistant',tr('現在地を取得できませんでした。位置情報の許可を確認するか、地点名を指定してください。','Location unavailable. Check permission or specify a place.'),{route:'spatial'});},{timeout:10000,maximumAge:60000});};
   $('hi-form').onsubmit=e=>{e.preventDefault();return ask($('hi-question').value);};
   $('hi-retry').onclick=start;
   window.addEventListener('pagehide',()=>{semanticStop();clearConversation();});

@@ -54,3 +54,46 @@
 #themes .chip{margin-top:10px}
 #themes article a{display:inline-block;padding-block:10px}
 #themes article{padding:12px 0}
+
+.toggle-row{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.toggle-row .chip{flex:1;max-width:112px;min-height:44px;padding:7px 4px;font-size:14px}
+.toggle-row .chip[aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone)}
+.toggle-row+.search{margin-top:12px}
+#eatlinks{font-size:14px;line-height:2}
+.ham-root .explore-nav{gap:4px;flex-wrap:wrap}
+.ham-root .explore-nav a{font-size:14px;padding:0 10px}
+.research{max-width:920px}
+#tools{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:22px 0 12px}
+#tools label{font-size:13px;flex:1;min-width:125px}
+#tools select,#tools input{display:block;width:100%;min-width:0;font:inherit;font-size:16px;background:white;color:var(--ink);min-height:46px;border:1px solid var(--line);border-radius:9px;padding:6px 8px;margin-top:4px}
+#tools button{min-height:44px}
+#result,.downloads{color:var(--muted);font-size:14px}
+.downloads{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0 22px}
+.research article{border-top:1px solid var(--line);padding:20px 0;overflow-wrap:anywhere}
+.research h2{font:600 clamp(18px,4vw,24px)/1.45 "Hiragino Mincho ProN",serif;margin:6px 0}
+.research article p{line-height:1.94;margin:8px 0;max-width:46em}
+.research article a{display:inline-block;padding:8px 0;margin-right:20px;text-underline-offset:4px;font-size:14px}
+.research article small{color:var(--muted);font-size:13px}
+.research .moment{margin-left:8px;border-left:1px solid #99afab;padding-left:24px;position:relative}
+.moment:before{content:"";position:absolute;width:11px;height:11px;background:var(--sea);border-radius:50%;left:-6px;top:33px}
+.moment strong{display:block;color:var(--sea);font-size:22px;font-family:serif}
+@media(max-width:620px){
+ .ham-root .explore-nav{display:grid;grid-template-columns:1fr 1fr}
+ .ham-root .explore-nav a{text-align:center;display:grid;align-items:center}
+ #tools label{flex-basis:45%}
+ .toggle-row{gap:4px}.toggle-row .chip{font-size:13px}
+}
+@media print{
+ .ham-root{background:#fff}
+ .site nav,.site button,.downloads,.field,#tools,footer,.offline-note{display:none!important}
+ .research article{break-inside:avoid}
+ .research article a{padding:2px 0;font-size:10pt}
+ .research article a[href*="layers.html?id="]:after{content:"  hironoair.github.io/" attr(href)}
+}
+.ham-root .toggle-row .chip{justify-content:center}
+@media(max-width:600px){
+ .ham-root header.site h1{padding-right:56px;font-size:clamp(20px,5.7vw,24px);line-height:1.4}
+ .ham-root header.site .lead{line-height:1.6}
+ .ham-root #art-only .areas{gap:6px}
+ .ham-root #art-only .chip{padding:5px 10px;font-size:13px}
+}

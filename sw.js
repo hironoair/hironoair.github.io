@@ -1,4 +1,4 @@
-const VERSION='hirono-field-1';
+const VERSION='hirono-field-2';
 const files=[
   "app.js",
   "app.webmanifest",
@@ -23,7 +23,7 @@ const files=[
   "intelligence-contextual.js",
   "intelligence-conversation.js",
   "intelligence-knowledge.js",
-  "intelligence-map-loader.js",
+
   "intelligence-mind.js",
   "intelligence-retrieval.js",
   "intelligence-text.js",
@@ -40,17 +40,17 @@ const files=[
   "knowledge/library-units.json.gz",
   "knowledge/living-industry-v1.json",
   "landscape.js",
-  "layers.css",
+
   "layers.html",
-  "layers.js",
+  "research.js",
   "marine-data.js",
   "navigation.css",
   "navigator-web.js",
   "navigator.js",
-  "shops-data.js",
+  "dining.js",
   "shops.css",
   "shops.html",
-  "shops.js",
+
   "style.css",
   "sunrise-core.js",
   "sunrise.css",

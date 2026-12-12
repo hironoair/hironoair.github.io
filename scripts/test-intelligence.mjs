@@ -10,7 +10,8 @@ assert.equal(K.retrieve(rows,'宇宙の年齢').length,0);assert.equal(K.retriev
 const h=[rows.find(r=>r.id==='H001')];assert.ok(K.verify('1788年に建立された。[1]',h));assert.ok(!K.verify('9999年に建立された。[1]',h));assert.ok(!K.verify('1788年に建立された。[2]',h));assert.ok(!K.verify('1788年に建立された。',h));
 const html=fs.readFileSync('intelligence.html','utf8'),ui=fs.readFileSync('intelligence-v6.js','utf8');new vm.Script(ui);
 assert.ok(html.includes('intelligence-v6.js'));assert.ok(!/hi-consent|hi-enable|Qwen3|WebLLM|intelligence-worker\.js/.test(html));
-assert.ok(!/navigator\.gpu|CreateMLCEngine/.test(ui));assert.ok(ui.includes("$('hi-semantic').onclick=semanticStart"));assert.ok(ui.includes('if(!confirm('));assert.ok(html.includes('id="hi-semantic"'));
+assert.ok(!/navigator\.gpu|CreateMLCEngine/.test(ui));assert.doesNotMatch(html,/hi-semantic-preference|id="hi-semantic"/);assert.match(ui,/if\(!near\)semanticStart/);assert.match(ui,/ram<4/);
+
 const {gunzipSync}=await import('node:zlib');
 const library=gunzipSync(fs.readFileSync('knowledge/library-units.json.gz')).toString('utf8');
 assert.equal(JSON.parse(library).length,782);
@@ -57,7 +58,7 @@ assert.match(await chat('広野駅周辺の伝説'),/直線3km以内/);
 
 elements.get('hi-question').value='酉小屋と現代アートの関係は？';await elements.get('hi-form').onsubmit({preventDefault(){}});
 assert.match(elements.get('hi-log').children.at(-1).children.map(x=>x.textContent).join('\n'),/鳥小屋|酉小屋/);
-for(const p of ['index.html','shops.html','heritage.html','weather.html','layers.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('href="intelligence.html"'),p);assert.ok(!s.includes('intelligence-worker.js')&&!s.includes('src="intelligence.js"'),p)}
+for(const p of ['index.html','archive.html','heritage.html','weather.html','layers.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('href="intelligence.html"'),p);assert.ok(!s.includes('intelligence-worker.js')&&!s.includes('src="intelligence.js"'),p)}
 console.log('V6: source retrieval, evidence checks, model-free initialization, census comparison and isolated navigation passed');
 
 assert.equal(vctx.HironoIntelligenceV8,v6);

@@ -6,7 +6,8 @@ const h=C.relatedPlaces('戊辰戦争に関連する場所を見たい','ja',sit
 const F=require('../heritage-folklore.js'),raw=JSON.parse(fs.readFileSync('knowledge/folklore-v1.json','utf8')),linked=F.create(raw,sites);
 const near=C.nearbyFolklore([37.21222,140.99917],'ja',linked);assert.ok(near.cards.length>0);assert.ok(near.items.every(x=>x.label.includes('史実未確認')));assert.ok(!near.cards.some(x=>/H004|H016/.test(x.url)));assert.equal(C.nearbyFolklore(null,'ja',linked).cards.length,0);assert.equal(C.nearbyFolklore([35,139],'ja',linked).cards.length,0);
 const read=p=>fs.readFileSync(p,'utf8'),map=read('index.html'),full=read('intelligence.html'),loader=read('intelligence-map-loader.js'),ui=read('intelligence-v6.js'),nav=read('navigator.js'),app=read('app.js');
-assert.match(map,/data-hirono-ai="map"/);assert.match(map,/id="v7-launch"/);assert.match(map,/id="hi-form"/);assert.match(map,/intelligence-map-loader\.js/);assert.doesNotMatch(map,/<script src="navigator\.js/);assert.match(full,/V8 — Adaptive Cognitive Intelligence/);
-const version=full.match(/intelligence-v6\.js\?v=([\d.]+)/)[0];assert.ok(loader.includes(version));assert.match(nav,/window\.HironoSpatial=api/);assert.doesNotMatch(nav,/localStorage\.setItem/);assert.match(loader,/removeItem\('hirono-navigator-v4'\)/);assert.match(ui,/spatial\.answer\(q,near\)/);assert.match(ui,/hironoShowWork\(work\[1\]\)/);assert.match(app,/window\.hironoShowWork=/);assert.match(ui,/spatial\?\.setLocation\(null\)/);
+assert.doesNotMatch(map,/v7-launch|hi-form|intelligence.*?\.js|navigator\.js/);
+assert.match(map,/AIに聞く/);assert.match(full,/id="hi-form"/);assert.match(full,/intelligence-v6.js/);
+assert.match(nav,/window\.HironoSpatial=api/);assert.doesNotMatch(nav,/localStorage\.setItem/);assert.match(loader,/removeItem\('hirono-navigator-v4'\)/);assert.match(ui,/spatial\.answer\(q,near\)/);assert.match(ui,/hironoShowWork\(work\[1\]\)/);assert.match(app,/window\.hironoShowWork=/);assert.match(ui,/spatial\?\.setLocation\(null\)/);
 for(const p of [ui,loader,nav,app])new vm.Script(p);
 console.log('V7: contextual examples, verified related facts, map links, shared engine, lazy activation and privacy checks passed');

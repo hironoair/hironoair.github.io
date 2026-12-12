@@ -243,7 +243,7 @@ const tests=[
   [
     "ja",
     "広野駅はどこ",
-    "layers.html"
+    "?layers=facility"
   ],
   [
     "ja",

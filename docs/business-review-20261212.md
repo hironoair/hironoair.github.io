@@ -1,6 +1,6 @@
 # 広野アートマップ　飲食・商店の掲載確認（2026年12月12日）
 
-旧登録52件を照合し、45件を掲載、7件を保留。公開資料の比較による判断で、電話や現地で当日の営業を確認したものではありません。保留は閉店認定を意味しません。
+旧登録52件を照合し、46件を掲載、6件を保留。公開資料の比較による判断で、電話や現地で当日の営業を確認したものではありません。保留は閉店認定を意味しません。
 
 町の個別案内、運営者の告知、[広野町商工会の2026年3月13日取扱店一覧](https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf)、[2025年の会員事業所マップ](https://www.town.hirono.fukushima.jp/business/shoukou/1002673.html)を照合。登録一覧は事業者名と連絡先の根拠に限定しました。時刻は公表された通常の目安で、資料間で相違が残る項目は省略しています。
 
@@ -53,7 +53,7 @@
 |S045|ひので美容院|掲載|—|予約制。|[取扱店一覧](https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf)|
 |S046|多世代交流スペース ぷらっとあっと|掲載|—|日祝の終了時刻に相違。|[町公式](https://www.town.hirono.fukushima.jp/promotion/know/1004392.html)|
 |S047|岡田新聞店|保留|—|法人登記・旧事業所一覧はあるが、現在の販売窓口の営業を確認できず。|[関連資料](https://www.town.hirono.fukushima.jp/business/shoukou/1002673.html)|
-|S048|みと家菓子店|保留|—|振興券一覧に掲載。店舗案内の掲載保留と所在地の不一致があり、来店先を確定できず。|[関連資料](https://tabelog.com/fukushima/A0704/A070402/7012832/) / [取扱店一覧](https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf)|
+|S048|みと家菓子店|掲載|平日9:00–15:00（町の案内）|町の観光マップに基づき和菓子に再掲載。番地は町の24-1を優先。地図情報は24-4のため概略位置と明記。営業要確認。|[町の観光マップ](https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/167/hirono_kitemise_map.pdf#page=2) / [概略位置](https://www.mapion.co.jp/phonebook/M02047/07541/20730168858/) / [関連資料](https://tabelog.com/fukushima/A0704/A070402/7012832/) / [取扱店一覧](https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf)|
 |S049|すえつぎフーズ 広野加工場|保留|—|振興券一覧に加工場名あり。一般客の購入場所・受付方法を確認できず。|[関連資料](https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/321/chiiki_tenpo_list.pdf)|
 |S050|やないブドウ直売所|保留|—|今季の直売告知、営業場所とも確認できず。|特定できず|
 |S051|由美美容室|保留|—|2025年の予約制の記載以後の営業案内と、番地の相違を解消できず。|[関連資料](https://www.town.hirono.fukushima.jp/business/shoukou/1002673.html)|

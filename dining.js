@@ -1281,6 +1281,41 @@ window.HIRONO_SHOPS = [
     "noteEn": "Check Sunday and holiday hours"
   },
   {
+    "id": "S048",
+    "name": "みと家菓子店",
+    "en": "Mitoya Confectionery",
+    "category": "retail",
+    "address": "広野町下浅見川字築地24-1",
+    "lat": 37.21239589,
+    "lng": 140.99859885,
+    "precision": "approximate",
+    "aliases": [
+      "みとや",
+      "みとやかしてん",
+      "ミトヤ"
+    ],
+    "tags": [],
+    "town": "広野町",
+    "section": "sweets",
+    "source": "https://www.town.hirono.fukushima.jp/_res/projects/default_project/_page_/001/005/167/hirono_kitemise_map.pdf#page=2",
+    "sourceType": "guide",
+    "noteJa": "広野銘菓「しらさぎ最中」。町の観光案内では平日9:00〜15:00（土日祝休み）。現在の営業は要確認。ピンはおおよその位置です。",
+    "noteEn": "Known for Shirasagi monaka. Town guide: weekdays 9:00–15:00, closed weekends and public holidays. Check before visiting. Approximate pin.",
+    "tags_ja": [
+      "和菓子",
+      "最中",
+      "しらさぎ最中",
+      "もなか",
+      "手土産"
+    ],
+    "tags_en": [
+      "wagashi",
+      "sweets",
+      "Shirasagi monaka"
+    ],
+    "coordSource": "https://www.mapion.co.jp/phonebook/M02047/07541/20730168858/"
+  },
+  {
     "id": "S053",
     "name": "鈴木石材店",
     "en": "Suzuki Stone",

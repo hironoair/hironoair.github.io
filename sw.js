@@ -1,4 +1,4 @@
-const VERSION='hirono-field-2';
+const VERSION='hirono-field-3';
 const files=[
   "app.js",
   "app.webmanifest",

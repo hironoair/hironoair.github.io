@@ -97,3 +97,8 @@
  .ham-root #art-only .areas{gap:6px}
  .ham-root #art-only .chip{padding:5px 10px;font-size:13px}
 }
+
+#store-options:not([hidden]){display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+#store-type{padding:8px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+#store-info{font-size:13px;color:var(--muted)}
+.ham-root #switches button:nth-child(2){flex:1.55;white-space:nowrap}

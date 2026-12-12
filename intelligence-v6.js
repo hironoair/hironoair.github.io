@@ -313,8 +313,12 @@
     try{
       const C=window.HironoConversation;currentGPS();
       if(/営業時間|定休日|営業中|今開いて|open now|opening hours/i.test(q)){
-        add('assistant',tr('営業状況はお店に直接ご確認ください。','Check current hours directly with the business.'));
-        const a=document.createElement('a');a.href='https://www.town.hirono.fukushima.jp/promotion/eat/index.html';a.textContent=tr('広野町公式「食べる」↗','Town dining guide ↗');$('hi-log').append(a);return;
+        const norm=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[\s・]/g,'');
+        const matches=(window.HIRONO_SHOPS||[]).filter(s=>[s.name,s.en,...(s.aliases||[]),s.name.replace(/^(お昼ごはん|呑み喰い処|食と味の店|居酒屋|そば処|寿し膳|ちょい呑み|フルーツパーラー|カフェ・レストラン|お食事処|和風料理|惣菜・弁当)/,'')].some(n=>norm(n).length>=2&&norm(q).includes(norm(n))));
+        const s=matches.length===1?matches[0]:null;
+        const desc=s?[tr(s.name,s.en),tr(s.hours,s.hoursEn),s.closed?tr('休み '+s.closed,'Closed '+s.closedEn):'',tr(s.noteJa,s.noteEn),s.phone].filter(Boolean).join(' · '):'';
+        add('assistant',[desc,tr('本日の営業状況は店舗に直接ご確認ください。','Check with the business for today’s hours.')].filter(Boolean).join('\n'),
+          {cards:[{title:tr('飲食・商店の一覧','Local businesses'),url:'./?layers=food'+(s?'#'+s.id:''),detail:''}]});return;
       }
       if(spatialTime&&Date.now()-spatialTime>15*60000){spatial?.clearContext();spatialTime=0;}
       q=C?.stripGreeting(q)||q;

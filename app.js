@@ -23,9 +23,26 @@ const visible=w=>['public','approximate','archive_only'].includes(w.map_visibili
 const caution=()=>tr('位置・設置状況は未確認です。施設の代表点または概略位置を表示しています。','Location and current installation are unverified. The pin shows an approximate or representative facility location.');
 const status=s=>{$('status').textContent=[s,sync].filter(Boolean).join(' / ')};
 const urlParams=new URLSearchParams(location.search);
-const kinds={art:['作品','Art','#365c83'],food:['飲食','Food','#aa512b'],history:['史跡','Heritage','#805270'],facility:['施設','Facilities','#286e5a']};
+const kinds={art:['作品','Art','#365c83'],food:['飲食・商店','Shops','#aa512b'],history:['史跡','Heritage','#805270'],facility:['施設','Facilities','#286e5a']};
 const selected=new Set((urlParams.get('work')?'art':urlParams.get('layers')||'art').split(',').filter(k=>Object.hasOwn(kinds,k)));
 if(!selected.size)selected.add('art');
+const storeTypes=[
+ ['','すべての業種','All businesses'],['meal pub cafe takeout','飲食・弁当','Dining & takeout'],
+ ['grocery convenience','食料品・コンビニ','Groceries & convenience'],
+ ['retail','小売・薬局','Retail & pharmacy'],['fuel service','給油・サービス','Fuel & services']
+];
+const storeType=$('store-type');
+storeType.onchange=()=>render(true);
+const foodGroups=new Map();
+function storeDescription(s){
+ const rows=[s.address];
+ if(s.hours)rows.push(tr('通常 '+s.hours,'Usual hours '+s.hoursEn));
+ if(s.closed)rows.push(tr('休み '+s.closed,'Closed '+s.closedEn));
+ if(s.noteJa)rows.push(tr(s.noteJa,s.noteEn));
+ else if(!s.hours)rows.push(tr('営業時間は店舗にご確認ください','Contact the business for hours.'));
+ if(s.precision==='facility')rows.push(tr('ピンは施設の位置です','Pin indicates the venue.'));
+ return rows.filter(Boolean).join('　');
+}
 function switches(){
   $('switches').replaceChildren();
   for(const [key,[ja,en,color]] of Object.entries(kinds)){
@@ -45,34 +62,54 @@ function switches(){
   }
   $('art-only').hidden=!selected.has('art');
   $('switches').setAttribute('aria-label',tr('地図の表示','Map layers'));
-  $('eatlinks').hidden=!selected.has('food');
+  $('eatlinks').hidden=$('store-options').hidden=!selected.has('food');
+  const choice=storeType.value;
+  storeType.replaceChildren(...storeTypes.map(([v,j,e])=>new Option(tr(j,e),v)));
+  storeType.value=choice;
+  storeType.setAttribute('aria-label',tr('業種','Business category'));
+  $('query').placeholder=selected.has('food')?tr('店名・場所・キーワードを検索','Search shops, places or keywords'):tr('作品・作家・場所を検索','Search art, artists or places');
+  $('query').setAttribute('aria-label',$('query').placeholder);
+  $('store-date').textContent=tr('公開情報を照合　2026年12月12日','Sources checked 12 Dec 2026');
+  $('store-info').textContent=tr('営業時間は公表された目安です。臨時休業などは来店前にご確認ください。位置が不確かな店舗は一覧にのみ掲載しています。','Hours may change. Check before visiting. Businesses without reliable coordinates appear only in the list.');
+  document.querySelectorAll('#eatlinks a').forEach(a=>a.textContent=a.dataset[lang]);
   $('worksH').textContent=selected.size===1&&selected.has('art')?tr('作品一覧','Artworks'):tr('表示中の一覧','Directory');
 }
 function otherRows(){
   const rows=[];
   if(selected.has('food'))for(const s of window.HIRONO_SHOPS)
-    rows.push({...s,kind:'food',label:tr(s.name,s.en),note:tr('営業状況は店舗にご確認ください。','Confirm opening with the restaurant.')});
+    if(!storeType.value||storeType.value.split(' ').includes(s.category))rows.push({...s,kind:'food',label:tr(s.name,s.en),note:storeDescription(s)});
   if(selected.has('history'))for(const s of window.HIRONO_HERITAGE.sites)
     rows.push({...s,kind:'history',label:tr(s.name,s.en),note:tr(s.description,s.descriptionEn)+' '+(s.access==='restricted'?tr('資料のみ・立入不可または公開未確認','Reference only · restricted or unconfirmed'):tr('見学条件は要確認','Check visiting conditions.'))});
   if(selected.has('facility'))for(const f of data.facilities)
     rows.push({...f,id:f.facility_id,kind:'facility',label:local(f,'name'),name:f.name_ja,en:f.name_en,note:coords(f)?tr('施設の概略位置','Approximate location'):tr('位置未確認','Location unconfirmed')});
   const words=norm($('query').value).split(/\s+/).filter(Boolean);
-  return rows.filter(s=>words.every(q=>norm([s.name,s.en,s.address,s.note].join(' ')).includes(q)));
+  return rows.filter(s=>words.every(q=>norm([s.name,s.en,s.address,s.note,s.phone,...(s.tags_ja||[]),...(s.tags_en||[]),...(s.aliases||[])].join(' ')).includes(q)));
 }
 function addOther(s){
-  const [ja,en,tone]=kinds[s.kind], tag=tr(ja,en);
+  const [ja,en,tone]=kinds[s.kind], tag=s.kind==='food'&&!['meal','cafe','pub','takeout'].includes(s.category)?tr('店','S'):tr(ja,en);
   const canPin=map&&coords(s)&&s.access!=='restricted';
   const link=s.source&&safeUrl(s.source);
+  const tel=/^0[0-9-]{9,13}$/.test(s.phone||'')?'<a href="tel:'+s.phone+'">'+s.phone+'</a>　':'';
+  const sourceName=s.sourceType==='register'?tr('町の登録一覧（2026年3月・PDF）↗','Town listing (Mar 2026 PDF) ↗'):tr('公式情報 ↗','Official source ↗');
   const body='<h3>'+esc(s.label)+'</h3><p>'+esc(s.note)+'</p>'+
-    (link?'<a href="'+esc(link)+'">'+tr('公式情報 ↗','Official source ↗')+'</a>　':'')+
+    tel+(link?'<a href="'+esc(link)+'">'+sourceName+'</a>　':'')+
     (s.kind==='history'?'<a href="layers.html?id='+s.id+'">'+tr('資料を読む','Read record')+'</a>':'');
   const li=document.createElement('li');
   li.id=s.id;li.className='card';
   li.innerHTML='<div class="num" style="background:'+tone+'">'+esc(tag.slice(0,1))+'</div><div>'+body+(canPin?'<button class="link" data-show="'+s.id+'">'+tr('地図で見る','Show on map')+'</button>':'')+'</div>';
   $('list').append(li);
   if(canPin){
+    const key=s.kind==='food'?s.lat+','+s.lng:null;
+    const cluster=key&&foodGroups.get(key);
+    if(cluster){
+      cluster.items.push(body);
+      cluster.pin.setPopupContent('<div class="pop">'+cluster.items.join('<hr>')+'</div>');
+      cluster.pin.getElement()?.setAttribute('title',tr('ひろのてらすの店舗','Hirono Terrace shops'));
+      markers.set(s.id,cluster.pin);return;
+    }
     const icon=L.divIcon({className:'pinicon',html:'<div class="pin" style="background:'+tone+'"><span>'+esc(tag.slice(0,1))+'</span></div>',iconSize:[30,30],iconAnchor:[15,29],popupAnchor:[0,-25]});
-    const marker=L.marker([+s.lat,+s.lng],{icon,title:s.label,alt:s.label}).bindPopup('<div class="pop">'+body+'</div>').addTo(layer);
+    const marker=L.marker([+s.lat,+s.lng],{icon,title:s.label,alt:s.label}).bindPopup('<div class="pop">'+body+'</div>',{maxWidth:260,maxHeight:245}).addTo(layer);
+    if(key)foodGroups.set(key,{pin:marker,items:[body]});
     markers.set(s.id,marker);
   }
 }
@@ -84,7 +121,7 @@ function filtered(){const q=norm($('query').value).trim().split(/\s+/).filter(Bo
 function info(w,popup=false){const sourced=approved(w)||w.content_source_verified==='yes';const location=local(w,'location_name')||local(w,'location_note'),period=local(w,'viewing_period'),notes=approved(w)?local(w,'access_notes'):'',desc=sourced?local(w,'description'):'',img=sourced?safeUrl(w.image_url):'',url=sourced?safeUrl(local(w,'detail_url')||w.existing_detail_url||w.detail_url):'',route=approved(w)&&isMapped(w)&&!approx(w)&&w.map_visibility==='public'?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(w.lat+','+w.lng)+'&travelmode=walking':'';
 return '<h3>'+esc(title(w))+'</h3><p class="by">'+esc(by(w))+'</p><p class="meta">'+esc([w.residency_fy?tr(w.residency_fy+'年度','FY '+w.residency_fy):tr('年度未確認','Year unconfirmed'),local(w,'area'),location,period].filter(Boolean).join(' · '))+'</p>'+(w.map_visibility==='archive_only'?'<p class="archive-label">'+esc(local(w,'archive_note')||tr('アーカイブ・現在の所在は要確認','Archive · current location unconfirmed'))+'</p>':approx(w)?'<p class="warn">'+esc(caution(w))+'</p>':'')+(img?'<img class="art" loading="lazy" alt="'+esc(title(w))+'" src="'+esc(img)+'">':'')+(desc?'<p>'+esc(desc)+'</p>':'')+(notes?'<p class="caution">'+esc(notes)+'</p>':'')+'<div class="acts">'+(!popup&&isMapped(w)&&map?'<button class="link" data-show="'+esc(w.work_id)+'">'+tr('地図で見る','Show on map')+'</button>':'')+(url?'<a href="'+esc(url)+'" rel="noopener">'+tr('作品の詳細を見る →','View artwork details →')+'</a>':'')+(route?'<a class="go" href="'+esc(route)+'" rel="noopener">'+tr('Googleマップで道案内','Directions in Google Maps')+'</a>':'')+'<a href="?work='+encodeURIComponent(w.work_id)+'#'+encodeURIComponent(w.work_id)+'">'+tr('作品個別リンク','Artwork permalink')+'</a></div>'}
 function initMap(){if(!window.L){$('ham-map').innerHTML='<p class="maperror">地図を読み込めません / Map unavailable. 作品一覧は利用できます / Artwork list is available.</p>';$('locate').hidden=true;return}map=L.map('ham-map',{scrollWheelZoom:false}).setView([37.2225,140.9985],14);window.hironoBase(map);map.on('click',()=>map.scrollWheelZoom.enable());map.on('mouseout',()=>map.scrollWheelZoom.disable());layer=L.layerGroup().addTo(map)}
-function render(fit=false){switches();const rows=selected.has('art')?filtered():[],other=otherRows(),count=rows.length+other.length;$('clear').hidden=!$('query').value;$('count').textContent=tr(count+'件',count+' entries');$('list').replaceChildren();if(!count){const li=document.createElement('li');li.className='empty';li.textContent=selected.size?tr('条件に合う項目がありません。','No matches.'):tr('地図に表示する項目を選んでください。','Select a layer.');$('list').append(li)}if(layer)layer.clearLayers();markers.clear();for(const w of rows){const li=document.createElement('li');li.className='card';li.id=w.work_id;li.innerHTML='<div class="num" style="background:'+color(w)+'">'+esc(w.map_number||'—')+'</div><div>'+info(w)+'</div>';$('list').append(li);if(map&&isMapped(w)){const icon=L.divIcon({className:'pinicon',html:'<div class="pin '+(approx(w)?'approx':'')+'" style="background:'+color(w)+'"><span>'+esc(w.map_number||'•')+'</span></div>',iconSize:[30,30],iconAnchor:[15,29],popupAnchor:[0,-25]});const marker=L.marker([+w.lat,+w.lng],{icon,title:title(w),alt:title(w)}).bindPopup('<div class="pop">'+info(w,true)+'</div>',{maxWidth:260}).addTo(layer);markers.set(w.work_id,marker)}}other.forEach(addOther);if(fit&&map){const points=[...markers.values()].map(m=>m.getLatLng());if(points.length===1)map.setView(points[0],17);else if(points.length)map.fitBounds(points,{padding:[36,36],maxZoom:17});else map.setView([37.2225,140.9985],14)}status(tr('地図掲載 '+markers.size+'件',markers.size+' map pins'))}
+function render(fit=false){switches();const rows=selected.has('art')?filtered():[],other=otherRows(),count=rows.length+other.length;$('clear').hidden=!$('query').value;$('count').textContent=tr(count+'件',count+' entries');$('list').replaceChildren();if(!count){const li=document.createElement('li');li.className='empty';li.textContent=selected.size?tr('条件に合う項目がありません。','No matches.'):tr('地図に表示する項目を選んでください。','Select a layer.');$('list').append(li)}if(layer)layer.clearLayers();markers.clear();foodGroups.clear();for(const w of rows){const li=document.createElement('li');li.className='card';li.id=w.work_id;li.innerHTML='<div class="num" style="background:'+color(w)+'">'+esc(w.map_number||'—')+'</div><div>'+info(w)+'</div>';$('list').append(li);if(map&&isMapped(w)){const icon=L.divIcon({className:'pinicon',html:'<div class="pin '+(approx(w)?'approx':'')+'" style="background:'+color(w)+'"><span>'+esc(w.map_number||'•')+'</span></div>',iconSize:[30,30],iconAnchor:[15,29],popupAnchor:[0,-25]});const marker=L.marker([+w.lat,+w.lng],{icon,title:title(w),alt:title(w)}).bindPopup('<div class="pop">'+info(w,true)+'</div>',{maxWidth:260}).addTo(layer);markers.set(w.work_id,marker)}}other.forEach(addOther);if(fit&&map){const points=[...markers.values()].map(m=>m.getLatLng());if(points.length===1)map.setView(points[0],17);else if(points.length)map.fitBounds(points,{padding:[36,36],maxZoom:17});else map.setView([37.2225,140.9985],14)}status(tr('地図掲載 '+markers.size+'件',markers.size+' mapped entries'))}
 function showWork(id,scroll=true){const m=markers.get(id);if(m){map.setView(m.getLatLng(),17);m.openPopup();if(scroll)$('ham-map').scrollIntoView({behavior:'smooth',block:'center'})}else if($(id))$(id).scrollIntoView({behavior:'smooth',block:'center'})}
 window.hironoShowWork=id=>{if(!/^W-\d{4}$/.test(id)||!data.works.some(w=>w.work_id===id&&visible(w)))return false;area='';$('query').value='';$('year').value='';$('mode').value='all';labels();render(false);showWork(id);return true;};
 function stopLocation(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;located=false;if(me){me.remove();me=null}if(accuracy){accuracy.remove();accuracy=null}$('locate').classList.remove('on');labels()}

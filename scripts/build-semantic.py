@@ -6,7 +6,7 @@ from tokenizers import Tokenizer
 REPO="flowercomputers/bekko-static-v1-slim-32k"
 REV="59f436413cb1524b13a7256643b93a63ce037406"
 SHA="aa7ef773bff3bae8ba406283b4c1dc1b1fc2fd07005f233f1fb35f3b6a13981d"
-DIM=128
+DIMS=[(128,'semantic-v1.bin',6_000_000),(384,'semantic-deep-v1.bin',14_000_000)]
 def download(name,limit):
     url=f"https://huggingface.co/{REPO}/resolve/{REV}/{name}"
     with urllib.request.urlopen(url,timeout=90) as r:
@@ -25,15 +25,17 @@ def main():
         tensors=load_file(str(p))
         mats=[a for a in tensors.values() if a.shape==(32000,1024)]
         if len(mats)!=1: raise ValueError("unexpected tensor shape")
-        a=mats[0][:,:DIM].astype(np.float32)
-    if not np.isfinite(a).all(): raise ValueError("nonfinite model")
-    scale=np.max(np.abs(a),axis=1)/127
-    scale=np.where(scale>0,scale,1).astype("<f4")
-    quant=np.clip(np.rint(a/scale[:,None]),-127,127).astype(np.int8)
+        matrix=mats[0][:,:384].astype(np.float32)
     fixtures=[{"text":s,"ids":tok.encode(s,add_special_tokens=False).ids[:256]} for s in ["広野町の歴史","酉小屋と現代アート","福島県の海岸","ＪＲ広野駅","山をめぐる視点","Hello world!","Hirono town's history","What is a traditional festival?","人口は何人ですか？","café & art"]]
-    header=json.dumps({"version":1,"model":REPO,"revision":REV,"dim":DIM,"rows":32000,"tokenizer":config,"fixtures":fixtures},ensure_ascii=False,separators=(",",":")).encode()
-    out=struct.pack("<I",len(header))+header+scale.tobytes()+quant.tobytes()
-    assert len(out)<6_000_000
-    pathlib.Path("knowledge/semantic-v1.bin").write_bytes(out)
-    print("Compressed model:",len(out),"bytes")
+    for dim,name,limit in DIMS:
+        a=matrix[:,:dim]
+        if not np.isfinite(a).all(): raise ValueError("nonfinite model")
+        scale=np.max(np.abs(a),axis=1)/127
+        scale=np.where(scale>0,scale,1).astype("<f4")
+        quant=np.clip(np.rint(a/scale[:,None]),-127,127).astype(np.int8)
+        header=json.dumps({"version":1,"model":REPO,"revision":REV,"dim":dim,"rows":32000,"tokenizer":config,"fixtures":fixtures},ensure_ascii=False,separators=(",",":")).encode()
+        out=struct.pack("<I",len(header))+header+scale.tobytes()+quant.tobytes()
+        assert len(out)<limit
+        pathlib.Path("knowledge",name).write_bytes(out)
+        print(name,len(out),"bytes")
 if __name__=="__main__": main()

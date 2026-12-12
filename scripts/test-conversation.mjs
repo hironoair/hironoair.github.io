@@ -8,6 +8,6 @@ s.reply('歴史に興味がある','ja',4000);s.knowledge();assert.equal(s.reply
 s.reply('歴史に興味がある','ja',6000);assert.equal(s.reply('もっと教えて','ja',16*60000+6000),null);
 s.reset();const a=s.reply('こんにちは').text,b=s.reply('こんにちは').text;assert.notEqual(a,b);s.reset();assert.equal(s.reply('こんにちは').text,a);
 assert.equal(C.stripGreeting('こんにちは、広野の人口は？'),'広野の人口は？');assert.equal(C.stripGreeting('こんにちは！'),'こんにちは！');
-assert.ok(C.stats.intents>=30&&C.stats.variants>=300);const html=fs.readFileSync('intelligence.html','utf8');assert.match(html,/V7 — Unified Intelligence/);assert.match(html,/intelligence-conversation\.js/);assert.match(html,/connect-src 'self' https:\/\/api\.open-meteo\.com https:\/\/marine-api\.open-meteo\.com/);
+assert.ok(C.stats.intents>=30&&C.stats.variants>=300);const html=fs.readFileSync('intelligence.html','utf8');assert.match(html,/V8 — Adaptive Cognitive Intelligence/);assert.match(html,/intelligence-conversation\.js/);assert.match(html,/connect-src 'self' https:\/\/api\.open-meteo\.com https:\/\/marine-api\.open-meteo\.com/);
 const ui=fs.readFileSync('intelligence-v6.js','utf8');assert.match(ui,/function resetAll\(\)\{[^\n]*conversation\?\.reset\(\)/);assert.match(ui,/hi-clear'\)\.onclick=\(\)=>\{clearConversation\(\)/);
 console.log('Conversation: '+positive.length+' positive intents, '+facts.length+' factual exclusions, short-term context, variations, reset, language and privacy boundaries passed');

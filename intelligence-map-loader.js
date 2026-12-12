@@ -1,6 +1,6 @@
 'use strict';
 (()=>{const $=id=>document.getElementById(id),b=$('v7-launch'),box=$('v7-map-chat'),status=$('v7-load-status');if(!b||!box||!status)return;
-const files=['shops-data.js','heritage-data.js','navigator-web.js?v=4','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js?v=1','intelligence-conversation.js?v=1','navigator.js?v=7.1','heritage-folklore.js?v=1','intelligence-contextual.js?v=3','intelligence-v6.js?v=7.0.3'];const done=new Set();let busy=false,ready=false;
+const files=['shops-data.js','heritage-data.js','navigator-web.js?v=4','intelligence-knowledge.js','intelligence-text.js','intelligence-verify.js','intelligence-retrieval.js','intelligence-mind.js','marine-data.js?v=1','intelligence-conversation.js?v=1','navigator.js?v=7.1','heritage-folklore.js?v=1','intelligence-contextual.js?v=3','intelligence-v6.js?v=8.0.0'];const done=new Set();let busy=false,ready=false;
 const tr=(j,e)=>document.documentElement.lang==='ja'?j:e;
 function labels(){document.querySelectorAll('#hirono-navigator [data-ja]').forEach(el=>el.textContent=el.dataset[document.documentElement.lang==='ja'?'ja':'en']);if(!ready)status.textContent=busy?tr('AIの資料を読み込んでいます…','Loading AI resources…'):''}
 function load(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{done.add(src);resolve()};s.onerror=()=>{s.remove();reject(Error(src))};document.head.append(s)})}

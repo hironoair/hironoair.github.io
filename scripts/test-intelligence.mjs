@@ -59,3 +59,16 @@ elements.get('hi-question').value='酉小屋と現代アートの関係は？';a
 assert.match(elements.get('hi-log').children.at(-1).children.map(x=>x.textContent).join('\n'),/鳥小屋|酉小屋/);
 for(const p of ['index.html','shops.html','heritage.html','weather.html','layers.html']){const s=fs.readFileSync(p,'utf8');assert.ok(s.includes('href="intelligence.html"'),p);assert.ok(!s.includes('intelligence-worker.js')&&!s.includes('src="intelligence.js"'),p)}
 console.log('V6: source retrieval, evidence checks, model-free initialization, census comparison and isolated navigation passed');
+
+assert.equal(vctx.HironoIntelligenceV8,v6);
+const select=v6.chooseSemantic;
+assert.equal(select({effectiveType:'4g',downlink:10,rtt:80},true),'deep');
+assert.equal(select({effectiveType:'3g',downlink:1},true),'light');
+assert.equal(select({effectiveType:'2g',downlink:.1},true),'core');
+assert.equal(select({effectiveType:'4g',downlink:10,saveData:true},true),'core');
+assert.equal(select(undefined,false),'core');
+assert.equal(select(undefined,true),'light');
+assert.equal(select(undefined,true,'deep'),'deep');
+assert.equal(select({effectiveType:'4g',downlink:10},true,'core'),'core');
+assert.equal(v6.semanticLevel,'core');
+console.log('V8 adaptive network policy and model-free startup passed');

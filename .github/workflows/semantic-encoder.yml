@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add knowledge/semantic-v1.bin
+          git add knowledge/semantic-v1.bin knowledge/semantic-deep-v1.bin
           git diff --cached --quiet && exit 0
           git commit -m 'Build validated compact semantic encoder'
           git pull --rebase origin main

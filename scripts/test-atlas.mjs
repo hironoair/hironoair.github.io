@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const {fieldSun}=vm.runInNewContext(readFileSync(new URL('../atlas.js',import.meta.url),'utf8')+';({fieldSun})');
+const at=(day,h,m=0)=>fieldSun(day,h*60+m,37.21,141);
+const winter='2026-12-12',summer='2026-06-21';
+assert.ok(at(winter,6,40).alt> -1.2 && at(winter,6,40).alt<0);
+assert.ok(at(winter,6,40).az>115 && at(winter,6,40).az<125);
+assert.ok(at(winter,16,19).az>235 && at(winter,16,19).az<245);
+assert.ok(at(winter,12).alt>28 && at(winter,12).alt<31);
+assert.ok(at(summer,12).alt>74 && at(summer,0).alt<0);
+assert.ok(at(summer,5).az<90 && at(summer,18).az>270);
+console.log('Solar path checks passed');

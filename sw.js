@@ -1,6 +1,6 @@
-const VERSION='hirono-field-5';
+const VERSION='hirono-field-6';
 const files=[
-  "app.js",
+  "app.js","bookmarks.js","atlas.js","atlas.css","layers.css",
   "app.webmanifest",
   "archive.html",
   "assets/icons/current-location-dot.svg",

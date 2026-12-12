@@ -1,0 +1,32 @@
+.bookmark,#atlas button,#atlas select,#atlas input{font:inherit;font-size:13px;color:var(--sea,#1f5f6b);border:1px solid var(--line,#d9d5cc);background:white;border-radius:10px;min-height:40px;padding:5px 10px;cursor:pointer;max-width:100%}
+button.bookmark{margin:4px 8px 4px 0;display:inline-block}
+button.bookmark[aria-pressed=true],#atlas button[aria-pressed=true]{background:#1f5f6b;color:white;border-color:#1f5f6b}
+#atlas{margin:10px 0;font-size:13px}
+#atlas .tools{display:flex;gap:5px;flex-wrap:wrap}
+#atlas .tools button{flex:1 1 auto;padding:5px;min-height:44px}
+#atlas .panel{padding:10px 0 0}
+#atlas .row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#atlas small{display:block;font-size:12px;color:#535d57;margin-top:5px}
+#atlas input[type=range]{min-width:95px;accent-color:#1f5f6b;flex:1;padding:0;margin:0}
+#atlas output{font-variant-numeric:tabular-nums;font-weight:600}
+#atlas [hidden],.mine #switches,.mine #art-only,.mine #store-options,.mine #eatlinks,.mine .search{display:none!important}
+#atlas .facts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#atlas .facts span{border-left:3px solid;padding-left:6px}
+#atlas .facts span:first-child{border-color:#aa500c}
+#atlas .facts span:last-child{border-color:#643c82}
+#atlas .facts span:nth-child(2){border-color:#1f5f6b}
+#atlas p{margin:4px 0}
+#atlas a{overflow-wrap:anywhere}
+#sun-compass,.geo-target{position:absolute;pointer-events:none;z-index:480;top:50%;left:50%;transform:translate(-50%,-50%)}
+#sun-compass{width:min(88%,340px);height:auto;max-height:94%;filter:drop-shadow(0 0 2px white)}
+.geo-target{z-index:610;width:16px;height:16px;border:3px solid #222;border-radius:50%;box-shadow:0 0 0 2px white,inset 0 0 0 2px white}
+#ham-map.sun-active .leaflet-marker-pane{opacity:.28}
+#ham-map.sun-active .leaflet-marker-icon:hover,#ham-map.sun-active .leaflet-marker-icon:focus{opacity:1}
+#ham-map .leaflet-control-attribution{white-space:normal;font-size:10px;line-height:1.4}
+
+#list .bookmark,.pop .bookmark{float:right;margin:0 0 4px 6px}
+#list .bookmark+ a{align-self:center}
+#list li.card:has(> .bookmark){flex-wrap:wrap}
+#list li.card>.bookmark+a{flex:1;min-width:100px;overflow-wrap:anywhere}
+#atlas .facts{font-size:12px;gap:6px}
+#atlas .row + #rock-info{margin-top:5px}

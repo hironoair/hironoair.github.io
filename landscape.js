@@ -80,7 +80,7 @@
       for(const {pin,site,related,name,description} of entries){
         const card=add(grid,'article','');
         add(card,'h3',name);
-        add(card,'p',description);
+        add(card,'p',description);if(site)card.append(fieldBook.button(site.id));
         for(const w of related) add(card,'a','《'+title(w)+'》').href='#'+w.work_id;
         if(pin){
           const b=add(card,'button',tr('地図で見る','Show on map'),'chip');
@@ -138,7 +138,7 @@
       const line=[w.residency_fy?w.residency_fy+tr('年度',''):tr('年度未確認','Year unknown'),local(w,'artist_name')];
       if(w.residency_theme_ja)line.push(tr('年度テーマ「','Year theme “')+local(w,'residency_theme')+tr('」','”'));
       add(r,'small',line.join('　·　'));
-      add(r,'h3',title(w));
+      add(r,'h3',title(w));r.append(fieldBook.button(w.work_id));
       if(w.content_source_verified==='yes'){
         add(r,'p',local(w,'description'));
         const url=local(w,'detail_url');

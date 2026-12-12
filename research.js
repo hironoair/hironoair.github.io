@@ -108,6 +108,7 @@ function card(r){
  add(a,'h2',u.title);
  add(a,'p',chron&&lang==='ja'&&r.event?r.event:u.text);
  const footer=add(a,'div','','refs');
+ footer.append(fieldBook.button('doc:'+r.id,[r.ja.title,r.en?.title||r.ja.title]));
  const ref=u.url?.startsWith('https://')?u.url:r.ja.url;
  anchor(footer,tr('出典　','Source · ')+(u.sourceLabel||new URL(ref,location.href).hostname)+' ↗',ref);
  anchor(footer,tr(chron?'資料を読む':'固定URL',chron?'Read record':'Permalink'),url(r.id));

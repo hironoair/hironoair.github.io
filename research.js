@@ -73,8 +73,10 @@ const schedules={
   closed:['12/29〜1/3','Dec 29–Jan 3'],
   source:'https://www.f-manabi.com/facility_detail.html?no=236'},
  '0240-23-6882':{
-  open:['12:00〜18:00','12:00–18:00'],
-  closed:['月曜・金曜、夏季、年末年始ほか','Mon, Fri, summer and New Year breaks; other closures possible']},
+  open:['火〜木曜・土曜 12:00〜18:00','Tue–Thu and Sat 12:00–18:00'],
+  closed:['月曜・金曜。運営元は日曜休・祝日12:00〜16:00と案内。町の案内と異なるため、日曜・祝日や夏季・年末年始は訪問前に確認。','Mon and Fri. The operator lists Sundays as closed and public holidays as 12:00–16:00. The town listing differs; check ahead for Sundays, holidays and summer or New Year visits.'],
+  source:'https://select-type.com/p/plat_at_hirono/',
+  link:['運営元の営業時間','Hours from the operator']},
  '0240-27-2111':{
   open:['平日 8:30〜17:15（通常窓口の目安）','Weekdays 08:30–17:15 (general enquiries, indicative)'],
   closed:['土日祝、年末年始','Weekends, public holidays and New Year break']},

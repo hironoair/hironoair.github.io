@@ -1358,7 +1358,7 @@ window.HIRONO_SHOPS = [
     "tags": [],
     "town": "広野町",
     "section": "materials",
-    "source": "https://www.pref.fukushima.lg.jp/uploaded/life/757280_2161353_misc.pdf#page=18",
+    "source": "https://www.pref.fukushima.lg.jp/uploaded/life/901950_2664026_misc.pdf#page=16",
     "sourceType": "registry",
     "noteJa": "製材業者。個人への販売や希望寸法への対応は訪問前にご相談ください。",
     "noteEn": "Sawmill. Contact first about retail orders and sizes.",

@@ -104,7 +104,7 @@ function otherRows(){
   if(mine||selected.has('food'))for(const s of window.HIRONO_SHOPS)
     if(mine||section==='all'||section===storeSection(s))rows.push({...s,kind:'food',label:(s.town==='楢葉町'?tr('楢葉町 ｜ ','Naraha · '):'')+tr(s.name,s.en),note:storeDescription(s)});
   if(mine||selected.has('history'))for(const s of window.HIRONO_HERITAGE.sites)
-    rows.push({...s,kind:'history',label:tr(s.name,s.en),note:tr(s.description,s.descriptionEn)+' '+(s.access==='restricted'?tr('資料のみ・立入不可または公開未確認','Reference only · restricted or unconfirmed'):tr('見学条件は要確認','Check visiting conditions.'))});
+    rows.push({...s,kind:'history',label:(s.town==='楢葉町'?tr('楢葉町 ｜ ','Naraha · '):'')+tr(s.name,s.en),note:tr(s.description,s.descriptionEn)+' '+(s.access==='restricted'?tr('資料のみ・立入不可または公開未確認','Reference only · restricted or unconfirmed'):tr('見学条件は要確認','Check visiting conditions.'))});
   if(mine||selected.has('facility'))for(const f of data.facilities)
     rows.push({...f,id:f.facility_id,kind:'facility',label:local(f,'name'),name:f.name_ja,en:f.name_en,note:coords(f)?tr('施設の概略位置','Approximate location'):tr('位置未確認','Location unconfirmed')});
   const words=norm($('query').value).split(/\s+/).filter(Boolean);

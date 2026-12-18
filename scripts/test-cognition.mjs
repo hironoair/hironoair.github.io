@@ -78,7 +78,7 @@ ok(ix.link('ふたばの営業時間').entities.some(e => e.id === 'S001'), 'uni
 ok(!ix.link('ふたばの営業時間').concepts.some(c => c.id === 'time'), '営業時間 is not the concept 時間');
 ok(ix.link('ひろの未来館').entities.length >= 2, 'homonyms kept');
 ok(ix.search('宇宙の年齢').strength === 0, 'unknown topic has zero strength');
-ok(ix.members('shrine', 'heritage').length === 8, 'concept membership via graph');
+ok(ix.members('shrine', 'heritage').length === 10, 'concept membership via graph');
 ok(ix.path('W-0002', 'A-009').length === 1, 'graph path');
 ok(ix.compare(['H005', 'H006']).shared.some(x => x.id === 'temple'), 'symbolic comparison');
 const packed = ix.pack(ix.search('下北迫地蔵尊').hits, {budget: 400, query: '下北迫地蔵尊'});
@@ -99,7 +99,7 @@ eq(ask('かなめは今営業中？').route, 'live', 'live condition refused');
 ok(/2025/.test(ask('Roy Taroが2023年に制作した作品は？').answer.text), 'false premise corrected');
 ok(/ありません/.test(ask('かなめの駐車場はありますか').answer.text), 'unknown attribute stated');
 ok(/成徳寺/.test(ask('一番古いお寺は？').answer.text), 'superlative computed symbolically');
-ok(/8件/.test(ask('神社はいくつありますか').answer.text), 'count computed symbolically');
+ok(/10件/.test(ask("神社はいくつありますか").answer.text), "count computed symbolically");
 const cmp = ask('林蔵寺と成徳寺の違いは？');
 ok(cmp.route === 'synthesize' && cmp.llm === 1 && ['H005', 'H006'].every(d => cmp.evidence.items.some(i => i.doc === d)), 'comparison gets both records, one model call');
 ok(/共通する概念/.test(cmp.prompt.messages[1].content), 'symbolic cues in prompt');

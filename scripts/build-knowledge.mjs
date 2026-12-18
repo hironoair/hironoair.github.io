@@ -82,9 +82,9 @@ for (const w of WORKS) {
       locationJa: w.location_name_ja || '', locationEn: w.location_name_en || '', visibility: w.map_visibility, noteJa: w.archive_note_ja || '', noteEn: w.archive_note_en || '', indoor: w.indoor_outdoor || ''},
     url: './?work=' + encodeURIComponent(w.work_id) + '#' + encodeURIComponent(w.work_id), pub: verified ? 'verified' : 'unverified'});
 }
-const heritageCat = {stone: ['石仏・堂', 'stone figures and halls'], temple: ['寺院', 'temple'], shrine: ['神社', 'shrine'], castle: ['城跡', 'castle ruins'], monument: ['碑・近代遺産', 'monument'], fossil: ['化石', 'fossil site'], museum: ['文化施設', 'museum']};
+const heritageCat = {stone: ['石仏・堂', 'stone figures and halls'], temple: ['寺院', 'temple'], shrine: ['神社', 'shrine'], castle: ['城跡', 'castle ruins'], monument: ['碑・近代遺産', 'monument'], fossil: ['化石', 'fossil site'], museum: ['文化施設', 'museum'], tree: ['巨木・天然記念物', 'notable tree'], folklore: ['伝承ゆかりの地', 'folklore site']};
 for (const h of W.HIRONO_HERITAGE?.sites || []) addEntity({id: h.id, type: 'heritage', ja: h.name, en: h.en, aliases: [h.name, h.en, ...String(h.name).split('と').filter(x => x.length >= 3), ...String(h.en || '').split(/ and /).filter(x => x.length >= 6)],
-  attrs: {category: h.category, address: h.address || '', access: h.access || ''}, url: h.source || 'heritage.html#' + h.id, pub: 'listed'});
+  attrs: {category: h.category, address: (h.town && h.town !== '広野町' ? h.town : '') + (h.address || ''), access: h.access || ''}, url: h.source || 'heritage.html#' + h.id, pub: 'listed'});
 const shopCat = {meal: ['飲食店', 'restaurant'], pub: ['居酒屋', 'pub'], takeout: ['テイクアウト', 'takeout'], cafe: ['カフェ', 'cafe'], grocery: ['食料品店', 'grocery'], retail: ['商店', 'shop'], convenience: ['コンビニ', 'convenience store'], service: ['生活サービス', 'service'], fuel: ['給油所', 'fuel station']};
 for (const s of W.HIRONO_SHOPS || []) {
   if (s.state === 'review') continue;

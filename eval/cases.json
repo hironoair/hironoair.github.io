@@ -14,7 +14,7 @@
     {"id": "E03", "cat": "explain", "q": "酉小屋について教えて", "expect": {"route": "generate", "docs": ["W-0009", "W-0010"]}},
     {"id": "E04", "cat": "explain", "q": "ひろの未来館にはどんな作品がありますか", "expect": {"route": "aggregate", "docs": ["W-0001", "W-0002", "W-0003", "W-0004", "W-0008"]}},
     {"id": "G01", "cat": "aggregate", "q": "Roy Taroの作品は？", "expect": {"route": "aggregate", "docs": ["W-0002", "W-0003", "W-0004"], "mustContain": ["井戸、海へ。", "山をめぐる視点", "神話の海"]}},
-    {"id": "G02", "cat": "aggregate", "q": "神社はいくつありますか", "expect": {"route": "aggregate", "mustContain": ["8件"]}},
+    {"id": "G02", "cat": "aggregate", "q": "神社はいくつありますか", "expect": {"route": "aggregate", "mustContain": ["10件"]}},
     {"id": "G03", "cat": "aggregate", "q": "一番古いお寺は？", "expect": {"route": "aggregate", "docs": ["H006"], "mustContain": ["成徳寺", "1330"]}},
     {"id": "G04", "cat": "aggregate", "q": "江戸時代の史跡は？", "expect": {"route": "aggregate", "mustContain": ["下北迫地蔵尊", "太田農神社"]}},
     {"id": "G05", "cat": "aggregate", "q": "史跡を年代順に教えて", "expect": {"route": "aggregate", "mustContain": ["866", "鹿島神社"]}},

@@ -11,7 +11,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004376.html",
       "description": "1788年、天明の飢饉の犠牲者を供養するため近隣10村の人々が建立。子育てや延命の信仰が伝わる。",
       "descriptionEn": "Erected in 1788 by people of ten villages to commemorate victims of the Tenmei famine; associated with prayers for children and longevity.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H002",
@@ -24,7 +25,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004367.html",
       "description": "1331年開創とされる磐城三十三観音第31番札所。現在の堂は1877年再建。1530年制作の千手観音像を安置する。",
       "descriptionEn": "The 31st site of the Iwaki Kannon pilgrimage, traditionally founded in 1331. The hall was rebuilt in 1877; it houses a statue dated 1530.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H003",
@@ -37,7 +39,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004371.html",
       "description": "磐城三十三観音第32番札所。約3cmの聖観音像を祀り、現在の堂は1953年に再建された。",
       "descriptionEn": "The 32nd Iwaki Kannon pilgrimage site, housing a tiny Kannon figure. The present hall dates to 1953.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H004",
@@ -50,7 +53,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004570.html",
       "description": "馬の守護に関わる信仰と木馬の伝説が残る。軍馬にまつわる石碑もある。",
       "descriptionEn": "A hall associated with the protection of horses, a wooden-horse legend and a memorial stone.",
-      "access": "check"
+      "access": "check",
+      "town": "広野町"
     },
     {
       "id": "H005",
@@ -63,7 +67,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004365.html",
       "description": "15世紀後半の創建と伝わり、1671年に現在地へ移転。寺子屋は広野小学校の前身につながる。町指定のカヤ・イチョウがある。",
       "descriptionEn": "Traditionally founded in the late 15th century and relocated in 1671. Its temple school preceded Hirono Elementary School; two designated historic trees stand in the grounds.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H006",
@@ -76,7 +81,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004366.html",
       "description": "1330年開山とされ、1599年に再興。県指定の木造阿弥陀如来坐像、町指定の梵鐘とカヤが伝わる。",
       "descriptionEn": "Traditionally founded in 1330 and restored in 1599. Associated with a prefecturally designated Amida statue and municipally designated bell and kaya tree.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H007",
@@ -89,7 +95,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004370.html",
       "description": "樹齢約800年と伝わる町指定のカヤがある。2011年の津波被害後の復興と慰霊の場でもある。",
       "descriptionEn": "Home to a designated kaya tree said to be around 800 years old, and a place of remembrance and recovery after the 2011 tsunami.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H008",
@@ -102,7 +109,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004379.html",
       "description": "釈迦牟尼仏を本尊とする曹洞宗の寺院。地域の葬祭・供養を担ってきた。",
       "descriptionEn": "A Sōtō Zen temple dedicated to Shakyamuni Buddha, long serving the community.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H009",
@@ -115,7 +123,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004377.html",
       "description": "五里八幡の一つと伝わる。源氏と前九年の役に関する由緒があり、五社山からの遷宮伝承が残る。",
       "descriptionEn": "Traditionally one of the Gori Hachiman shrines, linked to the Minamoto clan and a relocation from Mount Gosha.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H010",
@@ -128,7 +137,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004368.html",
       "description": "1629年に新田開発に関わる田の神として建立されたとされる。現本殿は1877年再建、農耕の欄間彫刻は町指定文化財。",
       "descriptionEn": "Traditionally established in 1629 in connection with rice-field development. Its 1877 sanctuary contains designated agricultural carvings.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H011",
@@ -141,7 +151,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004369.html",
       "description": "866年に常陸の鹿島神社から勧請されたと伝わる。大滝神社と関わる信仰が残る。",
       "descriptionEn": "Traditionally established in 866 through Kashima Shrine in Hitachi, with religious ties to Ōtaki Shrine.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H012",
@@ -154,7 +165,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004378.html",
       "description": "江形水道の開削をめぐる白狐の伝承が残る。地域の灌漑と農耕信仰を物語る。",
       "descriptionEn": "A white-fox legend associated with the Egata irrigation channel connects this shrine to agricultural life.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H013",
@@ -167,7 +179,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004380.html",
       "description": "須佐之男命を祀る。震災で被災した社殿や石塔は2017年に再建された。",
       "descriptionEn": "Dedicated to Susanoo; the shrine buildings and stone monuments damaged in the earthquake were rebuilt in 2017.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H014",
@@ -180,7 +193,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004372.html",
       "description": "浅見川河口の松と、安寿・厨子王の物語につながる土地の伝承が残る。",
       "descriptionEn": "A coastal shrine associated with the Hinode pine and local legends of Anju and Zushiō.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H015",
@@ -193,7 +207,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/play/1004389.html",
       "description": "五穀豊穣・家内安全を願う百矢祭の伝統がある。",
       "descriptionEn": "Known for the Hyakuya archery festival, a traditional prayer for harvest and household safety.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H016",
@@ -206,7 +221,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004586.html",
       "description": "1050年創建と伝わる。瀬織津姫命を祀る。町公式資料では本社への立ち入り不可と案内されている。",
       "descriptionEn": "Traditionally founded in 1050 and dedicated to Seoritsuhime. The town's information states that entry to the original shrine is prohibited.",
-      "access": "restricted"
+      "access": "restricted",
+      "town": "広野町"
     },
     {
       "id": "H017",
@@ -219,7 +235,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/know/1004355/index.html",
       "description": "中世の猪狩氏に関わる山城。1975年町指定史跡。遊歩道と展望台がある。築城年代には町資料間で差異がある。",
       "descriptionEn": "A medieval hill castle associated with the Igari clan; designated a municipal historic site in 1975. Trails and a viewpoint are provided. Sources differ on its construction date.",
-      "access": "trail"
+      "access": "trail",
+      "town": "広野町"
     },
     {
       "id": "H018",
@@ -232,7 +249,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004373.html",
       "description": "万葉集の東歌にゆかりのある歌碑と、1868年の戊辰戦争の古戦場。町の歴史を重ねて知ることができる。",
       "descriptionEn": "A monument linked to an eastern poem of the Man’yōshū and the site of a Boshin War battle in 1868.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H019",
@@ -244,8 +262,9 @@ window.HIRONO_HERITAGE = {
       "lng": 140.997167,
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004375.html",
       "description": "医師・童謡作家の額賀誠志による童謡を記念する石碑。箒平の子どもたちの姿が着想源と伝わる。",
-      "descriptionEn": "A memorial to a children's song by physician and lyricist Seiji Nukaga, reportedly inspired by children in Hōkիդaira.",
-      "access": "confirm"
+      "descriptionEn": "A memorial to a children's song by physician and lyricist Seiji Nukaga, reportedly inspired by children in the Hōkidaira hamlet.",
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H020",
@@ -258,7 +277,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004374.html",
       "description": "常磐線沿線の景観を歌ったとされる唱歌の記念碑。1982年建立。駅構内の利用条件に従う。",
       "descriptionEn": "A monument erected in 1982 to a school song associated with the Jōban railway landscape. Follow station access rules.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
     },
     {
       "id": "H021",
@@ -271,7 +291,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004374.html",
       "description": "1898年頃に造られた煉瓦造りの鉄道隧道。見学可能範囲・鉄道敷地との境界は未確認。",
       "descriptionEn": "A brick railway tunnel dating from around 1898. Public access and railway boundaries have not been confirmed.",
-      "access": "restricted"
+      "access": "restricted",
+      "town": "広野町"
     },
     {
       "id": "H022",
@@ -284,7 +305,8 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/kankousports/bunka/1001590/1001983.html",
       "description": "1986年の歯の化石発見を契機に複数種の恐竜化石が確認された。見学・採集可能な場所ではない。",
       "descriptionEn": "A 1986 tooth discovery led to finds of multiple dinosaur species. This is not a confirmed public viewing or collecting site.",
-      "access": "restricted"
+      "access": "restricted",
+      "town": "広野町"
     },
     {
       "id": "H023",
@@ -297,7 +319,277 @@ window.HIRONO_HERITAGE = {
       "source": "https://www.town.hirono.fukushima.jp/kankousports/bunka/1003725/1003727.html",
       "description": "町内の発掘資料、化石、童謡、富澤有為男の作品などを展示する文化交流施設。開館日・時間は公式案内を確認。",
       "descriptionEn": "A public cultural centre exhibiting archaeological finds, fossils, children's songs and works by Uio Tomizawa.",
-      "access": "confirm"
+      "access": "confirm",
+      "town": "広野町"
+    },
+    {
+      "id": "H024",
+      "name": "天神原遺跡",
+      "en": "Tenjinbara Site",
+      "category": "castle",
+      "town": "楢葉町",
+      "address": "大字北田字上ノ原（天神岬スポーツ公園内）",
+      "lat": 37.266166,
+      "lng": 141.013417,
+      "source": "https://www.town.naraha.lg.jp/kanko/highlights/006429.html",
+      "description": "約2000年前、弥生時代中期の集団墓。1962年の発見以降、土器棺墓33基と土坑墓48基が確認され、東日本最大級の集団墓とされる。県指定史跡（1980年）。出土品128点は「磐城楢葉天神原遺跡出土品」として国の重要文化財（1987年）。",
+      "descriptionEn": "A collective cemetery of the middle Yayoi period, about 2,000 years old. Since its discovery in 1962, 33 pottery-coffin burials and 48 pit graves have been identified, making it one of the largest such cemeteries in eastern Japan. Prefectural historic site (1980); 128 excavated objects are a national Important Cultural Property (1987).",
+      "access": "confirm",
+      "coordSource": "https://www.openstreetmap.org/way/371603814",
+      "refs": [
+        {
+          "label": "福島県 国・県指定等文化財一覧",
+          "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/754223.pdf"
+        }
+      ]
+    },
+    {
+      "id": "H025",
+      "name": "天神山城跡",
+      "en": "Tenjinyama Castle Ruins",
+      "category": "castle",
+      "town": "楢葉町",
+      "address": "大字北田字上ノ原（天神岬）",
+      "lat": 37.267092,
+      "lng": 141.012624,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "天神原遺跡と同じ北田字上ノ原にある城跡。町指定史跡（2002年）。築城の年代や城主については、この一覧では確認できていない。",
+      "descriptionEn": "Castle ruins in the same Kamino-hara district as the Tenjinbara Site. Town historic site (2002). Construction date and lords are not confirmed in the sources used here.",
+      "access": "confirm",
+      "coordSource": "https://www.openstreetmap.org/way/371603815"
+    },
+    {
+      "id": "H026",
+      "name": "楢葉町歴史資料館・大地とまちのタイムライン",
+      "en": "Naraha History Museum & “Timeline of the Land and Town”",
+      "category": "museum",
+      "town": "楢葉町",
+      "address": "大字北田字鐘突堂5-4（楢葉町コミュニティセンター1階）",
+      "lat": 37.281854,
+      "lng": 140.993503,
+      "source": "https://www.town.naraha.lg.jp/kanko/highlights/008529.html",
+      "description": "楢葉町と東大総合研究博物館の連携ミュージアム。「危機〜再生〜未来創造」を軸に、地球の誕生から現代までの資料を展示する。国重要文化財「磐城楢葉天神原遺跡出土品」の所在地として県の一覧に記載。開館日・展示内容は町の案内で確認。",
+      "descriptionEn": "A joint museum of Naraha Town and the University of Tokyo Museum, presenting materials from the formation of the Earth to the present around the theme “crisis, recovery, future”. Listed by the prefecture as the location of the nationally designated Tenjinbara finds. Check opening days and current displays.",
+      "access": "confirm",
+      "coordSource": "https://www.openstreetmap.org/way/105225354",
+      "refs": [
+        {
+          "label": "福島県 国・県指定等文化財一覧",
+          "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/754223.pdf"
+        }
+      ]
+    },
+    {
+      "id": "H027",
+      "name": "大滝神社（楢葉）・浜下り行事",
+      "en": "Ōtaki Shrine (Naraha) & Hamakudari procession",
+      "category": "shrine",
+      "town": "楢葉町",
+      "address": "大字上小塙字芝坂（木戸川渓谷沿い）",
+      "lat": 37.271678,
+      "lng": 140.927561,
+      "source": "https://www.town.naraha.lg.jp/kanko/event/006437.html",
+      "description": "木戸川上流の渓谷沿いに鎮座。4月第2日曜日を中心に、神輿が山田浜の海岸まで渡御する「大滝神社の浜下り行事」は県指定重要無形民俗文化財（1987年）。鳥居を下った原生林には、町が樹齢1200年と紹介する町指定天然記念物「じいスギ・ばあスギ」がある。広野町の大滝神社とは別の社。",
+      "descriptionEn": "A shrine on the upper Kido River gorge. Its Hamakudari procession, in which the portable shrine travels to Yamadahama beach around the second Sunday of April, is a prefectural Important Intangible Folk Cultural Property (1987). Below the torii stand the “grandfather and grandmother cedars”, a town natural monument the town describes as 1,200 years old. Distinct from Hirono’s Ōtaki Shrine.",
+      "access": "confirm",
+      "coordSource": "https://www.japan47go.travel/en/detail/10b47897-2000-4bca-9726-04b3d6c2ca3e",
+      "refs": [
+        {
+          "label": "楢葉町「大滝神社のじいスギ・ばあスギ」",
+          "url": "https://www.town.naraha.lg.jp/kanko/highlights/006430.html"
+        },
+        {
+          "label": "楢葉町「浜下り行事」2025年調査報告",
+          "url": "https://www.town.naraha.lg.jp/life/cat314/cat368/009346.html"
+        }
+      ]
+    },
+    {
+      "id": "H028",
+      "name": "木戸八幡神社",
+      "en": "Kido Hachiman Shrine",
+      "category": "shrine",
+      "town": "楢葉町",
+      "address": "大字上小塙字宮平1",
+      "lat": 37.269836,
+      "lng": 140.983034,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "本殿は町指定建造物（1990年）。1665年の本殿造営には平（いわき）の飯野八幡宮の宮大工・平澤儀左衛門清貞が関わり、本殿板壁に墨書銘が残るといわき市の文化財資料は記す。絵馬「松鷹図」「長寿会図」も町指定絵画（2002年）。",
+      "descriptionEn": "Its main hall is a town-designated building (1990). According to Iwaki City’s heritage records, the 1665 construction involved Hirasawa Gizaemon Kiyosada, carpenter of Iino Hachiman Shrine in Taira, whose ink inscription remains on a wall board. Two votive paintings (ema) are town-designated paintings (2002).",
+      "access": "confirm",
+      "coordSource": "https://www.openstreetmap.org/way/372817176",
+      "refs": [
+        {
+          "label": "いわき市の文化財（飯野八幡宮仮殿の解説）",
+          "url": "https://www.city.iwaki.lg.jp/www/contents/1001000004777/files/1-18.pdf"
+        }
+      ]
+    },
+    {
+      "id": "H029",
+      "name": "清隆寺のシダレザクラ",
+      "en": "Weeping Cherry of Seiryūji",
+      "category": "tree",
+      "town": "楢葉町",
+      "address": "大字山田岡字上ノ台1",
+      "lat": 37.255,
+      "lng": 140.997023,
+      "source": "https://www.town.naraha.lg.jp/kanko/highlights/006428.html",
+      "description": "中世の豪族楢葉氏の菩提寺と伝わる清隆寺の境内に立つ、樹齢約200年のシダレザクラ。明治3年の火災では本尊とともに難を逃れたと町は紹介する。町指定天然記念物（1999年）。",
+      "descriptionEn": "A weeping cherry about 200 years old at Seiryūji, traditionally the family temple of the medieval Naraha clan. The town says it survived the 1870 fire together with the principal image. Town natural monument (1999).",
+      "access": "confirm",
+      "coordSource": "楢葉町公式ページの地図（住所位置）／国土地理院 住所検索"
+    },
+    {
+      "id": "H030",
+      "name": "岩沢磨崖仏",
+      "en": "Iwasawa Cliff-carved Buddha",
+      "category": "stone",
+      "town": "楢葉町",
+      "address": "大字山田岡字美シ森",
+      "lat": 37.24424,
+      "lng": 141.00066,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "岩壁に刻まれた仏像。町指定史跡（1974年）。楢葉町要覧は江戸時代のものと紹介する。ピンは現地の町指定文化財案内板付近。国道6号沿いのため交通に注意。",
+      "descriptionEn": "A Buddhist image carved into a rock face. Town historic site (1974); the town guide dates it to the Edo period. The pin marks the town’s information board. It is beside National Route 6; watch for traffic.",
+      "access": "confirm",
+      "coordSource": "https://www.openstreetmap.org/search?query=%E5%B2%A9%E6%B2%A2%E6%91%A9%E5%B4%96%E4%BB%8F",
+      "refs": [
+        {
+          "label": "楢葉町要覧（文化財）",
+          "url": "http://is2.sss.fukushima-u.ac.jp/fks-db/txt/10088.001/html/00019.html"
+        }
+      ]
+    },
+    {
+      "id": "H031",
+      "name": "塩貝の大カヤ",
+      "en": "Great Torreya of Shiogai",
+      "category": "tree",
+      "town": "楢葉町",
+      "address": "大字上繁岡字塩貝25",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.naraha.lg.jp/kanko/highlights/006431.html",
+      "description": "樹齢千年ともいわれ、幹回り7〜8メートルと町内最大級のカヤ。地上約10メートルで2本の幹に分かれる。県指定天然記念物（2006年）。県の一覧では個人所有のため、地図には載せていない。見学方法は町に確認。",
+      "descriptionEn": "A Japanese torreya said to be about 1,000 years old, with a girth of 7–8 m, among the largest trees in the town; it forks into two trunks about 10 m up. Prefectural natural monument (2006). Privately owned, so not pinned; ask the town how to visit.",
+      "access": "check",
+      "refs": [
+        {
+          "label": "福島県 国・県指定等文化財一覧",
+          "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/754223.pdf"
+        }
+      ]
+    },
+    {
+      "id": "H032",
+      "name": "宝鏡寺",
+      "en": "Hōkyōji Temple",
+      "category": "temple",
+      "town": "楢葉町",
+      "address": "大字大谷字西台58",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "所蔵する木造阿弥陀如来立像が町指定彫刻（1974年）。仏像の公開状況は未確認。",
+      "descriptionEn": "Its wooden standing Amida Buddha is a town-designated sculpture (1974). Public viewing is not confirmed.",
+      "access": "check"
+    },
+    {
+      "id": "H033",
+      "name": "海会寺",
+      "en": "Kaieji Temple",
+      "category": "temple",
+      "town": "楢葉町",
+      "address": "大字上小塙字小山57",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "所蔵する木造阿弥陀如来坐像が町指定彫刻（1974年）。仏像の公開状況は未確認。",
+      "descriptionEn": "Its wooden seated Amida Buddha is a town-designated sculpture (1974). Public viewing is not confirmed.",
+      "access": "check"
+    },
+    {
+      "id": "H034",
+      "name": "広徳院の大イチョウ",
+      "en": "Great Ginkgo of Kōtokuin",
+      "category": "tree",
+      "town": "楢葉町",
+      "address": "大字下小塙字風呂内18",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "広徳院（廣徳院）のイチョウ。町指定天然記念物（1974年）。",
+      "descriptionEn": "A ginkgo at Kōtokuin temple. Town natural monument (1974).",
+      "access": "check"
+    },
+    {
+      "id": "H035",
+      "name": "井出一里塚",
+      "en": "Ide Ichirizuka Milestone Mound",
+      "category": "castle",
+      "town": "楢葉町",
+      "address": "大字井出字向ノ内67",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "街道の里程を示した一里塚。町指定史跡（1974年）。",
+      "descriptionEn": "A milestone mound marking distances along an old road. Town historic site (1974).",
+      "access": "check"
+    },
+    {
+      "id": "H036",
+      "name": "立石不動尊堂",
+      "en": "Tateishi Fudō Hall",
+      "category": "stone",
+      "town": "楢葉町",
+      "address": "大字井出字立石44",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "不動尊を祀る堂。町指定建造物（1990年）。楢葉町要覧は江戸時代の建物と紹介する。",
+      "descriptionEn": "A hall dedicated to Fudō. Town-designated building (1990); the town guide dates it to the Edo period.",
+      "access": "check",
+      "refs": [
+        {
+          "label": "楢葉町要覧（文化財）",
+          "url": "http://is2.sss.fukushima-u.ac.jp/fks-db/txt/10088.001/html/00019.html"
+        }
+      ]
+    },
+    {
+      "id": "H037",
+      "name": "高橋のヤブツバキ",
+      "en": "Camellia of Takahashi",
+      "category": "tree",
+      "town": "楢葉町",
+      "address": "大字井出字高橋31",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.naraha.lg.jp/Files/2021/1-4%E6%A5%A2%E8%91%89%E7%94%BA%E6%8C%87%E5%AE%9A%E6%96%87%E5%8C%96%E8%B2%A1%E4%B8%80%E8%A6%A7.pdf",
+      "description": "ヤブツバキの古木。町指定天然記念物（2002年）。所在地は町の一覧による。私有地の可能性があるため地図には載せていない。",
+      "descriptionEn": "An old camellia. Town natural monument (2002); location per the town list. Not pinned because it may stand on private land.",
+      "access": "check"
+    },
+    {
+      "id": "H038",
+      "name": "箒平の集落（とんぼのめがねの里）",
+      "en": "Hōkidaira hamlet (“Tonbo no Megane”)",
+      "category": "folklore",
+      "town": "広野町",
+      "address": "上浅見川（上箒平・下箒平）・五社山の麓",
+      "lat": null,
+      "lng": null,
+      "source": "https://www.town.hirono.fukushima.jp/promotion/look/1004375.html",
+      "description": "五社山の麓の山あいの集落（ほうきだいら）。かつては約300人が農林業を営み、広野小学校の分校や商店もあった。医師・額賀誠志が往診の際、とんぼと遊ぶ子どもたちを見て童謡「とんぼのめがね」を作詞したと町は紹介する。秋には大量の栗を大鍋でゆでる風景も見られた。集落は生活の場のため、地図には載せていない。",
+      "descriptionEn": "A mountain hamlet at the foot of Mount Gosha. About 300 people once lived here by farming and forestry, with a branch school and shops. The town says Dr. Seiji Nukaga wrote “Tonbo no Megane” after seeing children playing with dragonflies on a house call. In autumn, chestnuts were boiled in large pots. It is a living community, so no pin is shown.",
+      "access": "check",
+      "refs": [
+        {
+          "label": "広野町「五社山トレッキングコース」",
+          "url": "https://www.town.hirono.fukushima.jp/promotion/know/1004354/1004356/index.html"
+        }
+      ]
     }
   ],
   "registry": [

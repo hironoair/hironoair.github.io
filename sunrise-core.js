@@ -122,9 +122,10 @@ function scenario(rows,other,date,offset=0,lead=1){
   // At sunrise, per model, for agreement.
   const atRise=list.map(m=>{const prof=profileOf(m.rows,rise);return prof?{id:m.id,p:lineOfSight(prof,elevAt(0)).p,prof}:null}).filter(Boolean);
   const pRise=(()=>{let s=0,w=0;for(const m of atRise){s+=MODEL_WEIGHT[m.id]*m.p;w+=MODEL_WEIGHT[m.id]}return w?s/w:NaN})();
-  // First minute (0–45) the disc is more likely seen than not: top of the horizon bank.
-  let first=null;for(let k=0;k<=45;k++){const tk=rise+k*60000,e=elevAt(k);const pk=weighted(m=>{const prof=profileOf(m.rows,tk);return prof?lineOfSight(prof,e).p:NaN});if(pk>=.5){first=k;break}}
-  const bankTop=first===null?sunAt(45).app+.6:first>0?sunAt(first).app:-DIP;
+  // Minute by minute after sunrise: when the disc is first more likely seen than
+  // not (`first`), and the altitude where the low-cloud horizon bank ends.
+  let first=null,bankK=null;for(let k=0;k<=45&&(first===null||bankK===null);k++){const tk=rise+k*60000,e=elevAt(k);const los=list.map(m=>{const prof=profileOf(m.rows,tk);return prof?lineOfSight(prof,e):null});const at=fn=>{let s=0,w=0;list.forEach((m,i)=>{if(los[i]){s+=MODEL_WEIGHT[m.id]*fn(los[i]);w+=MODEL_WEIGHT[m.id]}});return w?s/w:NaN};if(first===null&&at(x=>x.p)>=.5)first=k;if(bankK===null&&at(x=>1-x.layers[0].hit)>=.5)bankK=k}
+  const bankTop=bankK===null?sunAt(45).app:bankK>0?sunAt(bankK).app:-DIP;
   const primaryRise=lineOfSight(atRise.find(m=>m.id==='primary')?.prof??list[0].now,elevAt(0));
   const lay=key=>weighted(m=>{const prof=profileOf(m.rows,rise);return prof?lineOfSight(prof,elevAt(0)).layers.find(l=>l.key===key).cover:NaN});
   const sky=key=>weighted(m=>skyCover(m.now,key));
@@ -150,7 +151,9 @@ function scenario(rows,other,date,offset=0,lead=1){
 // ---- Illustration --------------------------------------------------------
 function rng(seed){let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
 function draw(canvas,s){const ctx=canvas.getContext('2d');if(!ctx)return;const W=960,H=480,hz=338,PX=W/100;canvas.width=W;canvas.height=H;const rand=rng(+s.date.replace(/-/g,'')+71);const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));const rgb=a=>'rgb('+a.join(',')+')';
-const elev=s.solar.app+s.dip,day=clamp((elev+5)/12,0,1),gray=clamp(s.block/100*.82+(s.state==='fog'?.17:0),0,1);
+const elev=s.solar.app+s.dip,day=clamp((elev+5)/12,0,1);
+// Sky tone follows the clouds overhead; the sun's glow follows the line of sight.
+const overcast=clamp(Math.max(s.sky.low,.8*s.sky.middle,.45*s.sky.high,s.state==='wet'?85:0),0,100),gray=clamp(overcast/100*.82+(s.state==='fog'?.17:0),0,1);
 const top=mix(mix([19,34,65],[94,153,192],day),[95,108,125],gray),bottom=mix(mix([215,118,96],[255,214,151],day),[157,166,174],gray);
 const sky=ctx.createLinearGradient(0,0,0,hz);sky.addColorStop(0,rgb(top));sky.addColorStop(.72,rgb(mix(top,bottom,.64)));sky.addColorStop(1,rgb(bottom));ctx.fillStyle=sky;ctx.fillRect(0,0,W,hz);
 const sx=W/2+(s.solar.az-90)*PX,sy=hz-elev*PX;const light=clamp(s.p,0,1),glow=ctx.createRadialGradient(sx,sy,0,sx,sy,220);glow.addColorStop(0,'rgba(255,229,169,'+(.7*light)+')');glow.addColorStop(.35,'rgba(255,153,85,'+(.25*light)+')');glow.addColorStop(1,'rgba(255,130,70,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,hz);
@@ -161,7 +164,7 @@ function clouds(amount,cy,thick,color,opacity,scale){if(amount<2)return;const co
 clouds(s.sky.high,83,135,tint([226,228,232],[250,206,180]),.48,1.3);clouds(s.sky.middle,190,115,tint([89,103,129],[196,128,112]),.78,1.2);clouds(s.sky.low,295,75,tint([64,77,94],[150,96,86]),.88,1.35);
 // Horizon cloud bank up to the altitude where the sun is expected to emerge.
 const bankH=clamp((s.bankTop+s.dip)*PX+4,0,150);if(bankH>3){const bank=ctx.createLinearGradient(0,hz-bankH-10,0,hz);bank.addColorStop(0,'rgba(79,90,106,0)');bank.addColorStop(.25,'rgba(78,90,105,.82)');bank.addColorStop(1,'rgba(70,82,97,'+(s.state==='wet'?.97:.92)+')');ctx.fillStyle=bank;ctx.fillRect(0,hz-bankH-10,W,bankH+10);if(lit>.05&&s.first!==null){ctx.fillStyle='rgba(255,190,120,'+(.5*lit)+')';ctx.fillRect(0,hz-bankH-1,W,2)}}
-if(s.state==='hidden'||s.state==='wet'){const veil=ctx.createLinearGradient(0,hz-75,0,hz);veil.addColorStop(0,'rgba(79,90,106,0)');veil.addColorStop(1,'rgba(76,89,105,'+(s.state==='wet'?.95:.83)+')');ctx.fillStyle=veil;ctx.fillRect(0,hz-75,W,75)}ctx.restore();
+if(s.state==='wet'){const veil=ctx.createLinearGradient(0,hz-75,0,hz);veil.addColorStop(0,'rgba(79,90,106,0)');veil.addColorStop(1,'rgba(76,89,105,.95)');ctx.fillStyle=veil;ctx.fillRect(0,hz-75,W,75)}ctx.restore();
 const sea=ctx.createLinearGradient(0,hz,0,H);sea.addColorStop(0,rgb(mix(bottom,[65,95,114],.68)));sea.addColorStop(1,'#233e55');ctx.fillStyle=sea;ctx.fillRect(0,hz,W,H-hz);ctx.strokeStyle='rgba(230,235,231,.32)';ctx.beginPath();ctx.moveTo(0,hz+.5);ctx.lineTo(W,hz+.5);ctx.stroke();const windy=clamp(s.wind/12,0,1);for(let i=0;i<530;i++){const z=rand(),y=hz+z*z*(H-hz),x=rand()*W,l=(4+rand()*25)*(0.3+z)*(1+windy*.7);const refl=Math.abs(x-sx)<(13+z*95)&&elev>0&&s.p>=.3&&(s.state==='clear'||s.state==='partial');ctx.strokeStyle=refl?'rgba(255,213,138,'+(.12+rand()*.4*light)+')':'rgba(180,211,223,'+(.035+rand()*(.12+windy*.2))+')';ctx.lineWidth=.5+z*1.2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l,y+(rand()-.5)*windy*2);ctx.stroke()}
 if(s.state==='fog'||s.vis<6000){ctx.fillStyle='rgba(183,194,201,'+clamp((6000-s.vis)/6500,.05,.73)+')';ctx.fillRect(0,hz-115,W,140)}if(s.near.precipitation>=.2&&[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(s.near.weather_code)){ctx.strokeStyle='rgba(208,224,233,.26)';ctx.lineWidth=1;for(let i=0;i<Math.min(420,100+s.rain*80);i++){const x=rand()*W,y=rand()*H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.sin((s.dir+180)*R)*windy*10,y+7+rand()*8);ctx.stroke()}}
 }
